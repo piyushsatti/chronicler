@@ -22,7 +22,8 @@ class RunnerSelectionTest(unittest.TestCase):
         for path in WORKFLOWS:
             with self.subTest(workflow=path):
                 found = RUNS_ON.findall((REPO / path).read_text())
-                assert found == ["ubuntu-latest"], (path, found)
+                assert found, path
+                assert set(found) == {"ubuntu-latest"}, (path, found)
         api = (REPO / ".github/workflows/api.yml").read_text()
         assert api.count("/var/run/docker.sock:/var/run/docker.sock") == 1
 

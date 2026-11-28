@@ -10,6 +10,8 @@ on:
       - 'apps/web/src/**/*.graphql'
       - 'packages/contracts/**'
       - 'scripts/merge-graphql-schema'
+      - 'package.json'
+      - 'bun.lock'
       - '.github/workflows/api.yml'
   pull_request:
 
@@ -32,6 +34,8 @@ jobs:
               - 'apps/web/src/**/*.graphql'
               - 'packages/contracts/**'
               - 'scripts/merge-graphql-schema'
+              - 'package.json'
+              - 'bun.lock'
               - '.github/workflows/api.yml'
 
   go:
