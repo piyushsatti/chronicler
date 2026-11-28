@@ -14,7 +14,29 @@ on:
   pull_request:
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      agent: ${{ steps.filter.outputs.agent }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            agent:
+              - '.github/workflows/agent.yml'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - 'apps/agent/**'
+              - 'packages/contracts/openapi.yaml'
+
   agent:
+    needs: changes
+    if: needs.changes.outputs.agent == 'true'
     runs-on: ubuntu-latest
     container:
       image: buildpack-deps:noble
