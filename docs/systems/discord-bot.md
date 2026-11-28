@@ -24,5 +24,3 @@ The bot is primarily an activity sensor: no slash-command product surface, no DB
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/discord-bot.md](/docs/requirements/by-system/discord-bot.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/discord-bot.md` (gitignored).

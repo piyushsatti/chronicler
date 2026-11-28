@@ -24,8 +24,7 @@ import (
 // Responsibility: Typed repository/read/write contracts and CommandRepos; no transaction ownership.
 // Dependencies: P01, QUE01.
 // Acceptance: TASK-QUE02, AUTH-quest, BATCH-quest. No runtime behavior is implemented.
-// Exact declarations: apps/api/docs/design/graphql-product/go-seams.json.
-// Task handoff: .local/plans/graphql-implementation/phase2/handoffs/QUE02.json.
+// Exact declarations: apps/api/testdata/graphql-product/go-seams.json.
 
 func TestPhase3TaskQUE02RepositoryPortsMatchGoSeams(t *testing.T) {
 	var contract struct {
@@ -40,7 +39,7 @@ func TestPhase3TaskQUE02RepositoryPortsMatchGoSeams(t *testing.T) {
 			Signature string `json:"signature"`
 		} `json:"provider_caller_seams"`
 	}
-	data, err := os.ReadFile("../../docs/design/graphql-product/go-seams.json")
+	data, err := os.ReadFile("../../testdata/graphql-product/go-seams.json")
 	if err != nil {
 		t.Fatal(err)
 	}

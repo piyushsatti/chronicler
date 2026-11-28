@@ -36,5 +36,3 @@ New writes converge on existing distinct tags without a curated vocabulary table
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

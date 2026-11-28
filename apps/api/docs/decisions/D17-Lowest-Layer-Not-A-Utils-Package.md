@@ -38,5 +38,3 @@ Import graph and layer conventions; consolidation tracked when touching affected
 ## Reopen triggers
 
 - Three-or-more-copy duplication survives PRs 1–4 → reconsider a gate.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

@@ -23,5 +23,3 @@ The scarce resource is a pooled connection, not a millisecond. Postgres executes
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/serving-a-request.md](/docs/requirements/by-system/serving-a-request.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/serving-a-request.md` (gitignored).

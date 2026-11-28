@@ -883,5 +883,4 @@ func TestCharacterProductPagedListsKeepTotalOnEmptyPage(t *testing.T) {
 // Responsibility: Complete named set SQL projections, filters,count,page,locks,writes,histories; sqlc sources.
 // Dependencies: P04, CHA02.
 // Acceptance: TASK-CHA03, AUTH-character, BATCH-character. No runtime behavior is implemented.
-// Exact declarations: apps/api/docs/design/graphql-product/go-seams.json.
-// Task handoff: .local/plans/graphql-implementation/phase2/handoffs/CHA03.json.
+// Exact declarations: apps/api/testdata/graphql-product/go-seams.json.

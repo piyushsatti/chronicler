@@ -112,7 +112,7 @@ func TestPhase3TaskSPA01Acceptance(t *testing.T) {
 			types[typ.Name()] = typ
 		}
 
-		data, err := os.ReadFile("../../docs/design/graphql-product/go-seams.json")
+		data, err := os.ReadFile("../../testdata/graphql-product/go-seams.json")
 		if err != nil {
 			t.Fatal(err)
 		}

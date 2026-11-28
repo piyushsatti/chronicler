@@ -59,7 +59,7 @@ func TestPhase3TaskDOC01Acceptance(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	readJSON("../../docs/design/graphql-product/go-seams.json", &contract)
+	readJSON("../../testdata/graphql-product/go-seams.json", &contract)
 	registered := []reflect.Type{
 		reflect.TypeFor[CategoryCountView](),
 		reflect.TypeFor[CodexDirectoryResult](),
@@ -448,7 +448,7 @@ func TestPhase3TaskDOC01Acceptance(t *testing.T) {
 			Fields        []field `json:"spec_fields"`
 			ResultSDLType string  `json:"result_sdl_type"`
 		}
-		readJSON("../../docs/design/graphql-product/interfaces.json", &operations)
+		readJSON("../../testdata/graphql-product/interfaces.json", &operations)
 		seen := make(map[string]bool)
 		for _, op := range operations {
 			if op.Owner != "DOC01" {

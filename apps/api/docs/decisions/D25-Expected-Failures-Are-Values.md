@@ -41,5 +41,3 @@ pyright strict on `services/`; Strawberry union payloads at the schema edge.
 - A vertical left half-converted across more than one merge.
 - pyright strict relaxed anywhere in `services/`.
 - A caller catches an exception D25 says should be a value.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

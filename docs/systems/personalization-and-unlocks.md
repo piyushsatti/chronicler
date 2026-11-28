@@ -22,5 +22,3 @@ Catalog, ledger, settings, the `/me/personalize` page, and an admin panel to man
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/personalization-and-unlocks.md](/docs/requirements/by-system/personalization-and-unlocks.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/personalization-and-unlocks.md` (gitignored).

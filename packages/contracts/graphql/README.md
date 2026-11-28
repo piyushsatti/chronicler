@@ -34,4 +34,4 @@ The `spatial/` domain declares **pointcrawl** map SDL only. Hex-grid types, map-
 
 TypeScript codegen still emits one `src/generated/graphql.ts` from merged `schema.graphql`. Per-domain TS modules are out of scope for M1.
 
-Audit: [interface-contract-audit.md](../../../docs/audits/interface-contract-audit.md). Locked decisions: [owner-decisions.md](../../../docs/audits/owner-decisions.md) (**M1**, **C3**).
+Locked decisions: [owner-decisions.md](../../../docs/audits/owner-decisions.md) (**M1**, **C3**).

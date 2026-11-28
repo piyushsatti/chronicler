@@ -1009,8 +1009,8 @@ textarea.field-input {
 }
 
 /* === Markup/stylesheet convergence (2026-10-21) ===
-   Rules for primitives whose emitted hooks had no matching CSS
-   (.design-sync/NOTES.md "App styling defects"). Each block keys on the
+   Rules for primitives whose emitted hooks had no matching CSS.
+   Each block keys on the
    hooks the component emits; no second vocabulary. */
 
 /* AvatarGroup: overlapping horizontal row (atlas .party overlap) plus the

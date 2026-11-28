@@ -38,5 +38,3 @@ Destructive migration removing discovery tables/columns; archon gates on create/
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

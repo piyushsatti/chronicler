@@ -15,7 +15,7 @@ if (outputArg !== -1 && !process.argv[outputArg + 1])
   throw new Error('--output requires a registry path');
 const outPath =
   outputArg === -1
-    ? path.resolve(import.meta.dirname, '../docs/parity/qa-route-registry.json')
+    ? path.resolve(import.meta.dirname, '../tests/fixtures/qa-route-registry.json')
     : path.resolve(process.argv[outputArg + 1]);
 const manifestPath = path.resolve(
   import.meta.dirname,

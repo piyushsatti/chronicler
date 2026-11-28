@@ -30,5 +30,3 @@ Partial-unique indexes on `hex_entry_links` for `relation='location'`; `updateHe
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

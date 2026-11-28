@@ -2,7 +2,7 @@
 
 **Status:** locked as of 2026-10-18 (user decisions in chat)  
 **Audience:** Owner, implementers  
-**Supersedes:** open questions in [hobby-db-simplification-memo.md](hobby-db-simplification-memo.md) § Owner decisions and [bulk-crud-performance-memo.md](bulk-crud-performance-memo.md) § Owner decision (defaults there are research-only).
+**Supersedes:** open questions in `hobby-db-simplification-memo.md` § Owner decisions and `bulk-crud-performance-memo.md` § Owner decision (defaults there are research-only).
 
 **Scope:** Postgres squash, product GraphQL cutover, contracts/interface, web adoption, and backend completion gates for the hobby simplification thread.
 
@@ -26,7 +26,7 @@
 | L   | Web `@pi/contracts` | L1     | Adopt package types before major UI on new stack                                          |
 | M   | GraphQL phase 2     | M1     | Domain SDL + `_roots.graphql` part of "interface done"                                    |
 
-**Notes on divergence from audit memos:** [hobby-db-simplification-memo.md](hobby-db-simplification-memo.md) listed hex-only maps and minimal idempotency as hobby defaults; **C3** and **I2** lock the opposite product-grade choices above. **B1** + **K1** align with the convergence direction in [bulk-crud-performance-memo.md](bulk-crud-performance-memo.md).
+**Notes on divergence from audit memos:** `hobby-db-simplification-memo.md` listed hex-only maps and minimal idempotency as hobby defaults; **C3** and **I2** lock the opposite product-grade choices above. **B1** + **K1** align with the convergence direction in `bulk-crud-performance-memo.md`.
 
 **Refinements (2026-10-18 escalations):** **D1** stands with **N4** — amend [notifications](../interfaces/notifications.md) to inbox-only (no channel-delivery ledger). **F1** stands with **N3** — no `member_follows`, `dm_requests`, or `request_decisions`; amend notifications/SDL for `DM_REQUEST_DECIDED` accordingly.
 
@@ -102,9 +102,9 @@ flowchart LR
 
 | Area                              | Pointer                                                                                                                                                                                                                                    |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Schema squash and table targets   | [hobby-db-simplification-memo.md](hobby-db-simplification-memo.md)                                                                                                                                                                         |
-| Loaders, list/total, batch SQL    | [bulk-crud-performance-memo.md](bulk-crud-performance-memo.md)                                                                                                                                                                             |
-| SDL layout, OpenAPI, cutover gaps | [interface-contract-audit-summary.md](interface-contract-audit-summary.md) → [interface-contract-audit.md](interface-contract-audit.md)                                                                                                    |
+| Schema squash and table targets   | `hobby-db-simplification-memo.md`                                                                                                                                                                         |
+| Loaders, list/total, batch SQL    | `bulk-crud-performance-memo.md`                                                                                                                                                                             |
+| SDL layout, OpenAPI, cutover gaps | `interface-contract-audit-summary.md` → `interface-contract-audit.md`                                                                                                    |
 | GraphQL transport                 | **POST `/v1/graphql`** remains declared in [openapi.yaml](../../packages/contracts/openapi.yaml) (transport only; product reads/commands stay GraphQL, not duplicated as REST)                                                             |
 | Interface M1 layout               | Authoritative domain SDL under [packages/contracts/graphql/](../../packages/contracts/graphql/) (`_roots.graphql`, domain `types.graphql` / `operations.graphql`; see [PHASE2-NOTES.md](../../packages/contracts/graphql/PHASE2-NOTES.md)) |
 | Migrations authority              | [D42 Worker and migrations](../../apps/api/docs/decisions/D42-Worker-And-Migrations.md); squash **A1** implies reconcile docs/tests that still assume four goose files                                                                     |
@@ -117,10 +117,10 @@ Re-run or extend dated audit siblings when evidence drifts; this file records **
 
 | Audit                                                                      | Role                           |
 | -------------------------------------------------------------------------- | ------------------------------ |
-| [postgres-schema-audit-summary.md](postgres-schema-audit-summary.md)       | Pre-cutover table census       |
-| [interface-contract-audit-summary.md](interface-contract-audit-summary.md) | Contract vs implementation map |
-| [hobby-db-simplification-memo.md](hobby-db-simplification-memo.md)         | Research backing for **A–J**   |
-| [bulk-crud-performance-memo.md](bulk-crud-performance-memo.md)             | Research backing for **K1**    |
+| `postgres-schema-audit-summary.md`       | Pre-cutover table census       |
+| `interface-contract-audit-summary.md` | Contract vs implementation map |
+| `hobby-db-simplification-memo.md`         | Research backing for **A–J**   |
+| `bulk-crud-performance-memo.md`             | Research backing for **K1**    |
 
 ---
 

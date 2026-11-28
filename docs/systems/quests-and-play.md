@@ -24,5 +24,3 @@ The lifecycle is an explicit, named state machine, not an implicit one inferred 
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/quests-and-play.md](/docs/requirements/by-system/quests-and-play.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/quests-and-play.md` (gitignored).

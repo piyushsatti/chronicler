@@ -16,7 +16,7 @@ func TestQuestRewardWriterMatchesCanonicalSeams(t *testing.T) {
 	var contract struct {
 		Seams []struct{ ID, Interface, Signature string } `json:"provider_caller_seams"`
 	}
-	data, err := os.ReadFile("../../docs/design/graphql-product/go-seams.json")
+	data, err := os.ReadFile("../../testdata/graphql-product/go-seams.json")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -11,8 +11,6 @@ App-local decisions:
 | API | [apps/api/docs/decisions/](/apps/api/docs/decisions) |
 | Web | [apps/web/docs/decisions/](/apps/web/docs/decisions) |
 
-Long-form historical text (gitignored): `.local/docs-quarry/decisions-longform/`.
-
 ## Classification
 
 | Kind                   | Records                                                                                |

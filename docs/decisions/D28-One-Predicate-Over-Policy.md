@@ -46,5 +46,3 @@ Single predicate module; listings and backlinks call it (including joined source
 - Second `Document.visibility` branch outside the one predicate.
 - Surface listing rows without the predicate.
 - Policy state `compile_legacy_visibility` cannot express in reverse.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

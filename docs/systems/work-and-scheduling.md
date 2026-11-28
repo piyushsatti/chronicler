@@ -21,5 +21,3 @@ What runs today runs alone. One `scheduler` container, `supercronic` reading a c
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/work-and-scheduling.md](/docs/requirements/by-system/work-and-scheduling.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/work-and-scheduling.md` (gitignored).

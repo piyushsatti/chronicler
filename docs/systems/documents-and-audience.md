@@ -23,5 +23,3 @@ A document's audience is decided by exactly one engine (`resolve_audience`), int
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/documents-and-audience.md](/docs/requirements/by-system/documents-and-audience.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/documents-and-audience.md` (gitignored).

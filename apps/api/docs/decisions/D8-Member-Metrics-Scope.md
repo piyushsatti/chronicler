@@ -36,5 +36,3 @@ Shared `count_played_for_member` for milestones and GraphQL; `summariesAuthored`
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

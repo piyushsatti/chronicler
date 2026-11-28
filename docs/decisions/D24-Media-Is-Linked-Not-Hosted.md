@@ -45,5 +45,3 @@ Absence of upload handlers; ingest/announce paths must not dereference member UR
 - Anything gains the ability to write an `Asset` row.
 - A link preview, thumbnail, or embed-metadata feature is requested.
 - A pasted host serves executable content to viewers' browsers.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.
