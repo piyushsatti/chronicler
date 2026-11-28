@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     # Fresh container per job. Integration tests own Postgres via
     # testcontainers, so the job talks to the host Docker through its socket.
-    # On a fork that host is the GitHub-hosted runner, not Triton.
+    # On a fork that host is the GitHub-hosted runner.
     # No pre-started DATABASE_URL service.
     container:
       image: buildpack-deps:noble

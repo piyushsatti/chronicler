@@ -1,12 +1,12 @@
 # Release stack for staging and production, deployed only via GitHub Actions
 # (D33, D51). Do not run this file by hand against a production host; local use
-# (e.g. a Triton rehearsal) is for validating the stack with throwaway data.
+# (e.g. a local rehearsal) is for validating the stack with throwaway data.
 #
 # Containers: chronicler-api (HTTP API + background-job worker in one process),
 # chronicler-discord-bot, and two optional pieces chosen by Compose profiles:
 #   local-db  chronicler-postgres, the Compose-managed PostgreSQL (staging).
 #             Without it the API needs DATABASE_URL (hosted PostgreSQL, i.e.
-#             Supabase in production).
+#             DigitalOcean Managed PostgreSQL in production).
 #   tunnel    chronicler-cloudflared, the Cloudflare Tunnel connector that
 #             publishes the API (production). The VM has no inbound ports.
 #             Staging uses a tunnel on its host instead and leaves this off.

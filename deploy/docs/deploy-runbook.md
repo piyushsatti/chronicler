@@ -6,7 +6,7 @@
 
 A staging release starts from a tag in `staging-YYYY.MM.DD.N` form on a selected commit. There is no staging branch and no manual dispatch. [`deploy-staging.yml`](/.github/workflows/deploy-staging.yml) runs on a self-hosted runner on the owner's machine. It runs the backend with Docker Compose and its own PostgreSQL, exposes the API through a Cloudflare Tunnel on that host at `chronicler-api.piyushsatti.com`, and deploys the frontend to Vercel at `chronicler.piyushsatti.com`.
 
-A production release starts from a CalVer tag in `YYYY.MM.DD` or `YYYY.MM.DD.N` form. The tag must point to a commit on `main`. [`deploy-production.yml`](/.github/workflows/deploy-production.yml) runs the backend on one VM with [`compose.production.yaml`](/deploy/compose.production.yaml): the API and bot use Supabase PostgreSQL through `DATABASE_URL`, and a `cloudflared` container in the same stack publishes the API at `chronicler-prod-api.piyushsatti.com`. It then deploys the frontend to Vercel at `chronicler.smokebombstudios.com`, which rewrites API paths to that origin. The target is recorded in [D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md).
+A production release starts from a CalVer tag in `YYYY.MM.DD` or `YYYY.MM.DD.N` form. The tag must point to a commit on `main`. [`deploy-production.yml`](/.github/workflows/deploy-production.yml) runs the backend on one VM with [`compose.production.yaml`](/deploy/compose.production.yaml): the API and bot use DigitalOcean Managed PostgreSQL through `DATABASE_URL`, and a `cloudflared` container in the same stack publishes the API at `chronicler-prod-api.piyushsatti.com`. It then deploys the frontend to Vercel at `chronicler.smokebombstudios.com`, which rewrites API paths to that origin. The target is recorded in [D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md).
 
 Production deploy, promotion, and rollback use one admitted Actions run under [D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md) and the [release interface](/docs/interfaces/actions-releases.md). If a required gate or Actions run is unavailable, production change stops.
 
@@ -49,7 +49,7 @@ Provider settings, the tunnel, and the Vercel project are unverified, and no end
 
 ## Production release
 
-The Supabase Data API is unused. Migration `0016_revoke_data_api_grants.sql` removes table and sequence grants for `anon` and `authenticated`, including the migrating role's default privileges for future objects. It does nothing when those roles do not exist.
+Migration `0016_revoke_data_api_grants.sql` still exists and still runs; it revokes the `anon` and `authenticated` grants (and the migrating role's default privileges) that a previous provider created, and does nothing when those roles do not exist, so it is harmless now.
 
 Cut a production release by tagging a commit that is on `main` and pushing the tag:
 
@@ -68,7 +68,7 @@ Gaps against the [release contract](/docs/interfaces/actions-releases.md): image
 
 Environment `production` secrets are those of `staging` except `POSTGRES_PASSWORD` (and the `POSTGRES_*` variables), plus two:
 
-- `DATABASE_URL`: the Supabase session pooler URI, `postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres?sslmode=require`. Percent-encode reserved characters in the password. An optional `&pool_max_conns=N` caps the API's pool; without it pgxpool uses the greater of 4 and the CPU count, which is 4 on the 2 vCPU VM. `migrate` and `scripts/backup-db` strip it because libpq rejects it. The workflow rejects a value that is not a `postgres://` or `postgresql://` URL and one containing a single quote or newline.
+- `DATABASE_URL`: the DigitalOcean Managed PostgreSQL connection URI, `postgresql://<user>:<password>@<host>:<port>/<database>?sslmode=require`. Percent-encode reserved characters in the password. An optional `&pool_max_conns=N` caps the API's pool; without it pgxpool uses the greater of 4 and the CPU count, which is 4 on the 1 vCPU droplet. `migrate` and `scripts/backup-db` strip it because libpq rejects it. The workflow rejects a value that is not a `postgres://` or `postgresql://` URL and one containing a single quote or newline.
 - `CLOUDFLARE_TUNNEL_TOKEN`: the token of the remotely managed tunnel, passed to the connector as `TUNNEL_TOKEN`.
 
 Optional variables `SNIFFER_ENABLED` and `BOT_HEARTBEAT_ENABLED` accept only empty, `true`, or `false`; unset keeps today's defaults (sniffer off, heartbeat on). The workflow pins both in the job environment and writes each to the env file only when set.
@@ -80,7 +80,7 @@ Planned names, pending owner confirmation: GitHub environment `production`; secr
 One-time setup the owner performs, none of it verified:
 
 - Prepare the VM and install the runner as described in [Production VM](/deploy/docs/production-vm.md).
-- Create the Supabase project and copy its session pooler URI into the `DATABASE_URL` secret.
+- Create the Managed PostgreSQL cluster and copy its connection URI into the `DATABASE_URL` secret.
 - In Cloudflare, create a remotely managed tunnel, store its token as `CLOUDFLARE_TUNNEL_TOKEN`, and add the public hostname `chronicler-prod-api.piyushsatti.com` with service `http://chronicler-api:8080` ([create a remote tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/)).
 - In the same zone, add the WAF custom rule that replaces Caddy's ingest block ([create a custom rule](https://developers.cloudflare.com/waf/custom-rules/create-dashboard/)): expression `(http.host eq "chronicler-prod-api.piyushsatti.com" and starts_with(http.request.uri.path, "/v1/ingest/"))`, action Block. Keep [URL normalization](https://developers.cloudflare.com/rules/normalization/) on so encoded paths match. The bot reaches ingest over the container network, so the rule affects only public traffic. After the first release, confirm a public `POST` without the secret to an ingest path is blocked by Cloudflare (403) rather than answered by the API (401, since it still requires the machine credential).
 - Create the Vercel production project with Root Directory `apps/web` (include source files outside the root directory), attach `chronicler.smokebombstudios.com`, and disable its Git auto-deploy. `vercel.json` carries the same monorepo install and build commands as `vercel.staging.json`.
@@ -95,4 +95,4 @@ Before a production release, the workflow validates the tag and its ancestry on 
 
 ## Related guides
 
-[Production VM](/deploy/docs/production-vm.md), [database backups](/deploy/docs/supabase-backups.md), [Vercel routing](/deploy/docs/vercel-frontend.md), [Vercel promotion](/deploy/docs/vercel-promotion.md), and [secrets](/deploy/docs/secrets-overview.md) describe their respective boundaries.
+[Production VM](/deploy/docs/production-vm.md), [database backups](/deploy/docs/database-backups.md), [Vercel routing](/deploy/docs/vercel-frontend.md), [Vercel promotion](/deploy/docs/vercel-promotion.md), and [secrets](/deploy/docs/secrets-overview.md) describe their respective boundaries.
