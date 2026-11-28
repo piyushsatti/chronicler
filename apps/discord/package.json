@@ -10,6 +10,7 @@
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run --config vitest.config.ts tests/unit tests/integration tests/e2e",
+    "test:ci": "vitest run --config vitest.config.ts tests/unit tests/integration",
     "test:unit": "vitest run --config vitest.config.ts tests/unit",
     "test:integration": "vitest run --config vitest.config.ts tests/integration",
     "test:live-ingest": "vitest run --config vitest.config.ts tests/integration/live-ingest.test.ts",

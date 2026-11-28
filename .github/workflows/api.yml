@@ -10,11 +10,37 @@ on:
       - 'apps/web/src/**/*.graphql'
       - 'packages/contracts/**'
       - 'scripts/merge-graphql-schema'
+      - 'package.json'
+      - 'bun.lock'
       - '.github/workflows/api.yml'
   pull_request:
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      go: ${{ steps.filter.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            go:
+              - 'apps/api/**'
+              - 'apps/web/src/**/*.graphql'
+              - 'packages/contracts/**'
+              - 'scripts/merge-graphql-schema'
+              - 'package.json'
+              - 'bun.lock'
+              - '.github/workflows/api.yml'
+
   go:
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
     runs-on: ubuntu-latest
     # Fresh container per job. Integration tests own Postgres via
     # testcontainers, so the job talks to the host Docker through its socket.
