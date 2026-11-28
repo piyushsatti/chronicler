@@ -1,6 +1,6 @@
 # API design notes
 
-Quarry design essays (`.local/docs-quarry/design-longform/api/`, gitignored) are a local archive only. Living authority for these cross-app seams is [docs/interfaces/](/docs/interfaces/README.md).
+Living authority for these cross-app seams is [docs/interfaces/](/docs/interfaces/README.md).
 
 | Topic                 | Interface / decision                                               |
 | --------------------- | ------------------------------------------------------------------ |

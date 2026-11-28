@@ -40,7 +40,7 @@ func TestPhase3TaskQUE01Acceptance(t *testing.T) {
 			ValueOwner string `json:"value_owner"`
 		} `json:"loaders"`
 	}
-	data, err := os.ReadFile("../../docs/design/graphql-product/go-seams.json")
+	data, err := os.ReadFile("../../testdata/graphql-product/go-seams.json")
 	if err != nil {
 		t.Fatal(err)
 	}

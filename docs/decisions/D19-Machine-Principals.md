@@ -44,5 +44,3 @@ Ingest stays a single-purpose machine endpoint. Human and machine writers remain
 
 - `AGENT_ENABLED` is to be turned on in production → the per-environment Discord application above is due.
 - Meaningful pre-resolution GraphQL cost measured → revisit gateway placement.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

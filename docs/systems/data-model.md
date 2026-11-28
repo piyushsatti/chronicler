@@ -21,5 +21,3 @@ The target is ten aggregate roots, not forty-five table-scoped repositories.
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/data-model.md](/docs/requirements/by-system/data-model.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/data-model.md` (gitignored).

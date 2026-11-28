@@ -52,5 +52,3 @@ Import-graph pytest (or future lint); aggregate migrations delete absorbed repo 
 - Aggregate half-migrated across more than one merge.
 - Same-transaction pair found that crosses two roots without a modeled cross-root transaction.
 - Root grows past ~15 public methods after migration (`QuestsRepo` at 28 is the warning).
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

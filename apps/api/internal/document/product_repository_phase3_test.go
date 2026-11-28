@@ -47,7 +47,7 @@ func TestPhase3TaskDOC02Acceptance(t *testing.T) {
 		} `json:"provider_caller_seams"`
 		Additional map[string]json.RawMessage `json:"additional_types"`
 	}
-	data, err := os.ReadFile("../../docs/design/graphql-product/go-seams.json")
+	data, err := os.ReadFile("../../testdata/graphql-product/go-seams.json")
 	if err != nil {
 		t.Fatal(err)
 	}

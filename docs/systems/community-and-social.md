@@ -22,5 +22,3 @@ Profiles, availability, directories, follows, and requests work end to end, wire
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/community-and-social.md](/docs/requirements/by-system/community-and-social.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/community-and-social.md` (gitignored).

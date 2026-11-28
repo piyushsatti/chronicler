@@ -14,7 +14,7 @@
    - .dm / .dm .fam chip rules removed (round 3); their only user, AtlasDmChip, was deleted.
    - No all-caps labels (round 3 L7 S1): .eyebrow, .live-band .lbl, .tbl th and
      .gameinfo .k are sentence case in the body face; .eyebrow is no longer mono.
-   The source hash pinned for this file in docs/parity/qa-route-registry.json
+   The source hash pinned for this file in tests/fixtures/qa-route-registry.json
    predates these edits; that receipt needs a fresh review, not a re-pinned hash. */
 
 /* issue 453: atlas-vendor/atlas-tokens.css (68 duplicate props) was deleted — every

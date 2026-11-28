@@ -22,7 +22,7 @@ func TestPhase3TaskMEM04AssessmentWriterContract(t *testing.T) {
 		} `json:"provider_caller_seams"`
 		Additional map[string]json.RawMessage `json:"additional_types"`
 	}
-	data, err := os.ReadFile("../../docs/design/graphql-product/go-seams.json")
+	data, err := os.ReadFile("../../testdata/graphql-product/go-seams.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -132,5 +132,4 @@ func TestPhase3TaskMEM04AssessmentWriterContract(t *testing.T) {
 // Responsibility: Typed repository/read/write contracts and CommandRepos; no transaction ownership.
 // Dependencies: P01, MEM01.
 // Acceptance: TASK-MEM02, AUTH-member, BATCH-member. No runtime behavior is implemented.
-// Exact declarations: apps/api/docs/design/graphql-product/go-seams.json.
-// Task handoff: .local/plans/graphql-implementation/phase2/handoffs/MEM02.json.
+// Exact declarations: apps/api/testdata/graphql-product/go-seams.json.

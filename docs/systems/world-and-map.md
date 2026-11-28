@@ -24,5 +24,3 @@ A node without a linked location Document remains public. When a location Docume
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/world-and-map.md](/docs/requirements/by-system/world-and-map.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/world-and-map.md` (gitignored).

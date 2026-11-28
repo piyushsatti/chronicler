@@ -40,5 +40,3 @@
 - Pool waits in production.
 - Resolver measured holding DB work during slow non-DB work.
 - Surface opened to untrusted clients (revisit depth limits).
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

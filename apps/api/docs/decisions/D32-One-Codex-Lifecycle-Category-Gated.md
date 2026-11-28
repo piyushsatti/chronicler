@@ -30,7 +30,7 @@
 
 ## Consequences
 
-This ruling remains binding until a reopen trigger fires or a new ADR supersedes it. Long-form evidence (if any) remains in `.local/docs-quarry/decisions-longform/`.
+This ruling remains binding until a reopen trigger fires or a new ADR supersedes it.
 
 ## Enforced by
 

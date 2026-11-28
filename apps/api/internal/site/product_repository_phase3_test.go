@@ -32,7 +32,7 @@ func TestPhase3TaskSIT02Acceptance(t *testing.T) {
 		ReadRepos    map[string]map[string]string `json:"read_repos"`
 		Additional   map[string]json.RawMessage   `json:"additional_types"`
 	}
-	data, err := os.ReadFile("../../docs/design/graphql-product/go-seams.json")
+	data, err := os.ReadFile("../../testdata/graphql-product/go-seams.json")
 	if err != nil {
 		t.Fatal(err)
 	}

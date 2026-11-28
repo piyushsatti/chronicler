@@ -47,5 +47,3 @@ Existing bodies with uppercase DM callouts may be public until reclassified. Sum
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

@@ -33,5 +33,3 @@ Upsert and read paths resolve summaries by document id only. Slug or frontmatter
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

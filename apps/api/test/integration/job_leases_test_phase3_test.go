@@ -4,5 +4,4 @@ package integration_test
 // Responsibility: Adapt exact checked queue/agent/Quest factory constructors, preserve real original assertions and add configuration-failure/no-effect observation.
 // Dependencies: J01, LEGJ-01, LEGJ-02, DB01.
 // Acceptance: TASK-LEGJ-03, AUTH-shared, BATCH-shared. No runtime behavior is implemented.
-// Exact declarations: apps/api/docs/design/graphql-product/go-seams.json.
-// Task handoff: .local/plans/graphql-implementation/phase2/handoffs/LEGJ-03.json.
+// Exact declarations: apps/api/testdata/graphql-product/go-seams.json.

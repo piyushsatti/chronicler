@@ -20,5 +20,5 @@ Gallery and token gates in legacy CI depend on deterministic design fixtures. MS
 
 ## Verification
 
-- Port or waive each legacy `*.designMode.test.tsx` row in `component-matrix.csv`.
+- Port or waive each legacy `*.designMode.test.tsx` row.
 - Phase 9: design walkthrough row in `e2e-port-list.md`.

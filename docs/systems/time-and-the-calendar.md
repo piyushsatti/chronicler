@@ -22,5 +22,3 @@ One clock, table not formula. An admin-set `time_anchors` calibration point feed
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/time-and-the-calendar.md](/docs/requirements/by-system/time-and-the-calendar.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/time-and-the-calendar.md` (gitignored).

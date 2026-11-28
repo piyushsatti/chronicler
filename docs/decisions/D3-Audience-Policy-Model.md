@@ -38,5 +38,3 @@ Body reads assemble per viewer without a per-viewer cached blob ([D4](/docs/deci
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

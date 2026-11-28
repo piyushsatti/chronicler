@@ -45,5 +45,3 @@ Migration of foldable gates to `document.create.*` permissions; removal of direc
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

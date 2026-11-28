@@ -99,4 +99,3 @@ CI runs the design gates through `bun run lint` (`scripts/design-gates/run-all.m
 ## Gallery and design sync
 
 - The in-app gallery (`src/features/gallery/`) renders one entry per registry primitive.
-- `apps/web/.design-sync/` holds the inputs that sync this design system to a claude.ai/design project, so its design agent builds with these components. It includes the curated entry `ds-pkg/index.ts`, the `DsRoot` theme wrapper, authored previews and the conventions header. Read `.design-sync/NOTES.md` before re-syncing.

@@ -31,5 +31,3 @@ Per-request assembly in document read services; no cache keys on scoped body pat
 ## Reopen triggers
 
 - A written ADR supersedes this decision.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

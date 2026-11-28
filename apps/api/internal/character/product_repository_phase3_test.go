@@ -4,8 +4,7 @@ package character
 // Responsibility: Typed repository/read/write contracts and CommandRepos; no transaction ownership.
 // Dependencies: P01, CHA01.
 // Acceptance: TASK-CHA02, AUTH-character, BATCH-character. No runtime behavior is implemented.
-// Exact declarations: apps/api/docs/design/graphql-product/go-seams.json.
-// Task handoff: .local/plans/graphql-implementation/phase2/handoffs/CHA02.json.
+// Exact declarations: apps/api/testdata/graphql-product/go-seams.json.
 
 import (
 	"bytes"
@@ -42,7 +41,7 @@ func TestPhase3TaskCHA02Acceptance(t *testing.T) {
 		} `json:"provider_caller_seams"`
 		Additional map[string]json.RawMessage `json:"additional_types"`
 	}
-	data, err := os.ReadFile("../../docs/design/graphql-product/go-seams.json")
+	data, err := os.ReadFile("../../testdata/graphql-product/go-seams.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -255,5 +254,4 @@ func resolveCharacterContractType(t *testing.T, expr ast.Expr, types map[string]
 // Responsibility: Typed repository/read/write contracts and CommandRepos; no transaction ownership.
 // Dependencies: P01, CHA01.
 // Acceptance: TASK-CHA02, AUTH-character, BATCH-character. No runtime behavior is implemented.
-// Exact declarations: apps/api/docs/design/graphql-product/go-seams.json.
-// Task handoff: .local/plans/graphql-implementation/phase2/handoffs/CHA02.json.
+// Exact declarations: apps/api/testdata/graphql-product/go-seams.json.

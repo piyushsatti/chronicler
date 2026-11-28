@@ -89,7 +89,7 @@ Use existing app tests and CI as acceptance journeys, selected for the actual ch
 
 Apply the canonical skill's ownership and review contracts. Record existing writers, dirty files and exclusions in each run's briefs. `scripts/verify` includes hooks that can rewrite files: run fixing all-files gates in an isolated checkout when the source checkout contains unrelated work. Use the recorded revision plus only the agreed patch; do not copy another checkout's virtual environment or secrets. Preserve effective global/project guidance, configuration/trust, model and execution controls, and record parity before treating an isolated run as qualification.
 
-Keep the canonical skill's per-run evidence under ignored `.local/workflow-runs/`, outside the shared skill, using its `scripts/session.py` helper where applicable. Each session state must identify the checkout where its commands execute. For disposable checkouts, keep primary evidence in the persistent source run directory, outside resources scheduled for deletion; verify retained reports/logs before cleanup. `/tmp` alone is insufficient, and local persistence is not a remote backup. Keep run state out of living documentation and retain one canonical endpoint-review memory.
+Keep the canonical skill's per-run evidence under ignored `.local/workflow-runs/`, outside the shared skill, using its `scripts/session.py` helper where applicable. Each session state must identify the checkout where its commands execute. For disposable checkouts, keep primary evidence in the persistent source run directory, outside resources scheduled for deletion; verify retained reports/logs before cleanup. `/tmp` alone is insufficient, and local persistence is not a remote backup. Keep run state out of living documentation.
 
 For fresh-session qualification, follow the canonical skill's activation and acceptance requirements using the repository lanes above. Inspect owned processes after timeouts before retrying or cleaning up; a timeout receipt does not prove child termination. Keep evidence outside any checkout scheduled for cleanup.
 
@@ -134,7 +134,6 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 - Do not paste session plans, chat transcripts, or RTM dumps into living docs.
 - Label scaffold or partial behavior clearly; do not present planned design as shipped.
 - Code that changes a boundary cites an interface (and its decision) or opens an issue first.
-- Optional local archaeology: gitignored `.local/docs-quarry/` — not authority.
 
 ## Releases and changelog
 

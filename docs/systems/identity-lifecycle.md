@@ -26,5 +26,3 @@ quietly edit the requirements.
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/identity-lifecycle.md](/docs/requirements/by-system/identity-lifecycle.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/identity-lifecycle.md` (gitignored).

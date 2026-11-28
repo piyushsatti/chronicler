@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'nod
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import registryJson from '../../docs/parity/qa-route-registry.json';
+import registryJson from '../fixtures/qa-route-registry.json';
 import { ROUTE_MANIFEST_PATHS } from '../../src/routes/routeManifest.js';
 
 type Registry = Omit<typeof registryJson, 'manifestCoverage' | 'reviewedReceipts'> & {

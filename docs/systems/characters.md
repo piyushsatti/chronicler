@@ -22,5 +22,3 @@ A character has exactly one owner, `characters.owner_id`, set once at creation a
 ## Requirements
 
 R-ids for this system: [../requirements/by-system/characters.md](/docs/requirements/by-system/characters.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
-
-Long-form historical system essay: `.local/docs-quarry/systems-longform/characters.md` (gitignored).

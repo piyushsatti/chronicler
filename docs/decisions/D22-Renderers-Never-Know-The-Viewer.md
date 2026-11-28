@@ -44,5 +44,3 @@ Server redaction before GraphQL returns body fields; deletion of client classifi
 
 - A renderer gains viewer identity or re-parses for enforcement.
 - A second `(kind, category)` classifier appears outside the one module.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.

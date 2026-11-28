@@ -43,5 +43,3 @@ Deploy admission requires a current restore point before migrations. When the re
 
 - Second copy strategy required before launch (LIFE-5 reduced scope).
 - Restore drill cadence (LIFE-7) not decided here.
-
-Long-form evidence remains in `.local/docs-quarry/decisions-longform/`.
