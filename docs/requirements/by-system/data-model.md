@@ -1,6 +1,6 @@
 # Requirements — The data model has ten nouns, not forty-five, and each owns a door
 
-System: [data-model.md](/docs/systems/data-model.md)
+System: [data-model.md](/docs/systems/api/data-model/README.md)
 
 ## Requirements
 

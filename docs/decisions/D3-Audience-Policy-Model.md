@@ -3,7 +3,7 @@
 **Status:** decided 2026-07-15, revised 2026-07-17. Audited 2026-07-25: implemented,
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [scoped-body](/docs/interfaces/scoped-body.md)
+**Interface:** [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)
 
 ## Context
 

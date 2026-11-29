@@ -3,7 +3,7 @@
 **Status:** decided 2026-07-31; amended 2026-09-16; amended 2026-11-07  
 **Kind:** boundary  
 **Owner:** global (`docs/decisions/`)  
-**Interface:** [live-authority](/docs/interfaces/live-authority.md)
+**Interface:** [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)
 
 ## Context
 
@@ -22,7 +22,7 @@ Ownership, permission and audience checks ask who the caller is. The existence o
 - A privileged result must retain caller context; a nominally public resolver cannot drop authority when the result should differ for that caller.
 - Record an actual override distinctly from an ordinary allowed action, without protected body or policy data.
 
-The document author's raw-body grant and the approved per-viewer block rule remain governed by [scoped-body](/docs/interfaces/scoped-body.md). The player-character exception changes neither document grants nor other aggregates' rules.
+The document author's raw-body grant and the approved per-viewer block rule remain governed by [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md). The player-character exception changes neither document grants nor other aggregates' rules.
 
 ## Alternatives rejected
 
@@ -36,7 +36,7 @@ The September amendment supersedes July's universal wording for player-character
 
 ## Enforced by
 
-`Specification.Allows`, `ScopeFromAuthority` and `TestAdminBlockOverrideAuditOmitsProtectedBytes` cover document administrator bypass and its audit distinction. [live-authority](/docs/interfaces/live-authority.md) records remaining platform-owner representation, cross-aggregate declaration and override-audit gaps; complete D29 conformance is **not enforced**.
+`Specification.Allows`, `ScopeFromAuthority` and `TestAdminBlockOverrideAuditOmitsProtectedBytes` cover document administrator bypass and its audit distinction. [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md) records remaining platform-owner representation, cross-aggregate declaration and override-audit gaps; complete D29 conformance is **not enforced**.
 
 ## Reopen triggers
 

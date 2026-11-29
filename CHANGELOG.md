@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Last Game Played quests reshuffle live ([#213](https://github.com/piyushsatti/chronicler/issues/213)). After the DM fills by last played, a later signup takes an open seat, or the fill seat with the most recent last game when they played longer ago. DM picks and manual adds stay. Seat notices wait for the first player-list publish, or for Mark played. The quest page tells DMs and players while seats can still change.
 - Production release workflow `deploy-production.yml`: a CalVer tag on `main` deploys the backend to one VM and the frontend to Vercel. Production runs the API behind a Cloudflare Tunnel (`chronicler-cloudflared`) with DigitalOcean Managed PostgreSQL through `DATABASE_URL`, takes a `pg_dump` restore point before migrations (`scripts/backup-db -u`), and publishes at `chronicler-prod-api.piyushsatti.com`. The production runner carries only the `chronicler-production` label, and its pre-job hook (`deploy/runner/production-job-started.sh`) refuses every other job. Decision: [D51](docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md).
 - New Discord sign-ins start as guests; approving their first character grants player eligibility for quest signup. Existing members retain their roles.
-- Agent HTTP-first port: `apps/agent` uv project (`chronicler.agent` / `archive` / `qa`), API claim/complete job pipeline, Archive MCP + LanceDB, deploy compose without RabbitMQ, `agent.yml` CI. Docs: [agent-qa-http](docs/interfaces/agent-qa-http.md), D43.
+- Agent HTTP-first port: `apps/agent` uv project (`chronicler.agent` / `archive` / `qa`), API claim/complete job pipeline, Archive MCP + LanceDB, deploy compose without RabbitMQ, `agent.yml` CI. Docs: [agent-qa-http](docs/interfaces/agent--api.md), D43.
 - Repo CI scaffold: `.github/workflows/repo.yml` and `scripts/verify-repo` (docs lint, Prettier, Ruff, Pyright). Web and agent apps stay out of that job.
 - Monorepo scaffold: `apps/api`, `apps/web`, `apps/discord`, `apps/agent`, `packages/contracts`.
 - Root tooling: Bun workspaces, uv dev group, `scripts/setup`, `scripts/verify`, GraphQL `export-schema` / `check-schema`.
@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Read Discord activity totals only when selected in GraphQL, and batch region and map assignment facts through the existing authorization policy.
 - Port Legacy Home, Tavern Board, Chronicles, Codex, Community, and Rules presentation onto current GraphQL adapters and PageHost. Home drops archive buckets and unsupported beginner counts; media controls remain usable on compact and wide layouts. Codex uses server filters and bounded paging; rule cards open the current document reader. Community uses public availability and character-roster reads, and unavailable avatar images fall back to initials.
 - Make `/codex/:slug` the canonical Codex reader. Typed slug aliases share that reader; typed UUID aliases resolve readable `codex_entry` document metadata first. Existing editor routes retain precedence; new Codex titles normalizing to `new` allocate from `new-entry` so their reader URLs remain reachable.
-- Docs refactor: links flow map → interfaces → app docs; boundary decisions shortened. See [docs/start-here.md](docs/start-here.md).
+- Docs refactor: links flow map → interfaces → app docs; boundary decisions shortened. See [docs/README.md](docs/README.md).
 - Project license set to GNU GPL version 2 (same as the Linux kernel).
 
 ### Fixed

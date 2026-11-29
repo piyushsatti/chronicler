@@ -3,7 +3,7 @@
 **Status:** decided 2026-10-29  
 **Kind:** boundary  
 **Owner:** global (`docs/decisions/`)  
-**Interface:** [discord-sensor](/docs/interfaces/discord-sensor.md)
+**Interface:** [discord-sensor](/docs/interfaces/discord--api.md)
 
 ## Context
 
@@ -17,7 +17,7 @@ Quest deletion increments the desired revision, tombstones the row, and admits d
 
 Cancelled or deleted quests show `Cancelled` or `Deleted` in the announcement's Game Information status row and create no missing message, event, or thread. Read a stored event before the start-time guard. A scheduled event becomes canceled, an active event becomes completed, and terminal events remain unchanged. Missing, malformed, or unsupported remote status requires repair without replacing stored IDs. These transitions follow the [Discord scheduled-event reference](https://docs.discord.com/developers/resources/guild-scheduled-event).
 
-The 2026-10-29 D8 amendment restores the masked quest-title link, member-projected brief, optional role line, and Game Information block. The block lists schedule and duration, DM, stored status in title case, stored average party level or `Any`, quest link, and event link or `Pending`. Tombstones show `Deleted`. Only the configured role may notify through `allowed_mentions`. Truncate the brief first with an ellipsis to retain the entire block within Discord's 2,000-character content limit. The implementation counts UTF-16 code units conservatively ([Create Message](https://docs.discord.com/developers/resources/message#create-message)). The [repair runbook](/deploy/docs/discord-repair.md) shows the layout.
+The 2026-10-29 D8 amendment restores the masked quest-title link, member-projected brief, optional role line, and Game Information block. The block lists schedule and duration, DM, stored status in title case, stored average party level or `Any`, quest link, and event link or `Pending`. Tombstones show `Deleted`. Only the configured role may notify through `allowed_mentions`. Truncate the brief first with an ellipsis to retain the entire block within Discord's 2,000-character content limit. The implementation counts UTF-16 code units conservatively ([Create Message](https://docs.discord.com/developers/resources/message#create-message)). The [repair runbook](/docs/systems/operations/discord-repair.md) shows the layout.
 
 The D9 amendment creates an event for every future quest that is neither cancelled nor deleted. A configured voice channel uses `VOICE` (`2`), its channel ID, and null entity metadata. Without one, use `EXTERNAL` (`3`), a null channel, and `entity_metadata.location` containing the quest URL, capped at 100 characters. The end is the start plus duration. Reconcile both type changes on the stored event. Keep ordinary events whose start is in the past unchanged.
 
@@ -36,7 +36,7 @@ Persist each returned message, event, or thread ID under `context.WithoutCancel`
 
 ## Consequences
 
-Terminal cleanup can require operator repair. A lost creation response remains ambiguous, and a retry outside the nonce window can duplicate a message. Neither IDs nor authoritative quest state move to the bot. Repair follows [discord-repair](/deploy/docs/discord-repair.md).
+Terminal cleanup can require operator repair. A lost creation response remains ambiguous, and a retry outside the nonce window can duplicate a message. Neither IDs nor authoritative quest state move to the bot. Repair follows [discord-repair](/docs/systems/operations/discord-repair.md).
 
 ## Enforced by
 

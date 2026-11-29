@@ -1,6 +1,6 @@
 # Requirements — A quest is a five-state machine with two owners, and its written record outlives both
 
-System: [quests-and-play.md](/docs/systems/quests-and-play.md)
+System: [quests-and-play.md](/docs/systems/api/quests-and-play/README.md)
 
 ## Requirements
 

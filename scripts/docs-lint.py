@@ -8,7 +8,6 @@ Checks:
 - Decision files ≤100 lines
 - Interface required sections
 - No file:line evidence; no wiki / epic working-file cites
-- App docs must not link into /docs/systems/ essays
 
 Exit 0 if clean, 1 if findings.
 """
@@ -22,11 +21,9 @@ REPO = Path(__file__).resolve().parents[1]
 
 LIVING_ROOTS = [
     REPO / "docs",
+    # decision folders still beside code, until they move into docs/decisions/
     REPO / "apps" / "api" / "docs",
     REPO / "apps" / "web" / "docs",
-    REPO / "apps" / "discord" / "docs",
-    REPO / "apps" / "agent" / "docs",
-    REPO / "deploy" / "docs",
 ]
 
 HUBS = [REPO / "AGENTS.md", REPO / "CONTRIBUTING.md", REPO / "README.md"]
@@ -41,8 +38,12 @@ FORBIDDEN = [
 ]
 CONTRIBUTING_SKIP = {"wiki URL", "epic working file"}
 
-INTERFACE_REQUIRED = ["## Rule", "## Enforcement", "## Provider", "## Consumers"]
-SYSTEM_ESSAY_LINK = re.compile(r"/docs/systems/[a-z0-9-]+\.md")
+INTERFACE_REQUIRED = [
+    "## What passes",
+    "## Rules both sides follow",
+    "## Transport",
+    "## Carries",
+]
 PLACEHOLDER_DOC = re.compile(r"^#\s*Placeholder\s*$", re.I | re.M)
 
 # Beyond a title: need this much non-heading body (chars).
@@ -206,15 +207,6 @@ def check_links_and_patterns(findings: list[str]) -> None:
                     else "empty or placeholder"
                 )
                 findings.append(f"{rel}: link target {kind} → {file_part}")
-
-        if str(rel).startswith("apps/") and "/docs/" in str(rel):
-            for m in LINK_RE.finditer(text):
-                t = m.group(2)
-                if SYSTEM_ESSAY_LINK.search(t):
-                    findings.append(
-                        f"{rel}: app doc links to system essay ({t}) — "
-                        "link interfaces only"
-                    )
 
 
 def main() -> int:

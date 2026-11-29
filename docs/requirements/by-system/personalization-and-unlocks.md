@@ -1,6 +1,6 @@
 # Requirements — A member's cosmetics are recomputed on every read, and achievements are just one more rule type
 
-System: [personalization-and-unlocks.md](/docs/systems/personalization-and-unlocks.md)
+System: [personalization-and-unlocks.md](/docs/systems/api/personalization-and-unlocks/README.md)
 
 ## Requirements
 

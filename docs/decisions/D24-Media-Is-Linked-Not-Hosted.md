@@ -3,7 +3,7 @@
 **Status:** decided 2026-07-28
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [media-linked](/docs/interfaces/media-linked.md)
+**Interface:** [media-linked](/docs/interfaces/web--api.md#rules-both-sides-follow)
 
 ## Context
 

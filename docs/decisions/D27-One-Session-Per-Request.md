@@ -3,7 +3,7 @@
 **Status:** decided 2026-07-28; **superseded 2026-07-30** for session shape (see below)
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [session-audience](/docs/interfaces/session-audience.md)
+**Interface:** [session-audience](/docs/systems/api/serving-a-request/session-audience.md)
 
 ## Context
 

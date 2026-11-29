@@ -3,7 +3,7 @@
 **Status:** accepted 2026-10-10  
 **Kind:** local  
 **Owner:** `apps/api/docs/decisions/`  
-**Interface:** [agent-qa-http](/docs/interfaces/agent-qa-http.md)
+**Interface:** [agent-qa-http](/docs/interfaces/agent--api.md)
 
 ## Decision
 

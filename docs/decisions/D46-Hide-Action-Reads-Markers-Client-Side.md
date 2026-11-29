@@ -3,7 +3,7 @@
 **Status:** decided 2026-10-28
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [scoped-body](/docs/interfaces/scoped-body.md)
+**Interface:** [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)
 
 ## Context
 
@@ -11,7 +11,7 @@ Authors asked for an easy way to hide text without typing marker syntax. The edi
 
 ## Decision
 
-Named pattern: **conformist client reader verified by shared conformance vectors**. The client adopts the server's grammar unchanged (conformist, not a translation), and both runtimes are tested against the same vectors. This follows [scoped-body](/docs/interfaces/scoped-body.md): "editor validation must consume those vectors".
+Named pattern: **conformist client reader verified by shared conformance vectors**. The client adopts the server's grammar unchanged (conformist, not a translation), and both runtimes are tested against the same vectors. This follows [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md): "editor validation must consume those vectors".
 
 `apps/web/src/components/interactive/markdown-editor/hideMarkers.ts` reads audience tokens with the same boundary and precedence as `classifyMarkerLine` / `classifyMarkers` in `apps/api/internal/document/body.go`. The Hide action uses it for two things only:
 

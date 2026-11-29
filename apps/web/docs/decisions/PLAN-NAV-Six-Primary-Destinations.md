@@ -21,7 +21,7 @@ The product-surface description follows the six primary destinations. This decis
 
 ## Enforced by
 
-`PRIMARY_DESTINATIONS` and `destinationsForAuth` in [`destinations.ts`](/apps/web/src/chrome/destinations.ts) define the primary list and conditional Verification link. The responsive allocation remains documented in [Web architecture](/apps/web/docs/architecture.md#responsive-layout).
+`PRIMARY_DESTINATIONS` and `destinationsForAuth` in [`destinations.ts`](/apps/web/src/chrome/destinations.ts) define the primary list and conditional Verification link. The responsive allocation remains documented in [Web architecture](/docs/systems/web/architecture.md#responsive-layout).
 
 ## Reopen triggers
 

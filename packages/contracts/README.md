@@ -26,4 +26,4 @@ bun run --filter contracts build
 
 The Go API is generated from these files. It is not the source of the contract.
 
-The split SDL is the accepted product contract. Recursive discovery is validated before the root-controlled aggregate is replaced. [Consumer breaking changes](/packages/contracts/docs/product-cutover.md) and [field routing](/packages/contracts/field-routing.md) describe the planned cutover; publication does not implement the backend or migrate frontend adapters.
+The split SDL is the accepted product contract. Recursive discovery is validated before the root-controlled aggregate is replaced. [Consumer breaking changes](/docs/systems/api/contracts/product-cutover.md) and [field routing](/packages/contracts/field-routing.md) describe the planned cutover; publication does not implement the backend or migrate frontend adapters.

@@ -3,11 +3,11 @@
 **Status:** decided 2026-10-28
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [scoped-body](/docs/interfaces/scoped-body.md)
+**Interface:** [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)
 
 ## Context
 
-[scoped-body](/docs/interfaces/scoped-body.md) replaced every hidden span with the fixed `> [!redacted]` placeholder "without a secret-length hint". Readers could not tell a one-word aside from a page of DM notes. **Owner decision, 2026-10-28:** redacted text keeps its rough size, drawn like Discord spoiler bars, so readers see "this much was hidden". This supersedes the "without a secret-length hint" rule. It does not change [D22](/docs/decisions/D22-Renderers-Never-Know-The-Viewer.md): redaction still completes on the server, and the client never receives hidden text.
+[scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md) replaced every hidden span with the fixed `> [!redacted]` placeholder "without a secret-length hint". Readers could not tell a one-word aside from a page of DM notes. **Owner decision, 2026-10-28:** redacted text keeps its rough size, drawn like Discord spoiler bars, so readers see "this much was hidden". This supersedes the "without a secret-length hint" rule. It does not change [D22](/docs/decisions/D22-Renderers-Never-Know-The-Viewer.md): redaction still completes on the server, and the client never receives hidden text.
 
 ## Decision
 

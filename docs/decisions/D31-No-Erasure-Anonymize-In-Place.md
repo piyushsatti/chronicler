@@ -3,7 +3,7 @@
 **Status:** ruled-provisional 2026-08-01
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [live-authority](/docs/interfaces/live-authority.md)
+**Interface:** [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)
 
 **First execution gated on owner confirmation.**
 

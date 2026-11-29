@@ -1,12 +1,12 @@
 # Contributing
 
-Thank you for helping improve Chronicler. This document covers **how we work in this repository**. Product intent: [docs/systems.md](/docs/systems.md), [docs/interfaces/](/docs/interfaces/README.md). Documentation routing: [docs/start-here.md](/docs/start-here.md).
+Thank you for helping improve Chronicler. This document covers **how we work in this repository**. Product intent: [docs/README.md](/docs/README.md), [docs/interfaces/](/docs/interfaces/README.md). Documentation routing: [docs/README.md](/docs/README.md).
 
 By contributing, you agree that your contributions are licensed under the same terms as the project: the [GNU General Public License version 2](/LICENSE).
 
 ## Before you open a pull request
 
-1. **Scope:** Match the current monorepo scaffold. Large features or boundary changes should align with [docs/interfaces/](/docs/interfaces/README.md) and [docs/systems.md](/docs/systems.md) (or an explicit issue) before substantial code lands.
+1. **Scope:** Match the current monorepo scaffold. Large features or boundary changes should align with [docs/interfaces/](/docs/interfaces/README.md) and [docs/README.md](/docs/README.md) (or an explicit issue) before substantial code lands.
 2. **Discuss early** if the change alters public GraphQL schema, auth boundaries, or deployment shape.
 3. **Run the quality gate** locally (see below) and fix failures in the same PR.
 4. **Describe verification** in the PR: commands run, apps affected, and any gaps (e.g. app not yet wired in `scripts/verify`).
@@ -84,18 +84,18 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 
 ### Ownership
 
-| Area               | Paths                                                                        | Holds                                                     |
-| ------------------ | ---------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Product (global)   | `docs/requirements/`, `docs/semantics/`, `docs/systems/`, `docs/interfaces/` | What we owe, vocabulary, thin system map, boundaries      |
-| Boundary decisions | `docs/decisions/` (D-ids that cross apps)                                    | Short ADRs linked from an interface                       |
-| App                | `apps/<app>/docs/`                                                           | Design, internals, local decisions, as-built for that app |
-| Deploy             | `deploy/` (runbooks next to compose)                                         | Ship, backup, repair steps                                |
-| Repo               | this file, [AGENTS.md](/AGENTS.md)                                           | How to change the monorepo                                |
+| Area               | Paths                                                                    | Holds                                                 |
+| ------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------- |
+| Product (global)   | `docs/requirements/`, `docs/ontology/`, `docs/interfaces/`               | What we owe, vocabulary, boundaries                   |
+| Boundary decisions | `docs/decisions/` (D-ids that cross apps)                                | Short ADRs linked from an interface                   |
+| System             | `docs/systems/<system>/` (api, web, discord, agent, operations)          | Design, internals, as-built for that system; runbooks |
+| App decisions      | `apps/api/docs/decisions/`, `apps/web/docs/decisions/` (until they move) | Decisions local to one app                            |
+| Repo               | this file, [AGENTS.md](/AGENTS.md)                                       | How to change the monorepo                            |
 
 ### Acceptance rules (checks, not conventions)
 
-1. **One area per doc.** Product, boundary, one app, or deploy — never two.
-2. **Links flow down.** Map → interfaces → each side's app docs. App docs may link **up only** to interfaces they implement (and `packages/contracts` for the GraphQL schema). App docs must not link to system essays or other apps' design pages. In-repo markdown links are **repo-root absolute** (`/docs/...`, `/apps/...`, `/deploy/...`), never `../` relative between docs. Every link target must exist **under this git root** and have real content (not an empty or `# Placeholder` file; directory links need a contentful `README.md`).
+1. **One area per doc.** Product, boundary or one system — never two.
+2. **Links flow down.** Docs README → system pages and interfaces → each system's extra pages. In-repo markdown links are **repo-root absolute** (`/docs/...`, `/apps/...`, `/deploy/...`), never `../` relative between docs. Every link target must exist **under this git root** and have real content (not an empty or `# Placeholder` file; directory links need a contentful `README.md`).
 3. **Interfaces** live at `docs/interfaces/<name>.md`. Required fields: Rule, Provider, Consumers, Enforcement, Related decisions. Enforcement names a schema check, test, or CI step — or explicitly **not enforced**.
 4. **Decisions are short.** Target ≤60 lines, hard cap 100. Fixed template: Context, Decision, Alternatives rejected, Consequences, Enforced by, Reopen triggers. IDs D1–D33 never change. No DDL, inventories, tutorials, or requirement tables inside a decision.
 5. **Evidence uses durable anchors.** Symbol names, test names, schema fields, CI job names. No `file:line`, no commit hashes in living docs.
@@ -106,7 +106,7 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 
 | Stage              | Outcome                                                                                                             |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Interface / system | Update interface or thin system page; keep [systems.md](/docs/systems.md) linked                                    |
+| Interface / system | Update the interface or system page; keep it linked from [docs/README.md](/docs/README.md)                          |
 | Epic cut           | Trace R-ids in [requirements/index.md](/docs/requirements/index.md); open issues with acceptance tied to those rows |
 | Issue build        | Plan → implement → `scripts/verify` → PR with verification named                                                    |
 | Close              | Distill durable conclusions into the owning path; leave scratch outside the clone                                   |
@@ -120,10 +120,10 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 
 ## Releases and changelog
 
-`main` is the trunk. Open a pull request for every change; it lands as a squash merge after the `go`, `web`, `discord`, `agent`, and `tooling` checks pass. Staging releases use `staging-YYYY.MM.DD.N` tags and production releases use `YYYY.MM.DD[.N]` tags on `main` ([deploy runbook](/deploy/docs/deploy-runbook.md)).
+`main` is the trunk. Open a pull request for every change; it lands as a squash merge after the `go`, `web`, `discord`, `agent`, and `tooling` checks pass. Staging releases use `staging-YYYY.MM.DD.N` tags and production releases use `YYYY.MM.DD[.N]` tags on `main` ([deploy runbook](/docs/systems/operations/deploy-runbook.md)).
 
 User-visible changes belong in [CHANGELOG.md](/CHANGELOG.md) under `[Unreleased]` until a version is cut. Release tagging and production promotion follow GitHub Actions only ([D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md)).
 
 ## Getting help
 
-Open a [GitHub issue](https://github.com/piyushsatti/chronicler/issues) for bugs and feature discussion. For architecture questions, start from [docs/systems.md](/docs/systems.md).
+Open a [GitHub issue](https://github.com/piyushsatti/chronicler/issues) for bugs and feature discussion. For architecture questions, start from [docs/README.md](/docs/README.md).

@@ -25,9 +25,9 @@ uv run --directory apps/agent chronicler-agent   # requires env from .env.exampl
 
 Sync only this app: `uv sync --directory apps/agent --all-groups`.
 
-HTTP transport and env: [docs/http-transport.md](/apps/agent/docs/http-transport.md), [docs/environment.md](/apps/agent/docs/environment.md).
+HTTP transport and env: [docs/http-transport.md](/docs/systems/agent/http-transport.md), [docs/environment.md](/docs/systems/agent/environment.md).
 
 ## Docs
 
-- App docs: [`docs/README.md`](/apps/agent/docs/README.md)
-- Interface: [`agent-qa-http`](/docs/interfaces/agent-qa-http.md)
+- App docs: [`docs/README.md`](/docs/systems/agent/README.md)
+- Interface: [`agent-qa-http`](/docs/interfaces/agent--api.md)

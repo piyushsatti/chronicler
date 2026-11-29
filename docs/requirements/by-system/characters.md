@@ -1,6 +1,6 @@
 # Requirements — Player characters are owner-mutated and staff-reviewed
 
-System: [characters.md](/docs/systems/characters.md)
+System: [characters.md](/docs/systems/api/characters/README.md)
 
 ## Requirements
 
@@ -17,7 +17,7 @@ System: [characters.md](/docs/systems/characters.md)
 
 ## Verification recovery boundary
 
-The September 16 owner-only amendment remains authoritative for every mutation except profile fields. The November 7 amendment lets an admin or the platform owner edit those fields on the character page. Owners still initiate sync and every other character change. Staff inspect and record decisions, with no sync or non-profile edit in the review queue. [Addressed notifications](/docs/interfaces/notifications.md) governs owner feedback from a decision.
+The September 16 owner-only amendment remains authoritative for every mutation except profile fields. The November 7 amendment lets an admin or the platform owner edit those fields on the character page. Owners still initiate sync and every other character change. Staff inspect and record decisions, with no sync or non-profile edit in the review queue. [Addressed notifications](/docs/systems/api/community-and-social/notifications.md) governs owner feedback from a decision.
 
 Current source has `AdminReviewPage`, `CharacterVerifyTab` and `useCharacterVerifyTab`, including approve/change-request controls and an expected submission timestamp. Their REST queue/decision paths exist in field routing and feature-local MSW, but the Go character read slice does not mount those commands or a DDB sync/parser. `character_ddb_mirrors` stores payload/sync time, not persistent failure state. The consolidated schema has no character DDB URL field; the GraphQL/web views still expose one. R6–R8 and native decision behavior therefore remain unfinished; this documentation does not select a new public contract or persistence design.
 

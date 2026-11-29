@@ -3,7 +3,7 @@
 **Status:** decided 2026-10-31  
 **Kind:** boundary  
 **Owner:** global (`docs/decisions/`)  
-**Interface:** [actions-releases](/docs/interfaces/actions-releases.md)
+**Interface:** [actions-releases](/docs/systems/operations/release-authority.md)
 
 _(Amended 2026-11-21: production moved to a DigitalOcean droplet and DigitalOcean Managed PostgreSQL; the tunnel and Vercel are unchanged.)_
 
@@ -34,7 +34,7 @@ Patterns: **Gateway Offloading** (TLS and request filtering move to Cloudflare's
 
 ## Consequences
 
-The ingest block is no longer enforced in the repository: the Caddyfile and its text test are gone, and the WAF rule is a Cloudflare setting. The API still requires the ingest machine credential. A blocked request gets Cloudflare's block response (403 by default), not Caddy's 404. Production availability now depends on Cloudflare, the managed database and the VM; image builds on a 2 GB VM are unmeasured. Environment, secret, runner and project names are planned and await owner confirmation in the [runbook](/deploy/docs/deploy-runbook.md). Nothing has run: the tunnel, WAF rule, database cluster, runner and Vercel project are unverified.
+The ingest block is no longer enforced in the repository: the Caddyfile and its text test are gone, and the WAF rule is a Cloudflare setting. The API still requires the ingest machine credential. A blocked request gets Cloudflare's block response (403 by default), not Caddy's 404. Production availability now depends on Cloudflare, the managed database and the VM; image builds on a 2 GB VM are unmeasured. Environment, secret, runner and project names are planned and await owner confirmation in the [runbook](/docs/systems/operations/deploy-runbook.md). Nothing has run: the tunnel, WAF rule, database cluster, runner and Vercel project are unverified.
 
 ## Enforced by
 

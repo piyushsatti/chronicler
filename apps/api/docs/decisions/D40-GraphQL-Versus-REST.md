@@ -3,7 +3,7 @@
 **Status:** decided 2026-10-14; supersedes the 2026-10-09 routing rule
 **Kind:** local
 **Owner:** apps/api/docs/decisions/
-**Interface:** [GraphQL transport](/docs/interfaces/graphql-product-transport.md)
+**Interface:** [GraphQL transport](/docs/interfaces/web--api.md#transport)
 
 ## Context
 

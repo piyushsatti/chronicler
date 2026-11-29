@@ -34,7 +34,7 @@ name: deploy-release
 #            PostgreSQL connection URI with sslmode=require (pool_max_conns optional)
 #   tunnel: CLOUDFLARE_TUNNEL_TOKEN
 #   Optional secret: PLATFORM_OWNER_DISCORD_ID (set only after the owner has
-#            signed in once; see deploy/docs/deploy-runbook.md)
+#            signed in once; see docs/systems/operations/deploy-runbook.md)
 #   Optional variables (empty, true, or false; unset keeps today's defaults):
 #            SNIFFER_ENABLED (default off), BOT_HEARTBEAT_ENABLED (default on)
 # Missing required values fail the job before anything is deployed.

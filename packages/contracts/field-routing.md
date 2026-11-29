@@ -353,4 +353,4 @@ The following 167 roots are the accepted business API. Introspection fields are 
 | Query.timeAnchors                           | spatial-operations.graphql      |
 | Query.unlockablesCatalog                    | member-operations.graphql       |
 
-[Breaking consumer changes](/packages/contracts/docs/product-cutover.md) record retired fields/types and unsupported old REST adapters.
+[Breaking consumer changes](/docs/systems/api/contracts/product-cutover.md) record retired fields/types and unsupported old REST adapters.

@@ -4,7 +4,7 @@ Campaign-management software for a West Marches Dungeons & Dragons community: au
 
 **Chronicler** is volunteer-maintained and licensed under the [GNU GPL version 2](/LICENSE), the same license as the Linux kernel. JavaScript workspaces are `web`, `discord` and `contracts`; the agent service is the Python package `chronicler.agent`.
 
-[**Start here**](/docs/start-here.md) · [**Systems**](/docs/systems.md) · [**Docs index**](/docs/README.md) · [**Contributing**](/CONTRIBUTING.md) · [**Changelog**](/CHANGELOG.md) · [**License**](/LICENSE)
+[**Start here**](/docs/README.md) · [**Systems**](/docs/README.md) · [**Docs index**](/docs/README.md) · [**Contributing**](/CONTRIBUTING.md) · [**Changelog**](/CHANGELOG.md) · [**License**](/LICENSE)
 
 ## Status
 
@@ -24,15 +24,15 @@ Equivalent: `bun run verify` after setup. Tooling and hooks: [CONTRIBUTING.md](/
 
 ### Monorepo layout
 
-| Path                 | Role                                                                        |
-| -------------------- | --------------------------------------------------------------------------- |
-| `apps/api`           | Go GraphQL + REST API and worker                                            |
-| `apps/web`           | React SPA (`web`)                                                           |
-| `apps/discord`       | discord.js sensor and mention agent (`discord`)                             |
-| `apps/agent`         | Server-side agent (`chronicler.agent`) for Discord and future callers       |
-| `packages/contracts` | GraphQL SDL (`graphql/`), OpenAPI, field routing (`contracts`)              |
-| `scripts/`           | `setup`, `verify`, automation                                               |
-| `docs/`              | Product intent + as-built documentation ([start here](/docs/start-here.md)) |
+| Path                 | Role                                                                    |
+| -------------------- | ----------------------------------------------------------------------- |
+| `apps/api`           | Go GraphQL + REST API and worker                                        |
+| `apps/web`           | React SPA (`web`)                                                       |
+| `apps/discord`       | discord.js sensor and mention agent (`discord`)                         |
+| `apps/agent`         | Server-side agent (`chronicler.agent`) for Discord and future callers   |
+| `packages/contracts` | GraphQL SDL (`graphql/`), OpenAPI, field routing (`contracts`)          |
+| `scripts/`           | `setup`, `verify`, automation                                           |
+| `docs/`              | Product intent + as-built documentation ([start here](/docs/README.md)) |
 
 ### Contracts
 
@@ -50,7 +50,7 @@ End-to-end run commands will live in `scripts/` and app READMEs as each surface 
 ## Get help
 
 - **Bugs and features:** [GitHub Issues](https://github.com/piyushsatti/chronicler/issues)
-- **Architecture:** [Systems map](/docs/systems.md)
+- **Architecture:** [Systems map](/docs/README.md)
 - **Automated agents:** [AGENTS.md](/AGENTS.md)
 
 ## Contributing

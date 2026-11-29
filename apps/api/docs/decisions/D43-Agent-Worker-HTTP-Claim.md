@@ -3,7 +3,7 @@
 **Status:** decided 2026-10-10  
 **Kind:** local  
 **Owner:** `apps/api/docs/decisions/`  
-**Interface:** [agent-qa-http](/docs/interfaces/agent-qa-http.md)
+**Interface:** [agent-qa-http](/docs/interfaces/agent--api.md)
 
 ## Context
 
@@ -27,7 +27,7 @@ D42 gave the API the agent question table and left answering to `apps/agent`. Di
 
 ## Enforced by
 
-OpenAPI/mux tests and agent HTTP lifecycle tests cover the seam. Disposable Postgres lease integration tests cover persistence and concurrency when executed. Interface [agent-qa-http](/docs/interfaces/agent-qa-http.md).
+OpenAPI/mux tests and agent HTTP lifecycle tests cover the seam. Disposable Postgres lease integration tests cover persistence and concurrency when executed. Interface [agent-qa-http](/docs/interfaces/agent--api.md).
 
 ## Reopen triggers
 

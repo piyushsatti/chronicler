@@ -3,7 +3,7 @@
 **Status:** decided; amended 2026-09-16; amended 2026-11-07  
 **Kind:** boundary  
 **Owner:** global (`docs/decisions/`)  
-**Interface:** [live-authority](/docs/interfaces/live-authority.md)
+**Interface:** [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)
 
 ## Context
 
@@ -19,7 +19,7 @@ Operation declarations name the required permission and who may act without owni
 
 **November 7 amendment:** profile fields written by `updateCharacterProfile` — the same fields the owner edits on the character page — may also be edited by an admin (the `admin` role) or the platform owner ([D29](/docs/decisions/D29-Owner-And-Admin-Bypass-Identity-Predicates.md)). Verifiers and other DMs do not receive this grant. Every other player-character mutation stays owner-only: guild and status, progression and logs, verification submission, retirement, downtime, and D&D Beyond sync. This reverses the September 16 amendment for those profile fields only.
 
-Per-row read audience applies to the document family: documents, revisions and links. Quests and characters remain public records; this does not expose a quest brief, linked document or protected body. Document reads follow [scoped-body](/docs/interfaces/scoped-body.md). This ruling adds neither region ownership nor an NPC editing grant from lieutenant assignment.
+Per-row read audience applies to the document family: documents, revisions and links. Quests and characters remain public records; this does not expose a quest brief, linked document or protected body. Document reads follow [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md). This ruling adds neither region ownership nor an NPC editing grant from lieutenant assignment.
 
 ## Alternatives rejected
 
@@ -34,7 +34,7 @@ Ownership, capability, audience and application validity remain distinct. One de
 
 ## Enforced by
 
-The [live-authority interface](/docs/interfaces/live-authority.md) records implemented checks and gaps. Character mutation parity and complete operation-declaration coverage are **not enforced** by the current read-only character API.
+The [live-authority interface](/docs/systems/api/identity-lifecycle/live-authority.md) records implemented checks and gaps. Character mutation parity and complete operation-declaration coverage are **not enforced** by the current read-only character API.
 
 ## Reopen triggers
 
