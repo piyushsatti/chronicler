@@ -43,7 +43,7 @@ Operators prepare an exact candidate and reviewable evidence, then dispatch/appr
 
 - [D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md) — one production release authority.
 - [D10](/docs/decisions/D10-Backup-Location-And-Cadence.md) — off-provider, off-VM nightly and pre-deployment pull backups.
-- [D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md) — production target: one VM, Cloudflare Tunnel, Supabase PostgreSQL.
+- [D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md) — production target: one VM, Cloudflare Tunnel, DigitalOcean Managed PostgreSQL.
 
 ## Reopen
 

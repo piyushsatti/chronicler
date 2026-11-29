@@ -50,4 +50,4 @@ App-local decisions:
 | [D48](/docs/decisions/D48-Former-DMs-Retain-Owned-Quest-Management.md)      | Former DMs keep management of their owned quests    | [live-authority](/docs/interfaces/live-authority.md)               |
 | [D49](/docs/decisions/D49-Quest-Discord-Terminal-Synchronization.md)        | Terminal quests reconcile existing Discord objects  | [discord-sensor](/docs/interfaces/discord-sensor.md)               |
 | [D50](/docs/decisions/D50-Archive-Uses-Current-Anonymous-Projections.md)    | Archive uses IDs and anonymous API bodies           | [agent-qa-http](/docs/interfaces/agent-qa-http.md)                 |
-| [D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md) | Production: one VM, Cloudflare Tunnel, Supabase     | [actions-releases](/docs/interfaces/actions-releases.md)           |
+| [D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md) | Production: one VM, Cloudflare Tunnel, DO Postgres  | [actions-releases](/docs/interfaces/actions-releases.md)           |

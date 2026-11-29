@@ -2,7 +2,7 @@ name: deploy-production
 
 # Production release: push a CalVer tag such as `2026.10.31` or `2026.10.31.2`
 # on a commit that is on `main` (D33: releases run only through GitHub Actions;
-# D51: one VM, Cloudflare Tunnel, Supabase PostgreSQL). The steps live in
+# D51: one VM, Cloudflare Tunnel, DigitalOcean Managed PostgreSQL). The steps live in
 # deploy-release.yml, shared with staging. The backend deploys to the
 # production VM's self-hosted runner with Docker Compose, using the hosted
 # database in DATABASE_URL and the Cloudflare Tunnel container; the frontend

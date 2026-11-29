@@ -75,8 +75,8 @@ if (( hosted )); then
   # The URL percent-encodes reserved characters; PGPASSWORD needs them decoded.
   pass="${pass//\\/\\\\}"
   # `-e NAME` copies each value from this process, so neither is on a command line.
-  # Supabase's managed schemas (auth, storage, ...) are not ours and can refuse a dump or
-  # restore; its restore guide filters to the application schema (owner decision 2026-10-31).
+  # The dump covers only the `public` schema; the provider's own schemas are not ours and
+  # can refuse a dump or restore (owner decision 2026-10-31).
   PGPASSWORD="$(printf '%b' "${pass//%/\\x}")" PG_DUMP_URL="$scheme://$rest" \
     docker run --rm -e PGPASSWORD -e PG_DUMP_URL "$pg_client_image" \
     sh -c 'exec pg_dump -Fc --schema=public --dbname="$PG_DUMP_URL"' > "$tmp"
