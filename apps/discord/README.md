@@ -18,7 +18,7 @@ Run one bot process per bot token: a second copy double-counts reactions and voi
 | `tests/e2e/`                            | `start()` with a scripted Discord client              |
 | `tests/fixtures/`                       | Shared payloads                                       |
 
-App-local docs: [docs/README.md](/apps/discord/docs/README.md). Interfaces: [discord-sensor](/docs/interfaces/discord-sensor.md), [discord-ingest](/docs/interfaces/discord-ingest.md).
+App-local docs: [docs/README.md](/docs/systems/discord/README.md). Interfaces: [discord-sensor](/docs/interfaces/discord--api.md), [discord-ingest](/docs/interfaces/discord--api.md).
 
 ## Commands
 

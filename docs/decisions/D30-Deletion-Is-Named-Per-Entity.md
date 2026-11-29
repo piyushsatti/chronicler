@@ -3,7 +3,7 @@
 **Status:** decided 2026-07-31; later amendments reconciled  
 **Kind:** boundary  
 **Owner:** global (`docs/decisions/`)  
-**Interface:** [live-authority](/docs/interfaces/live-authority.md)
+**Interface:** [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)
 
 ## Context
 
@@ -43,7 +43,7 @@ The later indefinite revision-retention ruling replaces the original open-durati
 
 ## Enforced by
 
-Document reads exclude `documents.deleted_at`; this enforces tombstone visibility only. The [live-authority interface](/docs/interfaces/live-authority.md) and API schema guidance distinguish policy from implemented lifecycle surfaces. The complete matrix is **not enforced**; current schema cascades can delete retained history if an aggregate is physically removed.
+Document reads exclude `documents.deleted_at`; this enforces tombstone visibility only. The [live-authority interface](/docs/systems/api/identity-lifecycle/live-authority.md) and API schema guidance distinguish policy from implemented lifecycle surfaces. The complete matrix is **not enforced**; current schema cascades can delete retained history if an aggregate is physically removed.
 
 `PruneBotHeartbeats` and `TestHourlyMaintenancePrunesOldHeartbeats` enforce the heartbeat cutoff. This amendment uses bounded retention for disposable samples and preserves the API as the single lifecycle authority.
 

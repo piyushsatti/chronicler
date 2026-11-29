@@ -3,7 +3,7 @@
 **Status:** decided 2026-07-28
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [work-queue-durability](/docs/interfaces/work-queue-durability.md)
+**Interface:** [work-queue-durability](/docs/systems/api/work-and-scheduling/work-queue-durability.md)
 
 ## Context
 
@@ -29,7 +29,7 @@ One durability mechanism; alert path survives bot death; simultaneous bot+API ou
 
 ## Enforced by
 
-**not enforced** — work table / worker contract tests not named in CI. Design detail: `apps/api/docs/` (background work). Bot forwarding: [activity](/apps/discord/docs/activity.md).
+**not enforced** — work table / worker contract tests not named in CI. Design detail: `apps/api/docs/` (background work). Bot forwarding: [activity](/docs/systems/discord/activity.md).
 
 ## Reopen triggers
 

@@ -1,6 +1,6 @@
 # \<System name\>
 
-**Map:** [systems.md](/docs/systems.md)
+**Map:** [systems.md](/docs/README.md)
 
 ## What it is
 

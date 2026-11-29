@@ -1,6 +1,6 @@
 # Requirements — Follow and request are gated by identity alone, and Identity and access does not know it
 
-System: [community-and-social.md](/docs/systems/community-and-social.md)
+System: [community-and-social.md](/docs/systems/api/community-and-social/README.md)
 
 ## Requirements
 

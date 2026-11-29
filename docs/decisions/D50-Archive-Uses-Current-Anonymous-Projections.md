@@ -3,7 +3,7 @@
 **Status:** decided 2026-10-29  
 **Kind:** boundary  
 **Owner:** global (`docs/decisions/`)  
-**Interface:** [agent-qa-http](/docs/interfaces/agent-qa-http.md)
+**Interface:** [agent-qa-http](/docs/interfaces/agent--api.md)
 
 ## Context
 

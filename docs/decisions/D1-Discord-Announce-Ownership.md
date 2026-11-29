@@ -3,7 +3,7 @@
 **Status:** decided 2026-07-15; amended 2026-11-14
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [discord-sensor](/docs/interfaces/discord-sensor.md)
+**Interface:** [discord-sensor](/docs/interfaces/discord--api.md)
 
 ## Context
 
@@ -30,7 +30,7 @@ Announce and scheduled-event creation live only on the API. The Discord app is a
 
 ## Enforced by
 
-[sensor.test.ts](/apps/discord/tests/unit/interface/sensor.test.ts) fails if the Discord app calls announce, scheduled-event, GraphQL, or database APIs. See [discord-sensor](/docs/interfaces/discord-sensor.md).
+[sensor.test.ts](/apps/discord/tests/unit/interface/sensor.test.ts) fails if the Discord app calls announce, scheduled-event, GraphQL, or database APIs. See [discord-sensor](/docs/interfaces/discord--api.md).
 
 ## Reopen triggers
 

@@ -1,6 +1,6 @@
 # Requirements — How identity lifecycle should work
 
-System: [identity-lifecycle.md](/docs/systems/identity-lifecycle.md)
+System: [identity-lifecycle.md](/docs/systems/api/identity-lifecycle/README.md)
 
 ## Requirements
 

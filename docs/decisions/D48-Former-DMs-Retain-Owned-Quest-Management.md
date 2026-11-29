@@ -3,7 +3,7 @@
 **Status:** decided 2026-10-29
 **Kind:** boundary
 **Owner:** `docs/decisions/`
-**Interface:** [live-authority](/docs/interfaces/live-authority.md)
+**Interface:** [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)
 
 ## Context
 

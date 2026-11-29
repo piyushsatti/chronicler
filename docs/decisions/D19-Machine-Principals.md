@@ -3,7 +3,7 @@
 **Status:** decided 2026-07-27; amended 2026-11-14
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [discord-ingest](/docs/interfaces/discord-ingest.md)
+**Interface:** [discord-ingest](/docs/interfaces/discord--api.md)
 
 ## Context
 

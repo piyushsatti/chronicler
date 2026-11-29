@@ -23,12 +23,12 @@
 | I   | Idempotency         | I2     | Product-grade CommandMeta + DB receipts                                                   |
 | J   | Document revisions  | J1     | Keep `document_revisions` (history, publish workflow)                                     |
 | K   | DataLoaders         | K1     | Mandatory request-scoped loaders + batch SQL on product resolvers; no legacy N+1 under B1 |
-| L   | Web `contracts` | L1     | Adopt package types before major UI on new stack                                          |
+| L   | Web `contracts`     | L1     | Adopt package types before major UI on new stack                                          |
 | M   | GraphQL phase 2     | M1     | Domain SDL + `_roots.graphql` part of "interface done"                                    |
 
 **Notes on divergence from audit memos:** `hobby-db-simplification-memo.md` listed hex-only maps and minimal idempotency as hobby defaults; **C3** and **I2** lock the opposite product-grade choices above. **B1** + **K1** align with the convergence direction in `bulk-crud-performance-memo.md`.
 
-**Refinements (2026-10-18 escalations):** **D1** stands with **N4** — amend [notifications](../interfaces/notifications.md) to inbox-only (no channel-delivery ledger). **F1** stands with **N3** — no `member_follows`, `dm_requests`, or `request_decisions`; amend notifications/SDL for `DM_REQUEST_DECIDED` accordingly.
+**Refinements (2026-10-18 escalations):** **D1** stands with **N4** — amend [notifications](/docs/systems/api/community-and-social/notifications.md) to inbox-only (no channel-delivery ledger). **F1** stands with **N3** — no `member_follows`, `dm_requests`, or `request_decisions`; amend notifications/SDL for `DM_REQUEST_DECIDED` accordingly.
 
 ---
 
@@ -54,8 +54,8 @@ Locked in chat after cutover plan audit (local copy: `.artifacts/plans/cutover/A
 
 Before **squash DDL (A1)**, **backend product (03)**, or **major frontend (L1 UI)**, complete a **doc-and-context cleanup** pass:
 
-1. **Rewrite authority** — [graphql-product migrations.md](../../apps/api/docs/design/graphql-product/migrations.md) and related storage contracts so every table/field matches **A–M** and **N1–N8** (mark superseded rows explicitly; no conflicting DDL authority).
-2. **Interface alignment** — [notifications](../interfaces/notifications.md) (**N4**), DM-request semantics (**N3**), and any other interfaces that still assume dropped tables or hex maps.
+1. **Rewrite authority** — [graphql-product migrations.md](/docs/systems/api/graphql-product/migrations.md) and related storage contracts so every table/field matches **A–M** and **N1–N8** (mark superseded rows explicitly; no conflicting DDL authority).
+2. **Interface alignment** — [notifications](/docs/systems/api/community-and-social/notifications.md) (**N4**), DM-request semantics (**N3**), and any other interfaces that still assume dropped tables or hex maps.
 3. **Repo grep / context sweep** — Find and fix or remove stale references (hex/`mapView`/`quest_hexes`, notification events/delivery, reward entitlements, `*_changes` history, REST product commands per **D40**, old `roots.graphql` paths, graphql-product rows that contradict the locked set). Goal: implementers and agents do not resurrect dropped shape from docs or comments.
 
 **M1 interface leftovers** (quest hex SDL removal, `totalHexes`, `check-schema`, patterns.md **D40**) may proceed in parallel with step 1–3 where they only touch contracts/docs, but **do not** treat backend or major UI as started until **9B** exit criteria are met.
@@ -85,7 +85,7 @@ flowchart LR
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | **Doc reconcile + grep (N9 9B)**                                                 | Immediately                                                 | Serious **01 / 03 / L1 UI** until graphql-product + interfaces + stale greps are clean |
 | **Database** (squash **A1**, schema per **C–J**, **N1–N8**)                      | After **9B** (or parallel only on reconciled doc inventory) | Backend product work is not **done** until DB matches locked decisions                 |
-| **Interface** (`contracts`, SDL, OpenAPI transport, **M1**)                  | In parallel with DB                                         | **Frontend** major UI (**L1**); backend product **done**                               |
+| **Interface** (`contracts`, SDL, OpenAPI transport, **M1**)                      | In parallel with DB                                         | **Frontend** major UI (**L1**); backend product **done**                               |
 | **Backend product** (resolvers, product SQL, loaders **K1**, idempotency **I2**) | DB + interface both underway                                | Declaring cutover complete under **B1**                                                |
 | **Frontend** (web on new stack)                                                  | After interface complete (**L1**)                           | —                                                                                      |
 
@@ -102,9 +102,9 @@ flowchart LR
 
 | Area                              | Pointer                                                                                                                                                                                                                                    |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Schema squash and table targets   | `hobby-db-simplification-memo.md`                                                                                                                                                                         |
-| Loaders, list/total, batch SQL    | `bulk-crud-performance-memo.md`                                                                                                                                                                             |
-| SDL layout, OpenAPI, cutover gaps | `interface-contract-audit-summary.md` → `interface-contract-audit.md`                                                                                                    |
+| Schema squash and table targets   | `hobby-db-simplification-memo.md`                                                                                                                                                                                                          |
+| Loaders, list/total, batch SQL    | `bulk-crud-performance-memo.md`                                                                                                                                                                                                            |
+| SDL layout, OpenAPI, cutover gaps | `interface-contract-audit-summary.md` → `interface-contract-audit.md`                                                                                                                                                                      |
 | GraphQL transport                 | **POST `/v1/graphql`** remains declared in [openapi.yaml](../../packages/contracts/openapi.yaml) (transport only; product reads/commands stay GraphQL, not duplicated as REST)                                                             |
 | Interface M1 layout               | Authoritative domain SDL under [packages/contracts/graphql/](../../packages/contracts/graphql/) (`_roots.graphql`, domain `types.graphql` / `operations.graphql`; see [PHASE2-NOTES.md](../../packages/contracts/graphql/PHASE2-NOTES.md)) |
 | Migrations authority              | [D42 Worker and migrations](../../apps/api/docs/decisions/D42-Worker-And-Migrations.md); squash **A1** implies reconcile docs/tests that still assume four goose files                                                                     |
@@ -115,12 +115,12 @@ Re-run or extend dated audit siblings when evidence drifts; this file records **
 
 ## Related audits
 
-| Audit                                                                      | Role                           |
-| -------------------------------------------------------------------------- | ------------------------------ |
-| `postgres-schema-audit-summary.md`       | Pre-cutover table census       |
+| Audit                                 | Role                           |
+| ------------------------------------- | ------------------------------ |
+| `postgres-schema-audit-summary.md`    | Pre-cutover table census       |
 | `interface-contract-audit-summary.md` | Contract vs implementation map |
-| `hobby-db-simplification-memo.md`         | Research backing for **A–J**   |
-| `bulk-crud-performance-memo.md`             | Research backing for **K1**    |
+| `hobby-db-simplification-memo.md`     | Research backing for **A–J**   |
+| `bulk-crud-performance-memo.md`       | Research backing for **K1**    |
 
 ---
 

@@ -1,6 +1,6 @@
 # Requirements — Round trips, not connections, are what the frontend pays for
 
-System: [frontend.md](/docs/systems/frontend.md)
+System: [frontend.md](/docs/systems/web/README.md)
 
 ## Requirements
 

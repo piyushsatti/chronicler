@@ -1,6 +1,6 @@
 # Requirements — A document's audience is decided twice, by two engines that disagree
 
-System: [documents-and-audience.md](/docs/systems/documents-and-audience.md)
+System: [documents-and-audience.md](/docs/systems/api/documents-and-audience/README.md)
 
 ## Requirements
 

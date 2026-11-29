@@ -1,0 +1,61 @@
+# Port gap audit (`apps/agent`)
+
+**App:** `apps/agent`  
+**Implements:** [agent-qa-http](/docs/interfaces/agent--api.md)
+
+## Verdict
+
+This page records what first-party docs and code claimed before the HTTP-first agent port, versus the target in [architecture.md](/docs/systems/agent/architecture.md). It is a living checklist until Phase C closes each gap.
+
+## Status legend
+
+| Status   | Meaning                                                    |
+| -------- | ---------------------------------------------------------- |
+| accurate | Matches target HTTP path today                             |
+| stale    | Contradicts target or claims shipped work that is not done |
+| partial  | Some truth; missing archive, claim route, or deploy        |
+| missing  | Required page did not exist                                |
+
+## Inventory
+
+| Page                                                                                 | Status                   | Notes                                                                      |
+| ------------------------------------------------------------------------------------ | ------------------------ | -------------------------------------------------------------------------- |
+| [apps/agent/README.md](/apps/agent/README.md)                                        | partial                  | Layout correct; still describes Rabbit-style `.env` and incomplete archive |
+| [docs/systems/agent/README.md](/docs/systems/agent/README.md)                        | stale                    | Claimed agent/archive code was placeholder after agent harness landed      |
+| [apps/agent/src/.../agent/README.md](/apps/agent/src/chronicler/agent/README.md)     | stale                    | Placeholder title only                                                     |
+| [apps/agent/src/.../archive/README.md](/apps/agent/src/chronicler/archive/README.md) | stale                    | Placeholder; archive not ported                                            |
+| [apps/agent/.env.example](/apps/agent/.env.example)                                  | stale                    | RabbitMQ vars; target is `API_URL` / `INGEST_SECRET`                       |
+| [docs/systems/discord/mentions.md](/docs/systems/discord/mentions.md)                | accurate                 | HTTP POST + poll already documented                                        |
+| [D42](/apps/api/docs/decisions/D42-Worker-And-Migrations.md)                         | partial                  | Agent boundary correct; does not name claim route                          |
+| [docs/README.md](/docs/README.md)                                                    | stale                    | Still describes API as FastAPI Python                                      |
+| [docs/README.md](/docs/README.md)                                                    | partial                  | “No queue broker by default” fits HTTP; no Agent Q&A system row            |
+| Discord system page (map)                                                            | stale (fixed in Phase A) | Previously ignored the mention agent path                                  |
+| [deployment runbook](/docs/systems/operations/deploy-runbook.md)                     | partial                  | Ingest/agent row assumes worker exists; claim not shipped                  |
+| OpenAPI agent paths                                                                  | partial                  | Submit + get present; claim + complete missing from public OpenAPI         |
+| Deploy agent/archive compose                                                         | missing                  | Legacy Rabbit compose not in monorepo `deploy/`                            |
+| [architecture.md](/docs/systems/agent/architecture.md)                               | was missing              | Added in Phase A                                                           |
+| [http-transport.md](/docs/systems/agent/http-transport.md)                           | was missing              | Added in Phase A                                                           |
+| [archive.md](/docs/systems/agent/archive.md)                                         | was missing              | Added in Phase A                                                           |
+| [environment.md](/docs/systems/agent/environment.md)                                 | was missing              | Added in Phase A                                                           |
+| [legacy-mapping.md](/docs/systems/agent/legacy-mapping.md)                           | was missing              | Added in Phase A                                                           |
+
+## Phase C closure
+
+| Former gap                           | Resolution                                                  |
+| ------------------------------------ | ----------------------------------------------------------- |
+| Submit without `background_jobs` row | `CreateAgentQuestion` inserts job + question                |
+| `completed` vs `answered`            | Terminal states `answered` / `failed`; claim uses `claimed` |
+| No claim route                       | `POST /v1/agent/questions/claim`                            |
+| OpenAPI incomplete                   | claim + complete documented                                 |
+| Rabbit worker                        | HTTP claim/complete worker; Rabbit env retired              |
+| Archive absent                       | `chronicler.archive` + `chronicler.qa` ported               |
+
+## Retired (do not document as current)
+
+Legacy Discord ↔ agent **RabbitMQ** transport (`QA_EXCHANGE`, `QA_JOBS_QUEUE`, `QA_EVENTS_QUEUE`). Historical reference only in [legacy-mapping.md](/docs/systems/agent/legacy-mapping.md).
+
+## Related
+
+- [architecture.md](/docs/systems/agent/architecture.md)
+- [http-transport.md](/docs/systems/agent/http-transport.md)
+- Interface: [agent-qa-http](/docs/interfaces/agent--api.md)

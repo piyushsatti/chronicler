@@ -3,7 +3,7 @@
 **Status:** decided 2026-09-19
 **Kind:** boundary
 **Owner:** global (`docs/decisions/`)
-**Interface:** [actions-releases](/docs/interfaces/actions-releases.md)
+**Interface:** [actions-releases](/docs/systems/operations/release-authority.md)
 
 ## Context
 
@@ -33,7 +33,7 @@ Historical workstation release instructions are superseded. A workflow's existen
 
 ## Enforced by
 
-**Not fully enforced.** `deploy-staging` and `deploy-production` call `deploy-release` for releases. Protection, restore-point, coordinated verification, credential and receipt gaps are recorded in [actions-releases](/docs/interfaces/actions-releases.md).
+**Not fully enforced.** `deploy-staging` and `deploy-production` call `deploy-release` for releases. Protection, restore-point, coordinated verification, credential and receipt gaps are recorded in [actions-releases](/docs/systems/operations/release-authority.md).
 
 ## Reopen triggers
 

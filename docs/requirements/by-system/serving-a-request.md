@@ -1,6 +1,6 @@
 # Requirements: Serving a request
 
-System reference: [serving a request](/docs/systems/serving-a-request.md). The owner-approved Go product cutover reconciles the earlier Python/session and union wording. Requirements remain unverified until the named provider tests exercise them.
+System reference: [serving a request](/docs/systems/api/serving-a-request/README.md). The owner-approved Go product cutover reconciles the earlier Python/session and union wording. Requirements remain unverified until the named provider tests exercise them.
 
 | #   | Requirement                                                                                                                                                         | Verification obligation                                                                           |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -13,4 +13,4 @@ System reference: [serving a request](/docs/systems/serving-a-request.md). The o
 
 No task holds database resources during remote I/O. Each loader preserves duplicate-key correspondence and argument/authority scope. Product commands do not implicitly share a transaction across mutation roots. Pool sizing and bounds require measured native acceptance evidence; the values are initial engineering limits.
 
-The approved cutover reopens the historical rejection of cost/depth limits. Accepted values are depth12, complexity100000,20 aliased roots,256KiB request and2MiB staged response; exact limits and failure ordering belong to the [transport interface](/docs/interfaces/graphql-product-transport.md). No requirement verdict becomes met merely because the contract is published.
+The approved cutover reopens the historical rejection of cost/depth limits. Accepted values are depth12, complexity100000,20 aliased roots,256KiB request and2MiB staged response; exact limits and failure ordering belong to the [transport interface](/docs/interfaces/web--api.md#transport). No requirement verdict becomes met merely because the contract is published.

@@ -1,6 +1,6 @@
 # Requirements — The game clock is a table the cron fills, never math run live
 
-System: [time-and-the-calendar.md](/docs/systems/time-and-the-calendar.md)
+System: [time-and-the-calendar.md](/docs/systems/api/time-and-the-calendar/README.md)
 
 ## Requirements
 

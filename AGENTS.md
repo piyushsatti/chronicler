@@ -1,6 +1,6 @@
 # Agent instructions (Chronicler monorepo)
 
-Campaign-management monorepo: Go GraphQL/REST API (`apps/api`), React web, discord.js bot, Python agent service, shared contracts. Commands and layout: [README.md](/README.md). Documentation routing: [docs/start-here.md](/docs/start-here.md). Ownership model: [CONTRIBUTING.md](/CONTRIBUTING.md#documentation-ownership-model).
+Campaign-management monorepo: Go GraphQL/REST API (`apps/api`), React web, discord.js bot, Python agent service, shared contracts. Commands and layout: [README.md](/README.md). Documentation routing: [docs/README.md](/docs/README.md). Ownership model: [CONTRIBUTING.md](/CONTRIBUTING.md#documentation-ownership-model).
 
 ## Design discipline
 
@@ -14,30 +14,29 @@ Campaign-management monorepo: Go GraphQL/REST API (`apps/api`), React web, disco
 
 We do **not** use GitHub’s wiki feature. Product architecture and accepted decisions live **in this repository**:
 
-- **Intent:** [docs/systems.md](/docs/systems.md), [docs/interfaces/](/docs/interfaces/README.md), [docs/decisions/](/docs/decisions/README.md), [docs/semantics/](/docs/semantics/README.md), [docs/requirements/](/docs/requirements/README.md).
-- **As-implemented:** `apps/*/docs/`, [deploy/docs/](/deploy/docs/README.md), `packages/contracts/`.
+- **Intent:** [docs/README.md](/docs/README.md), [docs/interfaces/](/docs/interfaces/README.md), [docs/decisions/](/docs/decisions/README.md), [docs/ontology/](/docs/ontology/nouns-and-verbs.md), [docs/requirements/](/docs/requirements/README.md).
+- **As-implemented:** [docs/systems/](/docs/README.md#systems-and-their-code) (one folder per system), `packages/contracts/`.
 - Working scratch outside the clone is not authority — publish durable conclusions into the owning path above.
 
 ## Earned footguns
 
-- **Database sessions:** Go commands own one transaction via `uow.Runner.Do` (commit on nil, rollback otherwise). Repositories never commit. Expected failures are values ([D25](/apps/api/docs/decisions/D25-Expected-Failures-Are-Values.md)). Backend rules: [apps/api/docs/backend-working-rules.md](/apps/api/docs/backend-working-rules.md).
-- **Production releases:** deployments, promotions, and rollbacks run **only** through GitHub Actions. No manual SCP/rsync, SSH mutation, or workstation deploy scripts as a production release path. Repo scripts may be workflow primitives only. If Actions cannot run, stop. Canonical record: [D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md). Interface: [actions-releases](/docs/interfaces/actions-releases.md).
+- **Database sessions:** Go commands own one transaction via `uow.Runner.Do` (commit on nil, rollback otherwise). Repositories never commit. Expected failures are values ([D25](/apps/api/docs/decisions/D25-Expected-Failures-Are-Values.md)). Backend rules: [docs/systems/api/backend-working-rules.md](/docs/systems/api/backend-working-rules.md).
+- **Production releases:** deployments, promotions, and rollbacks run **only** through GitHub Actions. No manual SCP/rsync, SSH mutation, or workstation deploy scripts as a production release path. Repo scripts may be workflow primitives only. If Actions cannot run, stop. Canonical record: [D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md). Interface: [actions-releases](/docs/systems/operations/release-authority.md).
 
 ## Secrets and operations
 
-Do not ask the user to perform raw SSH or on-server file edits for routine operations. Development credentials may stay local; production secret handling: [secrets overview](/deploy/docs/secrets-overview.md).
+Do not ask the user to perform raw SSH or on-server file edits for routine operations. Development credentials may stay local; production secret handling: [secrets overview](/docs/systems/operations/secrets-overview.md).
 
 ## Pointer map
 
-| Resource                                           | Holds                            | Consult when                      |
-| -------------------------------------------------- | -------------------------------- | --------------------------------- |
-| [README.md](/README.md)                            | Setup, verify, monorepo layout   | Running tooling or finding an app |
-| [CONTRIBUTING.md](/CONTRIBUTING.md)                | PR gate, doc ownership model     | Before pushing or changing docs   |
-| [docs/start-here.md](/docs/start-here.md)          | Human onboarding path            | First read                        |
-| [docs/systems.md](/docs/systems.md)                | Product systems map              | Shaping the product               |
-| [docs/interfaces/](/docs/interfaces/README.md)     | Boundaries both sides must honor | Changing a seam                   |
-| [docs/semantics/](/docs/semantics/README.md)       | Product semantics                | Naming concepts                   |
-| [docs/requirements/](/docs/requirements/README.md) | R-id verdict index               | Flipping met/partial/absent       |
+| Resource                                            | Holds                            | Consult when                      |
+| --------------------------------------------------- | -------------------------------- | --------------------------------- |
+| [README.md](/README.md)                             | Setup, verify, monorepo layout   | Running tooling or finding an app |
+| [CONTRIBUTING.md](/CONTRIBUTING.md)                 | PR gate, doc ownership model     | Before pushing or changing docs   |
+| [docs/README.md](/docs/README.md)                   | How to read the docs; systems    | First read; shaping the product   |
+| [docs/interfaces/](/docs/interfaces/README.md)      | Boundaries both sides must honor | Changing a seam                   |
+| [docs/ontology/](/docs/ontology/nouns-and-verbs.md) | What the repo's words mean       | Naming concepts                   |
+| [docs/requirements/](/docs/requirements/README.md)  | R-id verdict index               | Flipping met/partial/absent       |
 
 ## Verify before claiming done
 
