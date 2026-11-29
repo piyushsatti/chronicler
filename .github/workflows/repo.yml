@@ -52,7 +52,7 @@ jobs:
               - 'CONTRIBUTING.md'
               - 'AGENTS.md'
 
-  tooling:
+  tooling-check:
     needs: changes
     if: needs.changes.outputs.tooling == 'true'
     runs-on: ubuntu-latest
@@ -70,3 +70,16 @@ jobs:
         run: uv sync --frozen --group dev
       - name: Verify repo tooling
         run: bash scripts/verify-repo
+  # The required check. It passes when the jobs above passed or were skipped,
+  # and fails when the changes job itself failed.
+  tooling:
+    needs: [changes, tooling-check]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tooling jobs passed or were skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1;; esac
