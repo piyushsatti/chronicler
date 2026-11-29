@@ -1,10 +1,10 @@
 # Contract patterns
 
-Locked conventions from [D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md), `field-routing.md`, and the roots SDL header. New fields should pick a row from this menu.
+Locked conventions from [api/016](/docs/decisions/api/016-graphql-versus-rest.md), `field-routing.md`, and the roots SDL header. New fields should pick a row from this menu.
 
 ## GraphQL vs REST vs DROP
 
-Locked by [D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md) (2026-10-14): **every product query and business command** uses `POST /v1/graphql`. HTTP under `/v1` (and a few machine routes) remains for **non-product** protocols only — authentication, health, Discord ingest/heartbeat, agent Q&A — not parallel product commands.
+Locked by [api/016](/docs/decisions/api/016-graphql-versus-rest.md) (2026-10-14): **every product query and business command** uses `POST /v1/graphql`. HTTP under `/v1` (and a few machine routes) remains for **non-product** protocols only — authentication, health, Discord ingest/heartbeat, agent Q&A — not parallel product commands.
 
 | Transport   | When                                                                                                     | Where                              |
 | ----------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------- |
@@ -12,7 +12,7 @@ Locked by [D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md) (2026-10-14
 | **REST**    | Retained **protocol** endpoints (auth, ingest, agent); legacy OpenAPI product paths are cutover debt     | Path under `/v1` or machine routes |
 | **DROP**    | Alias, deprecated path, or placeholder that always returned empty; retired REST product command wrappers | Not ported                         |
 
-Explicit commands that change state still use GraphQL mutations with [CommandMeta](/docs/systems/api/contracts/design.md) + replay receipts (**I2**). Follow-up reads use GraphQL queries (e.g. mark-read mutation, then `myNotifications`). Full legacy map: [field-routing.md](/packages/contracts/field-routing.md) (update rows toward **D40** as REST product paths are removed).
+Explicit commands that change state still use GraphQL mutations with [CommandMeta](/docs/systems/api/contracts/design.md) + replay receipts (**I2**). Follow-up reads use GraphQL queries (e.g. mark-read mutation, then `myNotifications`). Full legacy map: [field-routing.md](/packages/contracts/field-routing.md) (update rows toward **api/016** as REST product paths are removed).
 
 ## Naming — no `V2` suffixes
 

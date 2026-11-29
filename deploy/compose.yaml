@@ -51,7 +51,7 @@ services:
       migrate:
         condition: service_completed_successfully
 
-  # Worker posts quest announcements to Discord REST (D1: bot does not announce).
+  # Worker posts quest announcements to Discord REST (decision shared/001: bot does not announce).
   # Without DISCORD_BOT_TOKEN + DISCORD_ANNOUNCE_CHANNEL_ID, set DISCORD_DELIVERY_DRY_RUN=1
   # so applied revision advances locally; otherwise jobs retry / dead-letter.
   worker:

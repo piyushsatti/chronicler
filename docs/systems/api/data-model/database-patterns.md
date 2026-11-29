@@ -49,18 +49,18 @@ Facet of a root. **PK = parent FK**, `ON DELETE CASCADE`, **no `public_id`**. Lo
 
 Append-oriented history. Usually has own `id` + `public_id` when rows are addressable or cited in audit APIs.
 
-| Kind             | Intent                                                                                                                                                             |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ledger           | Numeric / delta truth (`character_progression_ledger`) — shape shared, table per domain ([D16](/apps/api/docs/decisions/D16-Ledgers-Share-A-Shape-Not-A-Table.md)) |
-| Events           | Domain or ingest facts (`discord_activity_events`; PK may be external `event_id`)                                                                                  |
-| Revisions        | Full content snapshots (`document_revisions`)                                                                                                                      |
-| Changes (legacy) | Same family as events; keep suffix until migrated                                                                                                                  |
+| Kind             | Intent                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ledger           | Numeric / delta truth (`character_progression_ledger`) — shape shared, table per domain ([api/007](/docs/decisions/api/007-ledgers-share-a-shape.md)) |
+| Events           | Domain or ingest facts (`discord_activity_events`; PK may be external `event_id`)                                                                     |
+| Revisions        | Full content snapshots (`document_revisions`)                                                                                                         |
+| Changes (legacy) | Same family as events; keep suffix until migrated                                                                                                     |
 
-Do **not** collapse into one polymorphic `audit_events` blob table — typed FKs and per-domain read gating stay ([D16](/apps/api/docs/decisions/D16-Ledgers-Share-A-Shape-Not-A-Table.md)).
+Do **not** collapse into one polymorphic `audit_events` blob table — typed FKs and per-domain read gating stay ([api/007](/docs/decisions/api/007-ledgers-share-a-shape.md)).
 
 ### Catalog
 
-Reference / code data. May have `public_id` for admin or client lookups; not an aggregate root. Lookups only in the Go boundary sense ([D26](/apps/api/docs/decisions/D26-Ten-Roots-Not-Forty-Five-Repos.md)).
+Reference / code data. May have `public_id` for admin or client lookups; not an aggregate root. Lookups only in the Go boundary sense ([api/010](/docs/decisions/api/010-ten-roots.md)).
 
 ### Jobs / infra
 

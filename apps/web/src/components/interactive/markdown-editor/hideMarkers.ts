@@ -1,11 +1,11 @@
 /**
- * Toolbar "Hide" edits. Writes only the closed D20 audience markers
+ * Toolbar "Hide" edits. Writes only the closed decision shared/011 audience markers
  * (`[!dm]`, `[!dm:@handle]`, `[!spoiler]`) as a blockquote header, so the
  * author never types marker syntax. The token scan mirrors the API's
  * classifier (apps/api/internal/document/body.go `classifyMarkerLine`); the
  * shared vectors in packages/contracts/fixtures/audience-markers.v1.json test
  * that both agree. The server stays the authority on who reads what.
- * Narrow exception to D22, recorded in docs/decisions/D46: this reader serves
+ * Narrow exception to decision shared/012, recorded in decision shared/021: this reader serves
  * the Hide action's writes only (stripping tokens, detecting an existing scope
  * to confirm), never badges, warnings, the publish guard or preview.
  */
@@ -27,7 +27,7 @@ export type HideEdit = {
 /** Placeholder written when there is nothing to hide yet; left selected. */
 export const HIDE_PLACEHOLDER = 'Hidden text';
 
-/** D20 marker handle charset (`markerHandlePattern` in the API). */
+/** decision shared/011 marker handle charset (`markerHandlePattern` in the API). */
 const MARKER_HANDLE = /^[A-Za-z0-9_.-]+$/;
 
 /**

@@ -2,7 +2,7 @@
 
 ## Target
 
-Production's backend runs on one DigitalOcean droplet, `chronicler-prod` (SGP1, 1 vCPU, 2 GB) under [D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md). GitHub Actions deploys it with [`compose.production.yaml`](/deploy/compose.production.yaml) on a self-hosted runner on that VM, under [D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md). The stack is `chronicler-api` (HTTP API plus the background-job worker), `chronicler-discord-bot` and `chronicler-cloudflared`. There is no database container: the API reads `DATABASE_URL` for DigitalOcean Managed PostgreSQL (cluster `chronicler-db`, SGP1).
+Production's backend runs on one DigitalOcean droplet, `chronicler-prod` (SGP1, 1 vCPU, 2 GB) under [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md). GitHub Actions deploys it with [`compose.production.yaml`](/deploy/compose.production.yaml) on a self-hosted runner on that VM, under [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md). The stack is `chronicler-api` (HTTP API plus the background-job worker), `chronicler-discord-bot` and `chronicler-cloudflared`. There is no database container: the API reads `DATABASE_URL` for DigitalOcean Managed PostgreSQL (cluster `chronicler-db`, SGP1).
 
 Traffic reaches the API only through Cloudflare. `chronicler-cloudflared` dials out to Cloudflare, which terminates HTTPS and forwards `chronicler-prod-api.piyushsatti.com` to `http://chronicler-api:8080` over the Compose network. The VM exposes no inbound ports; the API's loopback publish (`127.0.0.1:8080`) is for on-host checks only.
 

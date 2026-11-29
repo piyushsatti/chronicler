@@ -26,7 +26,7 @@ Wrapper: `scripts/migrate.sh` → `goose -dir db/migrations postgres "$DATABASE_
 
 Default URL if unset: `postgres://chronicler:chronicler@127.0.0.1:5432/chronicler?sslmode=disable`.
 
-Tooling choice: [D42](../docs/decisions/D42-Worker-And-Migrations.md).
+Tooling choice: [api/013](/docs/decisions/api/013-worker-and-migrations.md).
 
 ## Tests
 

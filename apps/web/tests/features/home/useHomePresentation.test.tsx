@@ -170,7 +170,7 @@ describe('Home participation', () => {
     expect(attempts[2]?.meta.idempotencyKey).not.toBe(attempts[1]?.meta.idempotencyKey);
   });
 
-  it('keeps the retry key when the same member refreshes the token (D52)', async () => {
+  it('keeps the retry key when the same member refreshes the token (decision web/003)', async () => {
     const attempts: z.infer<typeof attemptSchema>[] = [];
     server.use(
       graphql.mutation('HomeWithdrawFromQuest', ({ variables }) => {

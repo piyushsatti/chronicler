@@ -206,7 +206,7 @@ for (const [kind, operation, field, receipt] of [
         }
       });
     }
-    it('keeps the replay key when the same member refreshes the token (D52)', async () => {
+    it('keeps the replay key when the same member refreshes the token (decision web/003)', async () => {
       const keys: unknown[] = [];
       server.use(
         graphql.mutation(operation, ({ variables }) => {
@@ -224,7 +224,7 @@ for (const [kind, operation, field, receipt] of [
       await waitFor(() => expect(keys).toHaveLength(2));
       expect(keys[0]).toBe(keys[1]);
     });
-    it('starts a new replay key when another member signs in (D52)', async () => {
+    it('starts a new replay key when another member signs in (decision web/003)', async () => {
       const keys: unknown[] = [];
       server.use(
         graphql.mutation(operation, ({ variables }) => {

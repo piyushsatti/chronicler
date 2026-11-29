@@ -15,10 +15,10 @@ Junction / ownership children use bigint FKs only. They get `id` / `public_id` o
 
 ## Greenfield goose
 
-Postgres starts fresh for the Go port. There is **no production Alembic history** to carry forward ([D42](/apps/api/docs/decisions/D42-Worker-And-Migrations.md)).
+Postgres starts fresh for the Go port. There is **no production Alembic history** to carry forward ([api/013](/docs/decisions/api/013-worker-and-migrations.md)).
 
 - One numbered SQL migration owns the initial schema (`0001_init.sql`).
-- Later changes: new goose files; prefer one aggregate root per change where practical (aligns with [D26](/apps/api/docs/decisions/D26-Ten-Roots-Not-Forty-Five-Repos.md)).
+- Later changes: new goose files; prefer one aggregate root per change where practical (aligns with [api/010](/docs/decisions/api/010-ten-roots.md)).
 - Conventions in the migration header are normative; this folder explains _why_.
 
 ## TEXT + CHECK vs Postgres ENUM
@@ -64,8 +64,8 @@ Pre-cutover rename notes only; **F1** / **N3** drop follow/request workflow tabl
 - **CHECKs** encode lifecycle invariants where cheap (e.g. `quests.filled_count ≤ slots_max`).
 - **Partial unique indexes** for “one open row” rules (e.g. one live `dm_table` community document per member).
 - **Secondary indexes** follow hot read paths (member unread notifications, job claim by lane/state/`next_run_at`, quest board by status/`scheduled_at`).
-- **Caches vs truth:** `characters.player_xp` is a cache; append-only ledger is source of truth ([D16](/apps/api/docs/decisions/D16-Ledgers-Share-A-Shape-Not-A-Table.md)).
+- **Caches vs truth:** `characters.player_xp` is a cache; append-only ledger is source of truth ([api/007](/docs/decisions/api/007-ledgers-share-a-shape.md)).
 
 ## Aggregate roots (code boundary)
 
-Table count ≠ repository count. Go collapses writes behind ~10 roots ([D26](/apps/api/docs/decisions/D26-Ten-Roots-Not-Forty-Five-Repos.md)). Schema still has many tables; ownership and same-transaction pairs define roots, not “one repo per CREATE TABLE”.
+Table count ≠ repository count. Go collapses writes behind ~10 roots ([api/010](/docs/decisions/api/010-ten-roots.md)). Schema still has many tables; ownership and same-transaction pairs define roots, not “one repo per CREATE TABLE”.

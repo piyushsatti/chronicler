@@ -39,7 +39,7 @@ export function useQuestDetailPage(code: string) {
     canManage,
     admin: Boolean(me.data && isAdmin(me.data.roles)),
     isAuthenticated: auth.isAuthenticated,
-    // A guest who also holds player is a player (D47).
+    // A guest who also holds player is a player (decision shared/022).
     isGuest: (me.data?.roles.includes('guest') && !me.data.roles.includes('player')) ?? false,
     memberId: me.data?.id ?? null,
     retryCharacters: () => {

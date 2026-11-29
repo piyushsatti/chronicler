@@ -190,7 +190,7 @@ describe('Profile session admission', () => {
       });
     });
   }
-  it('reuses an ambiguous retry key after the same member refreshes the token (D52)', async () => {
+  it('reuses an ambiguous retry key after the same member refreshes the token (decision web/003)', async () => {
     const attempts: Record<string, unknown>[] = [];
     server.use(
       graphql.mutation('ProfileUpdateMyProfile', ({ variables }) => {
@@ -208,7 +208,7 @@ describe('Profile session admission', () => {
     await waitFor(() => expect(attempts).toHaveLength(2));
     expect(attempts[0]?.meta).toEqual(attempts[1]?.meta);
   });
-  it('does not reuse an ambiguous retry key for another member (D52)', async () => {
+  it('does not reuse an ambiguous retry key for another member (decision web/003)', async () => {
     const attempts: Record<string, unknown>[] = [];
     server.use(
       graphql.mutation('ProfileUpdateMyProfile', ({ variables }) => {

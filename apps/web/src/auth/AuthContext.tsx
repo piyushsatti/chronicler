@@ -119,7 +119,7 @@ export type AuthState = {
   sessionReady: boolean;
   /** Checks retained callbacks against the current session, including expiry. */
   isCurrentSession: (candidate: string | null) => boolean;
-  /** D52: a token refresh for the same member keeps in-flight work current. */
+  /** decision web/003: a token refresh for the same member keeps in-flight work current. */
   isCurrentMember: (candidate: string | null) => boolean;
   /** Identity hint only — never use for roles. */
   memberId: string | null;
@@ -372,7 +372,7 @@ export function AuthProvider({ children }: { children: ReactNode }): React.JSX.E
   );
 
   // No query observer mounts until the initial cache boundary has completed.
-  // Key by member id so signed-in hooks remount on account switch, while D52
+  // Key by member id so signed-in hooks remount on account switch, while decision web/003
   // idempotency state survives a same-member token refresh. Logout keeps the
   // key so unrelated local state under the provider is not remounted.
   // login.Parse rejects empty member_id, so signed-in tokens always carry it.

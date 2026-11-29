@@ -4,7 +4,7 @@
 
 ## What it is
 
-A character has exactly one owner, `characters.owner_id`, set once at creation and checked in code on every write. It is never an editable table row. [D14](/docs/decisions/D14-Ownership-Is-Code-Override-Is-Declared.md)
+A character has exactly one owner, `characters.owner_id`, set once at creation and checked in code on every write. It is never an editable table row. [shared/007](/docs/decisions/shared/007-ownership-is-code.md)
 
 ## Interfaces
 

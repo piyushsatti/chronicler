@@ -523,7 +523,7 @@ describe('quest voice channel', () => {
   });
 });
 
-describe('editor save keys follow the member (D52)', () => {
+describe('editor save keys follow the member (decision web/003)', () => {
   function memberSetup(memberId: string) {
     const onSuccess = vi.fn();
     const hook = renderHook(

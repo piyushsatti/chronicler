@@ -5,7 +5,7 @@ Checks:
 - In-repo markdown links use repo-root absolute paths (/docs/..., /apps/...)
 - Link targets stay under the git root, exist, and have real content
   (directories need a contentful README.md)
-- Decision files ≤100 lines
+- Decision files: NNN-<slug>.md, front matter, template sections, ≤100 lines
 - Interface required sections
 - No file:line evidence; no wiki / epic working-file cites
 
@@ -19,11 +19,14 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
-LIVING_ROOTS = [
-    REPO / "docs",
-    # decision folders still beside code, until they move into docs/decisions/
-    REPO / "apps" / "api" / "docs",
-    REPO / "apps" / "web" / "docs",
+LIVING_ROOTS = [REPO / "docs"]
+
+DECISION_SECTIONS = [
+    "## Context",
+    "## Decision",
+    "## Reasoning",
+    "## Options turned down",
+    "## Consequences",
 ]
 
 HUBS = [REPO / "AGENTS.md", REPO / "CONTRIBUTING.md", REPO / "README.md"]
@@ -114,19 +117,26 @@ def has_content(path: Path) -> bool:
 
 
 def check_decision_size(findings: list[str]) -> None:
-    for base in [
-        REPO / "docs" / "decisions",
-        REPO / "apps" / "api" / "docs" / "decisions",
-        REPO / "apps" / "web" / "docs" / "decisions",
-    ]:
-        if not base.exists():
-            continue
-        for p in base.glob("D*.md"):
-            n = len(p.read_text(encoding="utf-8").splitlines())
-            if n > 100:
-                findings.append(
-                    f"{p.relative_to(REPO)}: decision has {n} lines (cap 100)"
-                )
+    """Check each decision file's name, front matter, sections and length."""
+    base = REPO / "docs" / "decisions"
+    for p in sorted(base.glob("*/*.md")):
+        rel = p.relative_to(REPO)
+        text = p.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        if not re.fullmatch(r"\d{3}-[a-z0-9]+(-[a-z0-9]+)*\.md", p.name):
+            findings.append(f"{rel}: decision file name must be NNN-<slug>.md")
+        date = r"\d{4}-\d{2}-\d{2}"
+        front = rf"---\nfirst-taken: {date}\nlast-updated: {date}\n---\n"
+        if not re.match(front, text):
+            findings.append(f"{rel}: front matter must be first-taken and last-updated")
+        if not re.search(rf"^# {re.escape(p.name[:3])}: \S", text, re.MULTILINE):
+            findings.append(f"{rel}: title must be '# {p.name[:3]}: <ruling>'")
+        heads = [ln for ln in lines if ln.startswith("## ")]
+        if heads != DECISION_SECTIONS:
+            want = ", ".join(h[3:] for h in DECISION_SECTIONS)
+            findings.append(f"{rel}: sections must be {want}")
+        if len(lines) > 100:
+            findings.append(f"{rel}: decision has {len(lines)} lines (cap 100)")
 
 
 def check_interfaces(findings: list[str]) -> None:

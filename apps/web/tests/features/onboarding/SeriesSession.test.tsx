@@ -287,7 +287,7 @@ describe('Series session-bound command admission', () => {
       client.clear();
     });
   }
-  it('keeps an ambiguous retry key when the same member refreshes the token (D52)', async () => {
+  it('keeps an ambiguous retry key when the same member refreshes the token (decision web/003)', async () => {
     const keys: unknown[] = [];
     server.use(
       graphql.mutation('RetainedUpsertArc', ({ variables }) => {
@@ -310,7 +310,7 @@ describe('Series session-bound command admission', () => {
     unmount();
     client.clear();
   });
-  it('never shares an ambiguous retry key with another member (D52)', async () => {
+  it('never shares an ambiguous retry key with another member (decision web/003)', async () => {
     const keys: unknown[] = [];
     let who = actor;
     server.use(

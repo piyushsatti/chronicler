@@ -1,7 +1,7 @@
 name: deploy-release
 
 # Reusable release pipeline behind deploy-staging.yml and deploy-production.yml
-# (D33: releases run only through GitHub Actions; D51: one pipeline, two
+# (decision operations/002: releases run only through GitHub Actions; decision operations/003: one pipeline, two
 # environments). Callers own what differs: trigger, tag rule, runner, constants
 # and which optional Compose pieces run. This file owns the steps, so staging
 # and production cannot drift apart.
@@ -297,7 +297,7 @@ jobs:
           fi
           docker compose -f deploy/compose.production.yaml up -d --wait --wait-timeout 180 chronicler-postgres
           scripts/backup-db -p "$PROJECT" "$HOME/backups/$PROJECT"
-      # D10/D33: a restore point before migrate. No first-deploy skip: dumping an
+      # decisions operations/001 and operations/002: a restore point before migrate. No first-deploy skip: dumping an
       # empty database is valid, and a missing restore point must stop the release.
       - name: Back up hosted database
         if: ${{ !inputs.local_database }}

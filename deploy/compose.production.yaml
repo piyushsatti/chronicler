@@ -1,5 +1,5 @@
 # Release stack for staging and production, deployed only via GitHub Actions
-# (D33, D51). Do not run this file by hand against a production host; local use
+# (decision operations/002, decision operations/003). Do not run this file by hand against a production host; local use
 # (e.g. a local rehearsal) is for validating the stack with throwaway data.
 #
 # Containers: chronicler-api (HTTP API + background-job worker in one process),

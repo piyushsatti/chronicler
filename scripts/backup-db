@@ -14,7 +14,7 @@ project="${COMPOSE_PROJECT_NAME:-chronicler-production}"
 hosted=0
 
 # pg_dump reads servers of its own major version or older, so the client major
-# must be at least the hosted server's. Bump it with the server (D51).
+# must be at least the hosted server's. Bump it with the server (decision operations/003).
 pg_client_image='postgres:17.10-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193'
 
 # The API's pgxpool reads pool_* settings from the same DATABASE_URL, but libpq

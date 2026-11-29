@@ -84,20 +84,19 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 
 ### Ownership
 
-| Area               | Paths                                                                    | Holds                                                 |
-| ------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------- |
-| Product (global)   | `docs/requirements/`, `docs/ontology/`, `docs/interfaces/`               | What we owe, vocabulary, boundaries                   |
-| Boundary decisions | `docs/decisions/` (D-ids that cross apps)                                | Short ADRs linked from an interface                   |
-| System             | `docs/systems/<system>/` (api, web, discord, agent, operations)          | Design, internals, as-built for that system; runbooks |
-| App decisions      | `apps/api/docs/decisions/`, `apps/web/docs/decisions/` (until they move) | Decisions local to one app                            |
-| Repo               | this file, [AGENTS.md](/AGENTS.md)                                       | How to change the monorepo                            |
+| Area             | Paths                                                           | Holds                                                 |
+| ---------------- | --------------------------------------------------------------- | ----------------------------------------------------- |
+| Product (global) | `docs/requirements/`, `docs/ontology/`, `docs/interfaces/`      | What we owe, vocabulary, boundaries                   |
+| Decisions        | `docs/decisions/shared/` and `docs/decisions/<system>/`         | One ruling per file, cited as `<folder>/NNN`          |
+| System           | `docs/systems/<system>/` (api, web, discord, agent, operations) | Design, internals, as-built for that system; runbooks |
+| Repo             | this file, [AGENTS.md](/AGENTS.md)                              | How to change the monorepo                            |
 
 ### Acceptance rules (checks, not conventions)
 
 1. **One area per doc.** Product, boundary or one system — never two.
 2. **Links flow down.** Docs README → system pages and interfaces → each system's extra pages. In-repo markdown links are **repo-root absolute** (`/docs/...`, `/apps/...`, `/deploy/...`), never `../` relative between docs. Every link target must exist **under this git root** and have real content (not an empty or `# Placeholder` file; directory links need a contentful `README.md`).
-3. **Interfaces** live at `docs/interfaces/<name>.md`. Required fields: Rule, Provider, Consumers, Enforcement, Related decisions. Enforcement names a schema check, test, or CI step — or explicitly **not enforced**.
-4. **Decisions are short.** Target ≤60 lines, hard cap 100. Fixed template: Context, Decision, Alternatives rejected, Consequences, Enforced by, Reopen triggers. IDs D1–D33 never change. No DDL, inventories, tutorials, or requirement tables inside a decision.
+3. **Interfaces** live at `docs/interfaces/<from>--<to>.md`, one per link between two systems that exists. Required sections: What passes, Rules both sides follow, Transport, Carries. Each rule says what enforces it, or says it is **not enforced**.
+4. **Decisions are short.** Target ≤60 lines, hard cap 100. One file per decision at `docs/decisions/<shared|system>/NNN-<slug>.md`, on the [decision template](/docs/templates/decision.md): front matter `first-taken` and `last-updated`, then Context, Decision, Reasoning, Options turned down, Consequences. A changed decision is rewritten in place; its number and `first-taken` date never change, and a deleted number is never reused. No DDL, inventories, tutorials, or requirement tables inside a decision.
 5. **Evidence uses durable anchors.** Symbol names, test names, schema fields, CI job names. No `file:line`, no commit hashes in living docs.
 6. **Doc links stay inside this git root.** No wiki URLs or `epic-*.md` working files as authority. (Host paths in runbooks like `/opt/…` are fine in prose; they are not doc links.)
 7. **One canonical page per topic.**
@@ -122,7 +121,7 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 
 `main` is the trunk. Open a pull request for every change; it lands as a squash merge after the `go`, `web`, `discord`, `agent`, and `tooling` checks pass. Staging releases use `staging-YYYY.MM.DD.N` tags and production releases use `YYYY.MM.DD[.N]` tags on `main` ([deploy runbook](/docs/systems/operations/deploy-runbook.md)).
 
-User-visible changes belong in [CHANGELOG.md](/CHANGELOG.md) under `[Unreleased]` until a version is cut. Release tagging and production promotion follow GitHub Actions only ([D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md)).
+User-visible changes belong in [CHANGELOG.md](/CHANGELOG.md) under `[Unreleased]` until a version is cut. Release tagging and production promotion follow GitHub Actions only ([operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)).
 
 ## Getting help
 

@@ -30,6 +30,6 @@ A failed activity POST is dropped. There is no bot-local spool: [activity](/docs
 
 ## Related decisions
 
-- [D23](/docs/decisions/D23-One-Work-Table-Out-Of-Band-Alerts.md)
-- [D10](/docs/decisions/D10-Backup-Location-And-Cadence.md)
-- [D30](/docs/decisions/D30-Deletion-Is-Named-Per-Entity.md)
+- [shared/013](/docs/decisions/shared/013-one-work-table.md)
+- [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md)
+- [shared/018](/docs/decisions/shared/018-deletion-is-named-per-entity.md)

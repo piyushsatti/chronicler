@@ -1,8 +1,8 @@
 name: deploy-staging
 
-# Staging release: push a tag such as `staging-2026.10.25.1` (D33: releases run
+# Staging release: push a tag such as `staging-2026.10.25.1` (decision operations/002: releases run
 # only through GitHub Actions). The steps live in deploy-release.yml, shared with
-# production (D51). The backend deploys to the owner's self-hosted runner with
+# production (decision operations/003). The backend deploys to the owner's self-hosted runner with
 # Docker Compose and its own PostgreSQL; the frontend deploys to the Vercel
 # staging project. Staging keeps the tunnel on its host, so the Compose tunnel
 # profile stays off. Required environment values: see deploy-release.yml.

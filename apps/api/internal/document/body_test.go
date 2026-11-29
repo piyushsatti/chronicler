@@ -224,11 +224,11 @@ func TestAdminBlockOverrideAuditOmitsProtectedBytes(t *testing.T) {
 	}
 }
 
-// redactedBars spells one expected D45 bar line literally, independent of the
+// redactedBars spells one expected decision shared/020 bar line literally, independent of the
 // implementation's helper.
 func redactedBars(n int) string { return "> " + strings.Repeat("█", n) }
 
-// D45: a hidden span keeps its exact line count and each line's length rounded
+// decision shared/020: a hidden span keeps its exact line count and each line's length rounded
 // up to the next multiple of 20 runes; the marker-only line and secret bytes
 // never appear.
 func TestHiddenSpanKeepsRoughSizeOnly(t *testing.T) {
@@ -267,7 +267,7 @@ func TestHiddenSpanKeepsRoughSizeOnly(t *testing.T) {
 	}
 }
 
-// D45 document budget: 10,000 bar runes per projection. Spans spend it in
+// decision shared/020 document budget: 10,000 bar runes per projection. Spans spend it in
 // order; afterwards a hidden span is its marker plus a line count, no bars.
 func TestRedactionBarBudgetBoundsWholeBody(t *testing.T) {
 	const spans = 128 * 1024 / 8
@@ -296,7 +296,7 @@ func TestRedactionBarBudgetBoundsWholeBody(t *testing.T) {
 	}
 }
 
-// D45 caps: a 128 KiB run of one-rune hidden lines must not amplify into
+// decision shared/020 caps: a 128 KiB run of one-rune hidden lines must not amplify into
 // megabytes of bars.
 func TestHiddenSpanShapeAmplificationIsBounded(t *testing.T) {
 	raw := "> [!DM]" + strings.Repeat("\n> x", 128*1024/4)
@@ -306,7 +306,7 @@ func TestHiddenSpanShapeAmplificationIsBounded(t *testing.T) {
 	}
 }
 
-// D45: a placeholder never shares a blockquote or paragraph with the next
+// decision shared/020: a placeholder never shares a blockquote or paragraph with the next
 // span, so every consumer sees the redaction end where the hidden span ended.
 func TestRedactionPlaceholderEndsBeforeFollowingContent(t *testing.T) {
 	bar := "> [!redacted]\n" + redactedBars(20)

@@ -10,8 +10,8 @@ High-signal notes for the Postgres schema under `apps/api/db/`. Truth for column
 
 Related decisions (do not duplicate here):
 
-- [D26 — Ten roots not forty-five repos](/apps/api/docs/decisions/D26-Ten-Roots-Not-Forty-Five-Repos.md) — aggregate boundaries in Go
-- [D16 — Ledgers share a shape, not a table](/apps/api/docs/decisions/D16-Ledgers-Share-A-Shape-Not-A-Table.md) — per-domain ledger/history tables
-- [D42 — Worker and migrations](/apps/api/docs/decisions/D42-Worker-And-Migrations.md) — goose as the migrations tool
+- [api/010 — Ten roots not forty-five repos](/docs/decisions/api/010-ten-roots.md) — aggregate boundaries in Go
+- [api/007 — Ledgers share a shape, not a table](/docs/decisions/api/007-ledgers-share-a-shape.md) — per-domain ledger/history tables
+- [api/013 — Worker and migrations](/docs/decisions/api/013-worker-and-migrations.md) — goose as the migrations tool
 
 Parent entrypoint: [`../README.md`](/apps/api/db/README.md).

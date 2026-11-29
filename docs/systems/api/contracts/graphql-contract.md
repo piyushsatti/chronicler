@@ -34,6 +34,6 @@ Gqlgen v0.17.78 counts aliases and fragment uses in complexity and conservativel
 
 ## Cutover and truthful status
 
-[D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md) now selects GraphQL for every product query and command. Retained HTTP protocols are declared in packages/contracts/openapi.yaml. Field routing and frontend incompatibilities are published in packages/contracts. Existing product HTTP handlers remain only until their scheduled W03/LEGHTTP removal; their continued presence is not a second accepted product contract.
+[api/016](/docs/decisions/api/016-graphql-versus-rest.md) now selects GraphQL for every product query and command. Retained HTTP protocols are declared in packages/contracts/openapi.yaml. Field routing and frontend incompatibilities are published in packages/contracts. Existing product HTTP handlers remain only until their scheduled W03/LEGHTTP removal; their continued presence is not a second accepted product contract.
 
 S01 discovery is implemented and tested during contract publication. Shared types, migrations, repositories, commands, loaders, resolvers, transport handlers and runtime integration remain unimplemented unless their individual evidence establishes otherwise. The [generation order](/docs/systems/api/graphql-product/generation-order-contract.md) requires real providers, controlled archival of obsolete graph sources, source-complete coupled graph declarations, then generation and later mapper/resolver implementation. No fake declarations or disabled generator validation bridge those prerequisites.

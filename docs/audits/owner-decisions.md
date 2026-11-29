@@ -107,7 +107,7 @@ flowchart LR
 | SDL layout, OpenAPI, cutover gaps | `interface-contract-audit-summary.md` → `interface-contract-audit.md`                                                                                                                                                                      |
 | GraphQL transport                 | **POST `/v1/graphql`** remains declared in [openapi.yaml](../../packages/contracts/openapi.yaml) (transport only; product reads/commands stay GraphQL, not duplicated as REST)                                                             |
 | Interface M1 layout               | Authoritative domain SDL under [packages/contracts/graphql/](../../packages/contracts/graphql/) (`_roots.graphql`, domain `types.graphql` / `operations.graphql`; see [PHASE2-NOTES.md](../../packages/contracts/graphql/PHASE2-NOTES.md)) |
-| Migrations authority              | [D42 Worker and migrations](../../apps/api/docs/decisions/D42-Worker-And-Migrations.md); squash **A1** implies reconcile docs/tests that still assume four goose files                                                                     |
+| Migrations authority              | [D42 Worker and migrations](../../docs/decisions/api/013-worker-and-migrations.md); squash **A1** implies reconcile docs/tests that still assume four goose files                                                                          |
 
 Re-run or extend dated audit siblings when evidence drifts; this file records **choices**, not live schema fingerprints.
 

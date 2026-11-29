@@ -113,7 +113,7 @@ export type LiveEditorProps = {
   /**
    * The server's audit of the body (`auditBody`). The blocks editor badges the
    * blocks it reports and warns on marker lookalikes; it never reads markers
-   * itself (D46).
+   * itself (decision shared/021).
    */
   audit?: BodyAudit | null;
   /** Open this 1-based line for editing; a new `request` number asks again. */
@@ -644,7 +644,7 @@ function BlocksLiveEditor({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only focusRequest should re-run
   }, [focusRequest]);
 
-  // Audit spans are the server's (D46). They are shown only while the body still
+  // Audit spans are the server's (decision shared/021). They are shown only while the body still
   // has the audited line count, so a badge never lands on a shifted block.
   const auditId = useId();
   const spans = useMemo(

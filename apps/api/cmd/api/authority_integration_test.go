@@ -221,11 +221,11 @@ func (f *authorityDBFixture) assertDocument(t *testing.T, token string, d author
 		t.Fatalf("GraphQL result=%s err=%v", w.Body, err)
 	}
 	if !allowed {
-		// Accepted D15 transition: an existing denied document now reports
+		// Accepted decision shared/008 transition: an existing denied document now reports
 		// FORBIDDEN explicitly; the earlier null-without-error expectation was
 		// an implementation gap, not a superseding owner decision.
 		if len(result.Errors) != 1 || result.Errors[0].Extensions.Code != "FORBIDDEN" {
-			t.Fatalf("denied document must report D15 FORBIDDEN: %s", w.Body)
+			t.Fatalf("denied document must report decision shared/008 FORBIDDEN: %s", w.Body)
 		}
 		if result.Data.Document != nil || bytes.Contains(w.Body.Bytes(), []byte(d.body)) {
 			t.Fatalf("denied document returned: %s", w.Body)

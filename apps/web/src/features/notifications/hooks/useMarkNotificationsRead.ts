@@ -37,7 +37,7 @@ export function useMarkNotificationsRead() {
     [token, authority],
   );
   // Batch keys live in the fence: kept for the member across a token refresh,
-  // dropped on sign-out or a member change (D52).
+  // dropped on sign-out or a member change (decision web/003).
   const fence = useCommandFence('notifications:mark-read');
   const fenceRef = useRef(fence);
   fenceRef.current = fence;

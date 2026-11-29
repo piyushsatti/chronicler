@@ -172,7 +172,7 @@ func TestChronicleBrowserCompleteCollection(t *testing.T) {
 	}
 	var tables int
 	if err := fixture.pool.QueryRow(ctx, `SELECT count(*) FROM documents WHERE kind='community' AND category='dm_table' AND author_id=$1 AND deleted_at IS NULL`, late.rowID).Scan(&tables); err != nil || tables != 1 {
-		t.Fatalf("fixture must occupy exactly one D5 table slot: count=%d err=%v", tables, err)
+		t.Fatalf("fixture must occupy exactly one decision api/006 table slot: count=%d err=%v", tables, err)
 	}
 	writeEvidence("native-inventory.json", map[string]any{"database": fixture.databaseName, "existingDocumentRows": originalRows, "summaryCount": len(ids), "summaryIDs": ids, "summaries": summaryInventory, "kind": "summary", "category": "dm", "status": "published", "visibility": "public", "policy": nil, "authors": []string{common.publicID, late.publicID, verifier.publicID}, "canonicalReaders": readers, "tableSlots": tables, "briefID": briefID, "briefSlug": "chronicle-fixture-brief", "briefAuthorID": late.publicID, "questID": questID, "questShortCode": "chronicle-fixture-quest", "arcID": arcID, "regionID": regionID, "fixtureTables": []string{"members", "dm_profiles", "documents", "quest_arcs", "quests", "regions", "quest_regions", "document_links", "game_calendar", "game_time_map"}})
 	commandCtx, cancel := context.WithTimeout(ctx, 120*time.Second)

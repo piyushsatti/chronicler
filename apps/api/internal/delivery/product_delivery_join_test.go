@@ -11,7 +11,7 @@ import (
 )
 
 // D-API-JOIN product-delivery half (fixture-only): API owns Discord product
-// delivery GraphQL per D1/D40. The Discord bot must not call these ops
+// delivery GraphQL per decisions shared/001 and api/016. The Discord bot must not call these ops
 // (apps/discord sensor tests). Opt-in live GraphQL proof:
 // TestLiveProductDiscordDelivery (CHRONICLER_LIVE_GRAPHQL_DISCORD=1).
 func TestDiscordProductDeliveryOwnedByGraphQL(t *testing.T) {

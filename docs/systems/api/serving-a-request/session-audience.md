@@ -28,5 +28,5 @@ Consumers do not implement competing audience rules. Renderers receive the alrea
 
 ## Related decisions
 
-- [D27](/docs/decisions/D27-One-Session-Per-Request.md) was amended to session per task with no lock.
-- [D28](/docs/decisions/D28-One-Predicate-Over-Policy.md) retains one audience predicate.
+- [shared/015](/docs/decisions/shared/015-one-session-per-request.md) was amended to session per task with no lock.
+- [shared/016](/docs/decisions/shared/016-one-predicate-over-policy.md) retains one audience predicate.

@@ -86,4 +86,4 @@ Replaces `quest_hexes`.
 | --------------------------- | ---------------------------------------------- |
 | `quest_display_status_at()` | Immutable quest display status at `as_of`      |
 | `quest_display_status`      | View wrapping `quest_display_status_at(now())` |
-| `document_readable()`       | Document audience predicate (D3/D28)           |
+| `document_readable()`       | Document audience predicate (shared/002/D28)   |

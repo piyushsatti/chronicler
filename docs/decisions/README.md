@@ -1,53 +1,54 @@
-# Decisions (boundary)
+# Decisions
 
-Short ADRs that cross apps or define product boundaries. IDs D1–D33 never change. Template: [../templates/decision.md](/docs/templates/decision.md). Cap: 100 lines.
+One file is one ruling: what was decided, why, the options turned down and what follows. Decisions that touch more than one system are in `shared/`; the rest are in the folder of the system they belong to. A decision is cited as `<folder>/NNN`. Numbers count separately in each folder, follow the order decisions were first taken, and never change. Template: [decision.md](/docs/templates/decision.md).
 
-**Read [systems.md](/docs/README.md) and [interfaces/](/docs/interfaces) first** unless you need how a choice was reached.
-
-App-local decisions:
-
-| App | Path                                                 |
-| --- | ---------------------------------------------------- |
-| API | [apps/api/docs/decisions/](/apps/api/docs/decisions) |
-| Web | [apps/web/docs/decisions/](/apps/web/docs/decisions) |
-
-## Classification
-
-| Kind                   | Records                                                                                |
-| ---------------------- | -------------------------------------------------------------------------------------- |
-| Boundary (this folder) | D1, D3, D4, D10–D15, D18–D20, D22–D24, D27–D31, D33, D45, D46, D47, D48, D49, D50, D51 |
-| Local → API            | D2, D5–D9, D16, D17, D25, D26, D32                                                     |
-| Local → Web            | D21, D52, D53                                                                          |
-
-## Index (boundary)
-
-| Record                                                                      | One line                                            | Interface                                                                               |
-| --------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [D1](/docs/decisions/D1-Discord-Announce-Ownership.md)                      | API owns Discord announce; bot never writes         | [discord-sensor](/docs/interfaces/discord--api.md)                                      |
-| [D3](/docs/decisions/D3-Audience-Policy-Model.md)                           | One audience-policy engine                          | [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)                  |
-| [D4](/docs/decisions/D4-Scoped-Body-Cache.md)                               | No per-viewer body cache                            | [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)                  |
-| [D10](/docs/decisions/D10-Backup-Location-And-Cadence.md)                   | Workstation durable backups                         | [actions-releases](/docs/systems/operations/release-authority.md)                       |
-| [D11](/docs/decisions/D11-Live-Authority-At-The-Boundary.md)                | JWT identity only; live authority                   | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D12](/docs/decisions/D12-Scope-Predicate-At-The-Session.md)                | Audience predicate on session                       | [session-audience](/docs/systems/api/serving-a-request/session-audience.md)             |
-| [D13](/docs/decisions/D13-One-Gate-System-Three-Shapes.md)                  | One gate system                                     | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D14](/docs/decisions/D14-Ownership-Is-Code-Override-Is-Declared.md)        | Ownership in code; overrides declared               | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D15](/docs/decisions/D15-Denial-Is-Explicit.md)                            | Denied ≠ not-found                                  | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D18](/docs/decisions/D18-The-Member-Row-Is-The-Session.md)                 | Member row is the session                           | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D19](/docs/decisions/D19-Machine-Principals.md)                            | Machine principals named                            | [discord-ingest](/docs/interfaces/discord--api.md)                                      |
-| [D20](/docs/decisions/D20-One-Closed-Marker-Set.md)                         | Closed marker set                                   | [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)                  |
-| [D22](/docs/decisions/D22-Renderers-Never-Know-The-Viewer.md)               | Renderers never know viewer                         | [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)                  |
-| [D23](/docs/decisions/D23-One-Work-Table-Out-Of-Band-Alerts.md)             | One work table; out-of-band alerts                  | [work-queue-durability](/docs/systems/api/work-and-scheduling/work-queue-durability.md) |
-| [D24](/docs/decisions/D24-Media-Is-Linked-Not-Hosted.md)                    | Media linked, not hosted                            | [media-linked](/docs/interfaces/web--api.md#rules-both-sides-follow)                    |
-| [D27](/docs/decisions/D27-One-Session-Per-Request.md)                       | One session per request                             | [session-audience](/docs/systems/api/serving-a-request/session-audience.md)             |
-| [D28](/docs/decisions/D28-One-Predicate-Over-Policy.md)                     | Listing is authz surface                            | [session-audience](/docs/systems/api/serving-a-request/session-audience.md)             |
-| [D29](/docs/decisions/D29-Owner-And-Admin-Bypass-Identity-Predicates.md)    | Owner/admin bypass rules                            | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D30](/docs/decisions/D30-Deletion-Is-Named-Per-Entity.md)                  | Deletion named per entity                           | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D31](/docs/decisions/D31-No-Erasure-Anonymize-In-Place.md)                 | Anonymize in place (provisional)                    | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md)       | Actions-only production releases                    | [actions-releases](/docs/systems/operations/release-authority.md)                       |
-| [D45](/docs/decisions/D45-Redaction-Keeps-Rough-Size.md)                    | Redaction keeps line count and rough size           | [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)                  |
-| [D46](/docs/decisions/D46-Hide-Action-Reads-Markers-Client-Side.md)         | Hide action reads markers client-side (writes only) | [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md)                  |
-| [D47](/docs/decisions/D47-Guest-Onboarding-And-Player-Promotion.md)         | New sign-ins are guests until character approval    | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D48](/docs/decisions/D48-Former-DMs-Retain-Owned-Quest-Management.md)      | Former DMs keep management of their owned quests    | [live-authority](/docs/systems/api/identity-lifecycle/live-authority.md)                |
-| [D49](/docs/decisions/D49-Quest-Discord-Terminal-Synchronization.md)        | Terminal quests reconcile existing Discord objects  | [discord-sensor](/docs/interfaces/discord--api.md)                                      |
-| [D50](/docs/decisions/D50-Archive-Uses-Current-Anonymous-Projections.md)    | Archive uses IDs and anonymous API bodies           | [agent-qa-http](/docs/interfaces/agent--api.md)                                         |
-| [D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md) | Production: one VM, Cloudflare Tunnel, DO Postgres  | [actions-releases](/docs/systems/operations/release-authority.md)                       |
+| ID                                                                                  | Folder     | Title                                                                                                       |
+| ----------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| [shared/001](/docs/decisions/shared/001-discord-announce-ownership.md)              | shared     | The API owns Discord announcing; the bot is a read-only sensor                                              |
+| [shared/002](/docs/decisions/shared/002-audience-policy-model.md)                   | shared     | Every visibility unit has a signed-principal audience, resolved by one engine                               |
+| [shared/003](/docs/decisions/shared/003-scoped-body-cache.md)                       | shared     | There is no per-viewer body cache; scoped blocks are spliced per request                                    |
+| [shared/004](/docs/decisions/shared/004-live-authority-at-boundary.md)              | shared     | Authority is read live from the member row on every request; roles leave the token                          |
+| [shared/005](/docs/decisions/shared/005-scope-predicate-at-session.md)              | shared     | The visibility predicate is registered once per request on the Session                                      |
+| [shared/006](/docs/decisions/shared/006-one-gate-system-three-shapes.md)            | shared     | One gate system with three shapes; `KIND_GATES` stops existing                                              |
+| [shared/007](/docs/decisions/shared/007-ownership-is-code.md)                       | shared     | Ownership is code; override breadth is declared per operation                                               |
+| [shared/008](/docs/decisions/shared/008-denial-is-explicit.md)                      | shared     | A denied request says denied                                                                                |
+| [shared/009](/docs/decisions/shared/009-member-row-is-the-session.md)               | shared     | The member row is the session record                                                                        |
+| [shared/010](/docs/decisions/shared/010-machine-principals.md)                      | shared     | Machine principals are a closed set of declared routes; the application tier enforces                       |
+| [shared/011](/docs/decisions/shared/011-one-closed-marker-set.md)                   | shared     | Audience markers are one closed set of three, parsed the same in both runtimes                              |
+| [shared/012](/docs/decisions/shared/012-renderers-never-know-viewer.md)             | shared     | Redaction completes on the server before markdown reaches any renderer                                      |
+| [shared/013](/docs/decisions/shared/013-one-work-table.md)                          | shared     | The API owns durability in one work table; operator alerts go out of band                                   |
+| [shared/014](/docs/decisions/shared/014-media-is-linked.md)                         | shared     | Media is linked, not hosted                                                                                 |
+| [shared/015](/docs/decisions/shared/015-one-session-per-request.md)                 | shared     | Every resolver field, DataLoader batch and prefetch opens its own session; no lock                          |
+| [shared/016](/docs/decisions/shared/016-one-predicate-over-policy.md)               | shared     | One audience predicate over `policy` serves both body reads and listings                                    |
+| [shared/017](/docs/decisions/shared/017-owner-and-admin-bypass.md)                  | shared     | Platform owner and admin bypass identity predicates, except on player-character mutations                   |
+| [shared/018](/docs/decisions/shared/018-deletion-is-named-per-entity.md)            | shared     | Deletion policy is named per entity                                                                         |
+| [shared/019](/docs/decisions/shared/019-no-erasure-anonymize-in-place.md)           | shared     | No erasure by row removal; anonymize in place                                                               |
+| [shared/020](/docs/decisions/shared/020-redaction-keeps-rough-size.md)              | shared     | Redacted text keeps its rough size, drawn as bars                                                           |
+| [shared/021](/docs/decisions/shared/021-hide-reads-markers-client-side.md)          | shared     | The editor's Hide action reads audience markers client-side, for its own writes only                        |
+| [shared/022](/docs/decisions/shared/022-guest-onboarding-and-promotion.md)          | shared     | New Discord sign-ins start as guests and are promoted to player when a character is approved                |
+| [shared/023](/docs/decisions/shared/023-former-dms-keep-quests.md)                  | shared     | Former DMs keep management of the quests they own                                                           |
+| [shared/024](/docs/decisions/shared/024-quest-discord-terminal-sync.md)             | shared     | Cancelled and deleted quests are synchronized to Discord through an outbox and desired-state reconciliation |
+| [shared/025](/docs/decisions/shared/025-archive-reads-anonymous-projections.md)     | shared     | The Archive reads candidate IDs from a view and bodies from the current anonymous projection                |
+| [api/001](/docs/decisions/api/001-multi-quest-summary-identity.md)                  | api        | A quest summary's identity is a nullable `documentId`                                                       |
+| [api/002](/docs/decisions/api/002-hex-location-link-canon.md)                       | api        | Hex-to-location links live only in `hex_entry_links`                                                        |
+| [api/003](/docs/decisions/api/003-location-gate-and-fog-cleanup.md)                 | api        | The map manages no layer state; fog is the location entry's audience                                        |
+| [api/004](/docs/decisions/api/004-member-metrics-scope.md)                          | api        | Member metrics are read-model only, with one new count                                                      |
+| [api/005](/docs/decisions/api/005-tag-normalization.md)                             | api        | Tags are fold-matched at write time, with no canon table                                                    |
+| [api/006](/docs/decisions/api/006-dm-table-empty-state-and-uniqueness.md)           | api        | An empty DM table resolves to null, and a member owns at most one `dm_table`                                |
+| [api/007](/docs/decisions/api/007-ledgers-share-a-shape.md)                         | api        | Keep a ledger table per domain and mandate one column shape through a mixin                                 |
+| [api/008](/docs/decisions/api/008-lowest-layer-not-utils.md)                        | api        | No `utils` package; shared code moves to the lowest layer all consumers already depend on                   |
+| [api/009](/docs/decisions/api/009-expected-failures-are-values.md)                  | api        | Expected domain failures are return values, not exceptions                                                  |
+| [api/010](/docs/decisions/api/010-ten-roots.md)                                     | api        | Repositories collapse to ten aggregate roots                                                                |
+| [api/011](/docs/decisions/api/011-one-codex-lifecycle.md)                           | api        | Codex categories share one lifecycle, and the category gates fields and invariants                          |
+| [api/012](/docs/decisions/api/012-go-api-token-claims.md)                           | api        | The Go API mints an HS256 login JWT, and privileged commands recheck the database                           |
+| [api/013](/docs/decisions/api/013-worker-and-migrations.md)                         | api        | A separate worker binary owns Discord delivery and jobs, and goose runs the migrations                      |
+| [api/014](/docs/decisions/api/014-agent-worker-http-claim.md)                       | api        | The agent worker claims jobs over HTTP                                                                      |
+| [api/015](/docs/decisions/api/015-leased-work-with-fencing.md)                      | api        | Agent questions use a leased work queue with a fencing token                                                |
+| [api/016](/docs/decisions/api/016-graphql-versus-rest.md)                           | api        | Every product operation goes through GraphQL; protocol endpoints stay HTTP                                  |
+| [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md)     | operations | The user's workstation is the durable backup store, with nightly and pre-deployment dumps                   |
+| [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)    | operations | GitHub Actions owns every production deployment, promotion and rollback                                     |
+| [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md) | operations | Production runs on one VM behind Cloudflare Tunnel with DigitalOcean Managed PostgreSQL                     |
+| [web/001](/docs/decisions/web/001-one-editor-pluggable-body-field.md)               | web        | One editor shell with a pluggable body field                                                                |
+| [web/002](/docs/decisions/web/002-six-primary-destinations.md)                      | web        | Home, Quests, Chronicles, Codex, Rules and Community are the six primary destinations                       |
+| [web/003](/docs/decisions/web/003-idempotency-keys-per-member.md)                   | web        | Stored idempotency keys belong to one member                                                                |
+| [web/004](/docs/decisions/web/004-signed-in-save-device-only-variant.md)            | web        | A signed-in Save writes the device-only background effect variant                                           |

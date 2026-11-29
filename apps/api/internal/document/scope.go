@@ -40,7 +40,7 @@ func ScopeFromAuthority(a auth.Authority) ViewerScope {
 	c := a.Claims()
 	scope := ScopeFromClaims(c)
 	scope.Roles = c.Roles
-	// D47: a guest reads what a player reads; only quest signup waits for approval.
+	// decision shared/022: a guest reads what a player reads; only quest signup waits for approval.
 	if c.Has(auth.Guest) && !c.Has(auth.Player) {
 		scope.Roles = append(slices.Clone(c.Roles), auth.Player)
 	}

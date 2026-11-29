@@ -19,7 +19,7 @@ Interface rule: [graphql-schema](/docs/interfaces/web--api.md).
 | 1. Split SDL   | `graphql/*.graphql`                               | Edit here. Domain `types.graphql` / `operations.graphql`, plus `scalars.graphql`, `commands.graphql`, and **`_roots.graphql`** (sole `Query`/`Mutation` declarations — **M1**). |
 | 2. Merge       | `scripts/merge-graphql-schema` → `schema.graphql` | Committed artifact for codegen and `bun run check-schema`.                                                                                                                      |
 | 3. REST        | `openapi.yaml`                                    | Commands, fixed lookups, auth/ingest under `/v1` (and a few non-`/v1` machine routes).                                                                                          |
-| 4. Routing map | `field-routing.md`                                | Old GraphQL field → GQL / REST / DROP. Must stay in sync with SDL + OpenAPI ([D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md)).                                       |
+| 4. Routing map | `field-routing.md`                                | Old GraphQL field → GQL / REST / DROP. Must stay in sync with SDL + OpenAPI ([api/016](/docs/decisions/api/016-graphql-versus-rest.md)).                                        |
 
 Do not hand-edit `schema.graphql` for product changes — change the split files and re-merge.
 
@@ -35,7 +35,7 @@ Local notes: `apps/web/README.md`, [discord](/docs/systems/discord/README.md), `
 
 ## How to evolve
 
-1. Decide transport with [D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md) (product read **and** command → GraphQL; protocol HTTP retained; alias / empty → DROP).
+1. Decide transport with [api/016](/docs/decisions/api/016-graphql-versus-rest.md) (product read **and** command → GraphQL; protocol HTTP retained; alias / empty → DROP).
 2. Edit the matching `graphql/*.graphql` slice and/or `openapi.yaml`.
 3. Update `field-routing.md` in the same change.
 4. Run `scripts/merge-graphql-schema` (or `bun run export-schema`) and keep `schema.graphql` committed.
@@ -45,9 +45,9 @@ Version lives in the URL path (`/v1/...`), not in type or field name suffixes �
 
 ## Pointers
 
-| Doc                                                        | Use when                                 |
-| ---------------------------------------------------------- | ---------------------------------------- |
-| [D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md) | Choosing GraphQL vs REST vs DROP         |
-| [field-routing.md](/packages/contracts/field-routing.md)   | Mapping a legacy field or reviewing a PR |
-| [graphql-schema](/docs/interfaces/web--api.md)             | Interface ownership and CI drift check   |
-| [patterns.md](/docs/systems/api/contracts/patterns.md)     | Naming, `ID`, versioning conventions     |
+| Doc                                                       | Use when                                 |
+| --------------------------------------------------------- | ---------------------------------------- |
+| [api/016](/docs/decisions/api/016-graphql-versus-rest.md) | Choosing GraphQL vs REST vs DROP         |
+| [field-routing.md](/packages/contracts/field-routing.md)  | Mapping a legacy field or reviewing a PR |
+| [graphql-schema](/docs/interfaces/web--api.md)            | Interface ownership and CI drift check   |
+| [patterns.md](/docs/systems/api/contracts/patterns.md)    | Naming, `ID`, versioning conventions     |

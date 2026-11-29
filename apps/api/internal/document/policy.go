@@ -9,7 +9,7 @@ import (
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/auth"
 )
 
-// Specification is the whole-document audience rule (D3/D28). Allows is its
+// Specification is the whole-document audience rule (decisions shared/002 and shared/016). Allows is its
 // loaded-row interpreter; document_readable in 0001 is its SQL interpreter.
 // Both share the conformance matrix in the policy integration tests.
 type Specification struct {

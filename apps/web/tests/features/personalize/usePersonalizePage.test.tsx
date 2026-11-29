@@ -208,7 +208,7 @@ describe('usePersonalizePage', () => {
     );
   }
 
-  it('reuses the save key for a retried patch, also across a same-member token refresh (D52)', async () => {
+  it('reuses the save key for a retried patch, also across a same-member token refresh (decision web/003)', async () => {
     const keys: string[] = [];
     failSaves(keys);
     const { result } = renderHook(
@@ -230,7 +230,7 @@ describe('usePersonalizePage', () => {
     expect(keys[3]).not.toBe(keys[0]);
   });
 
-  it('never reuses a save key for another member (D52)', async () => {
+  it('never reuses a save key for another member (decision web/003)', async () => {
     const keys: string[] = [];
     failSaves(keys);
     const { result } = renderHook(

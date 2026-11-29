@@ -52,7 +52,7 @@ With a voice channel, it uses a VOICE event and clears the external metadata.
 Both end at the quest start plus duration. Changing the quest's voice channel
 updates the existing event's type, channel, and location. Ordinary event updates
 leave past-start quests alone. Terminal synchronization still handles their
-existing events. Field requirements are recorded in [D49](/docs/decisions/D49-Quest-Discord-Terminal-Synchronization.md).
+existing events. Field requirements are recorded in [shared/024](/docs/decisions/shared/024-quest-discord-terminal-sync.md).
 
 ## Announcement format
 

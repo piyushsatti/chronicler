@@ -208,7 +208,7 @@ export function useFencedMutation<TInput, TResult>(opts: {
 /**
  * The fence for hooks that keep their own mutation state: call runExclusive
  * and take each payload's key from cmd.keyFor. Keys stay with the member
- * across token refresh and drop on sign-out or member change (D52).
+ * across token refresh and drop on sign-out or member change (decision web/003).
  */
 export function useCommandFence(context: string, assert?: () => void) {
   return useFencedMutation<never, never>({
@@ -221,7 +221,7 @@ export function useCommandFence(context: string, assert?: () => void) {
 }
 
 /**
- * The D52 key policy without the session fence: one key per payload, kept for
+ * The decision web/003 key policy without the session fence: one key per payload, kept for
  * the member across token refresh and dropped when the member changes. For a
  * write that must survive a token refresh mid-flight (settings save).
  */

@@ -4,7 +4,7 @@
 
 ## What it is
 
-A document's audience is decided by exactly one engine (`resolve_audience`), interpreted twice: in Python over a loaded row for a body read, compiled to SQL over a query for listing, search, and backlinks. [D28](/docs/decisions/D28-One-Predicate-Over-Policy.md) is the specification that makes both interpreters answer the same rule, so a restricted document cannot show up as public everywhere except t
+A document's audience is decided by exactly one engine (`resolve_audience`), interpreted twice: in Python over a loaded row for a body read, compiled to SQL over a query for listing, search, and backlinks. [shared/016](/docs/decisions/shared/016-one-predicate-over-policy.md) is the specification that makes both interpreters answer the same rule, so a restricted document cannot show up as public everywhere except t
 
 ## Interfaces
 

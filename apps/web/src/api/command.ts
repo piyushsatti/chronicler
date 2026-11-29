@@ -1,6 +1,6 @@
 /**
  * What a write needs from the fence (useFencedMutation): the token the fence
- * checked, the key it keeps for this member and payload (D52), and an optional
+ * checked, the key it keeps for this member and payload (decision web/003), and an optional
  * abort signal.
  */
 export type CommandAuth = {
