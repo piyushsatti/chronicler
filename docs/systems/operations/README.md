@@ -45,17 +45,66 @@ None. Releases are driven from the repo's own workflows, and no other system cal
 
 ## Diagrams
 
-Request and release paths:
+The production deployment. The VM runs the API (with its background worker in the same process), the bot and `cloudflared` from `deploy/compose.production.yaml`; production uses hosted PostgreSQL (`local_database: false`), so the `local-db` profile stays off.
 
 ```mermaid
-flowchart LR
-    B[Browser] --> V[Vercel frontend]
-    V -->|same-origin rewrite| A[Chronicler API]
-    A --> P[(PostgreSQL)]
-    D[Discord gateway] --> BO[Discord app]
-    BO --> A
-    A --> W[Background worker]
-    AG[Agent service] --> A
+C4Container
+  title Production deployment
+  Person(member, "Member", "Browser")
+  System_Ext(discordgw, "Discord", "Gateway and REST")
+  System_Ext(actions, "GitHub Actions", "deploy-production.yml calls deploy-release.yml")
+  Container(vercel, "Web frontend", "Vercel", "Static build of apps/web; rewrites /v1, /auth/discord and /health to the API")
+  System_Boundary(vm, "Production VM") {
+    Container(runner, "Self-hosted runner", "GitHub Actions runner", "Label chronicler-production")
+    Container(cloudflared, "chronicler-cloudflared", "cloudflare/cloudflared", "Tunnel profile")
+    Container(api, "chronicler-api", "Go", "HTTP API on 8080, background worker in-process")
+    Container(bot, "chronicler-discord-bot", "discord.js")
+  }
+  System_Ext(tunnel, "Cloudflare Tunnel", "Publishes the API host")
+  ContainerDb(pg, "Managed PostgreSQL", "DigitalOcean", "DATABASE_URL, sslmode=require")
+  Rel(member, vercel, "HTTPS")
+  Rel(vercel, tunnel, "Rewrites API paths")
+  Rel(tunnel, cloudflared, "Tunnel")
+  Rel(cloudflared, api, "http://chronicler-api:8080")
+  Rel(bot, discordgw, "Gateway")
+  Rel(bot, api, "Observations, heartbeats, questions")
+  Rel(api, pg, "SQL")
+  Rel(actions, runner, "backend job")
+  Rel(actions, vercel, "frontend job: vercel deploy --prebuilt")
+```
+
+One production release, as `deploy-release.yml` runs it after a CalVer tag push. A failure or cancellation after deploy starts rolls back to the image IDs recorded before the build.
+
+```mermaid
+sequenceDiagram
+  actor User as The user
+  participant GH as GitHub Actions
+  participant Admit as admit job
+  participant Backend as backend job (self-hosted runner)
+  participant DB as Managed PostgreSQL
+  participant Frontend as frontend job
+  participant Vercel
+  User->>GH: Push tag YYYY.MM.DD[.N]
+  GH->>Admit: deploy-production.yml calls deploy-release.yml
+  Admit->>Admit: Validate tag pattern
+  Admit->>Admit: Require tagged commit on main
+  GH->>Backend: production environment
+  Backend->>Backend: Write environment file
+  Backend->>Backend: Build images (chronicler-api, chronicler-discord-bot)
+  Backend->>Backend: Record rollback target (current image IDs)
+  Backend->>DB: Back up hosted database (scripts/backup-db)
+  Backend->>DB: Migrate (chronicler-api migrate)
+  Backend->>Backend: Start services (compose up --wait)
+  Backend->>Backend: Check public health (GET /health)
+  alt success
+    Backend->>Backend: Remove old release images
+    GH->>Frontend: production environment
+    Frontend->>Frontend: Validate credentials, pull project settings
+    Frontend->>Frontend: Build, verify API routing in build output
+    Frontend->>Vercel: Deploy prebuilt
+  else failure or cancelled after deploy started
+    Backend->>Backend: Roll back to previous images
+  end
 ```
 
 The staging site is `chronicler.piyushsatti.com`, with API `chronicler-api.piyushsatti.com` through Cloudflare Tunnel. Production uses `chronicler.smokebombstudios.com` and API `chronicler-prod-api.piyushsatti.com`. The production API, worker and bot are targeted for one VM, published through a `cloudflared` container, with DigitalOcean Managed PostgreSQL ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). Both release workflows exist; neither has been verified end to end.

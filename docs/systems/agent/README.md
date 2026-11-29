@@ -30,21 +30,52 @@ No HLRs yet.
 
 ## Diagrams
 
-How a question moves between Discord, the API, the worker, Archive and LiteLLM:
+The agent's containers (`deploy/compose/agent-archive.yml`) and what they call.
 
 ```mermaid
-flowchart LR
-  Discord["apps/discord"]
-  API["apps/api"]
-  Worker["chronicler-agent"]
-  Archive["chronicler-archive"]
-  LiteLLM["LiteLLM"]
-  Discord -->|"POST question + poll GET"| API
-  Worker -->|"claim + complete/failed"| API
-  Worker -->|"MCP search/read"| Archive
-  Worker -->|"chat"| LiteLLM
-  Archive -->|"embed / optional rerank"| LiteLLM
-  Archive -->|"anonymous GraphQL"| API
+C4Container
+  title agent
+  System_Ext(discord, "discord", "chronicler bot")
+  Container(api, "api", "Go", "Question jobs at /v1/agent/questions; public GraphQL at /v1/graphql")
+  System_Boundary(agentsys, "agent") {
+    Container(worker, "agent", "Python", "chronicler.agent worker: claims, answers, completes question jobs")
+    Container(archive, "archive", "Python, MCP", "chronicler.archive: search_documents and read_document at /mcp")
+    ContainerDb(index, "Archive index", "LanceDB", "Local folder at LANCEDB_PATH")
+  }
+  ContainerDb(pg, "API PostgreSQL", "PostgreSQL", "View public.archive_documents_v1")
+  System_Ext(litellm, "LiteLLM", "Model gateway")
+  Rel(discord, api, "POST question, poll GET")
+  Rel(worker, api, "claim, renew, retry, complete")
+  Rel(worker, archive, "MCP search and read")
+  Rel(worker, litellm, "chat")
+  Rel(archive, litellm, "embed, optional rerank")
+  Rel(archive, api, "anonymous GraphQL")
+  Rel(archive, index, "Vector and full-text search")
+  Rel(archive, pg, "Reads candidate document ids, ARCHIVE_DATABASE_URL")
+```
+
+One mention question, from Discord to the reply. Questions that admission routes to a fixed answer skip the Archive and LiteLLM.
+
+```mermaid
+sequenceDiagram
+  participant Bot as discord bot
+  participant API as api
+  participant Worker as agent worker
+  participant Archive as archive (MCP)
+  participant LLM as LiteLLM
+  Bot->>API: POST /v1/agent/questions
+  Worker->>API: POST /v1/agent/questions/claim
+  API-->>Worker: job and lease receipt
+  Worker->>Worker: admit_question
+  loop until read evidence answers or budget ends
+    Worker->>LLM: chat with tools
+    Worker->>Archive: search_documents / read_document
+  end
+  Worker->>API: POST /v1/agent/questions/{id}/renew (while working)
+  Worker->>API: POST /v1/agent/questions/{id}/complete
+  Bot->>API: GET /v1/agent/questions/{id}
+  API-->>Bot: answer or failure
+  Bot->>Bot: reply to the message
 ```
 
 ## Pages
