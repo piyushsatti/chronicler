@@ -14,12 +14,12 @@ from typing import Literal, cast
 
 import httpx
 
-from pi.chronicler.agent.admission import admit_question
-from pi.chronicler.agent.archive import ArchiveClient
-from pi.chronicler.agent.harness import AgentHarness, Answer, ReplyHistoryMessage
-from pi.chronicler.agent.model import LiteLlmChat
-from pi.chronicler.agent.settings import AgentSettings
-from pi.chronicler.agent.trace import Outcome, TraceRecorder, is_timeout_error
+from chronicler.agent.admission import admit_question
+from chronicler.agent.archive import ArchiveClient
+from chronicler.agent.harness import AgentHarness, Answer, ReplyHistoryMessage
+from chronicler.agent.model import LiteLlmChat
+from chronicler.agent.settings import AgentSettings
+from chronicler.agent.trace import Outcome, TraceRecorder, is_timeout_error
 
 logger = logging.getLogger(__name__)
 FAILURE_MESSAGE = "I couldn't finish this request. Please try again."

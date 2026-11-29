@@ -1,4 +1,4 @@
-# `pi.chronicler.agent`
+# `chronicler.agent`
 
 Answer harness, admission, LiteLLM client, Archive MCP client, and worker entrypoints.
 

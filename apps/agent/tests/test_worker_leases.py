@@ -11,10 +11,10 @@ from typing import cast
 import httpx
 import pytest
 
-from pi.chronicler.agent import worker
-from pi.chronicler.agent.harness import AgentHarness, Answer, AnswerSource
-from pi.chronicler.agent.settings import AgentSettings
-from pi.chronicler.agent.worker import (
+from chronicler.agent import worker
+from chronicler.agent.harness import AgentHarness, Answer, AnswerSource
+from chronicler.agent.settings import AgentSettings
+from chronicler.agent.worker import (
     ClaimedQuestion,
     Lease,
     LeaseLost,

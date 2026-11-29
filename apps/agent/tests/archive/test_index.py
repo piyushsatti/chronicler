@@ -3,8 +3,8 @@ from dataclasses import replace
 
 import pytest
 
-from pi.chronicler.archive.index import Indexer, LanceStore, Passage, RetrievedPassage
-from pi.chronicler.qa.contracts import PublicDocument
+from chronicler.archive.index import Indexer, LanceStore, Passage, RetrievedPassage
+from chronicler.qa.contracts import PublicDocument
 
 
 def document(document_id: str, body: str = "A useful public rule.") -> PublicDocument:

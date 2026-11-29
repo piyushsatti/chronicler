@@ -9,17 +9,17 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 
-from pi.chronicler.archive.chunking import (
+from chronicler.archive.chunking import (
     DEFAULT_CHUNK_TOKENS,
     DEFAULT_MAX_INPUT_TOKENS,
     DEFAULT_OVERLAP_TOKENS,
     LEGACY_BGE_TOKENIZER_SHA256,
     TokenChunker,
 )
-from pi.chronicler.archive.embeddings import LiteLlmEmbeddings
-from pi.chronicler.archive.index import Indexer, LanceStore
-from pi.chronicler.archive.settings import LEGACY_BGE_QUERY_PREFIX, embedding_contract
-from pi.chronicler.archive.source import SnapshotSource
+from chronicler.archive.embeddings import LiteLlmEmbeddings
+from chronicler.archive.index import Indexer, LanceStore
+from chronicler.archive.settings import LEGACY_BGE_QUERY_PREFIX, embedding_contract
+from chronicler.archive.source import SnapshotSource
 
 
 async def rebuild(snapshot: Path, destination: Path) -> None:

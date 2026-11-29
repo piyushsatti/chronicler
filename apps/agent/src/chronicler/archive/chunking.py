@@ -8,12 +8,12 @@ from pathlib import Path
 
 from tokenizers import Tokenizer
 
-from pi.chronicler.qa.chunking import (
+from chronicler.qa.chunking import (
     DEFAULT_MAX_BODY_BYTES,
     ChunkingConfig,
     chunk_document,
 )
-from pi.chronicler.qa.contracts import DocumentChunk, PublicDocument
+from chronicler.qa.contracts import DocumentChunk, PublicDocument
 
 LEGACY_BGE_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
 LEGACY_BGE_TOKENIZER_SHA256 = (

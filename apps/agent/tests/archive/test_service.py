@@ -2,12 +2,12 @@ from collections.abc import Sequence
 
 import pytest
 
-from pi.chronicler.archive.index import Passage, RetrievedPassage
-from pi.chronicler.archive.rerank import RerankScore
-from pi.chronicler.archive.service import ArchiveService
-from pi.chronicler.qa.contracts import PublicDocument
-from pi.chronicler.qa.retrieval import canonical_route_for
-from pi.chronicler.qa.source import projection_digest
+from chronicler.archive.index import Passage, RetrievedPassage
+from chronicler.archive.rerank import RerankScore
+from chronicler.archive.service import ArchiveService
+from chronicler.qa.contracts import PublicDocument
+from chronicler.qa.retrieval import canonical_route_for
+from chronicler.qa.source import projection_digest
 
 
 class Source:

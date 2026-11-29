@@ -5,15 +5,15 @@
 
 ## Verdict
 
-Maps pre-monorepo Q&A packages onto `pi.chronicler.*` and records retired Rabbit transport names. Historical trees live outside this git root under operator dumps; they are not authority for runtime.
+Maps pre-monorepo Q&A packages onto `chronicler.*` and records retired Rabbit transport names. Historical trees live outside this git root under operator dumps; they are not authority for runtime.
 
 ## Packages
 
 | Legacy module                        | Target                                   |
 | ------------------------------------ | ---------------------------------------- |
-| `chronicler_agent.*`                 | `pi.chronicler.agent.*`                  |
-| `chronicler_archive.*`               | `pi.chronicler.archive.*`                |
-| `chronicler.services.qa.*`           | `pi.chronicler.qa.*`                     |
+| `chronicler_agent.*`                 | `chronicler.agent.*`                  |
+| `chronicler_archive.*`               | `chronicler.archive.*`                |
+| `chronicler.services.qa.*`           | `chronicler.qa.*`                     |
 | Discord `src/bot/qa/*` (AMQP broker) | `apps/discord/src/agent/*` (HTTP broker) |
 | FastAPI in-process Q&A routes        | `apps/api` REST `/v1/agent/questions*`   |
 

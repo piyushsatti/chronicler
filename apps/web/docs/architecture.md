@@ -1,6 +1,6 @@
 # Web architecture — boundaries, hooks, and accepted defects
 
-Normative rules for `@pi/web`. Wire shapes live in [`/packages/contracts`](/packages/contracts/README.md). Composition tokens live in [design-system.md](/apps/web/docs/design-system.md).
+Normative rules for `web`. Wire shapes live in [`/packages/contracts`](/packages/contracts/README.md). Composition tokens live in [design-system.md](/apps/web/docs/design-system.md).
 
 ## Validation ladder
 

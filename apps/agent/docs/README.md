@@ -5,7 +5,7 @@
 
 ## Verdict
 
-Python uv project for the Chronicler answer worker (`pi.chronicler.agent`) and the Archive indexing stack (`pi.chronicler.archive`, Phase C). Job durability lives in `apps/api`. Discord submits and polls over HTTP. RabbitMQ is not used on the monorepo path.
+Python uv project for the Chronicler answer worker (`chronicler.agent`) and the Archive indexing stack (`chronicler.archive`, Phase C). Job durability lives in `apps/api`. Discord submits and polls over HTTP. RabbitMQ is not used on the monorepo path.
 
 ## Index
 
@@ -15,7 +15,7 @@ Python uv project for the Chronicler answer worker (`pi.chronicler.agent`) and t
 | [http-transport.md](/apps/agent/docs/http-transport.md) | Submit / claim / complete contracts |
 | [archive.md](/apps/agent/docs/archive.md)               | LanceDB + MCP + GraphQL source      |
 | [environment.md](/apps/agent/docs/environment.md)       | Env var table                       |
-| [legacy-mapping.md](/apps/agent/docs/legacy-mapping.md) | Pre-monorepo → `pi.chronicler.*`    |
+| [legacy-mapping.md](/apps/agent/docs/legacy-mapping.md) | Pre-monorepo → `chronicler.*`    |
 | [port-gap-audit.md](/apps/agent/docs/port-gap-audit.md) | Stale docs and known bugs           |
 
 Layout and local commands: [../README.md](/apps/agent/README.md).

@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from pi.chronicler.archive.rerank import HttpReranker
+from chronicler.archive.rerank import HttpReranker
 
 
 @pytest.mark.asyncio

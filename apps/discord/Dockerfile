@@ -9,7 +9,7 @@ COPY apps/web/package.json ./apps/web/
 COPY apps/discord/ ./apps/discord/
 
 RUN bun install --frozen-lockfile
-RUN bun run --filter @pi/discord build
+RUN bun run --filter discord build
 
 FROM oven/bun:1.3.14-slim AS runtime
 WORKDIR /app

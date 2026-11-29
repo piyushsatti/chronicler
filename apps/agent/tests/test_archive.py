@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-import pi.chronicler.agent.archive as archive_module
-from pi.chronicler.agent.archive import ArchiveClient
+import chronicler.agent.archive as archive_module
+from chronicler.agent.archive import ArchiveClient
 
 
 class CapturedClientArguments(Exception):

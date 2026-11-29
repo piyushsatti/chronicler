@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from pi.chronicler.agent.harness import AnswerSource
-from pi.chronicler.agent.trace import (
+from chronicler.agent.harness import AnswerSource
+from chronicler.agent.trace import (
     TraceRecorder,
     normalize_query,
     normalized_arguments_hash,

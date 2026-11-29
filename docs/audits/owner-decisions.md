@@ -23,7 +23,7 @@
 | I   | Idempotency         | I2     | Product-grade CommandMeta + DB receipts                                                   |
 | J   | Document revisions  | J1     | Keep `document_revisions` (history, publish workflow)                                     |
 | K   | DataLoaders         | K1     | Mandatory request-scoped loaders + batch SQL on product resolvers; no legacy N+1 under B1 |
-| L   | Web `@pi/contracts` | L1     | Adopt package types before major UI on new stack                                          |
+| L   | Web `contracts` | L1     | Adopt package types before major UI on new stack                                          |
 | M   | GraphQL phase 2     | M1     | Domain SDL + `_roots.graphql` part of "interface done"                                    |
 
 **Notes on divergence from audit memos:** `hobby-db-simplification-memo.md` listed hex-only maps and minimal idempotency as hobby defaults; **C3** and **I2** lock the opposite product-grade choices above. **B1** + **K1** align with the convergence direction in `bulk-crud-performance-memo.md`.
@@ -85,7 +85,7 @@ flowchart LR
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | **Doc reconcile + grep (N9 9B)**                                                 | Immediately                                                 | Serious **01 / 03 / L1 UI** until graphql-product + interfaces + stale greps are clean |
 | **Database** (squash **A1**, schema per **C–J**, **N1–N8**)                      | After **9B** (or parallel only on reconciled doc inventory) | Backend product work is not **done** until DB matches locked decisions                 |
-| **Interface** (`@pi/contracts`, SDL, OpenAPI transport, **M1**)                  | In parallel with DB                                         | **Frontend** major UI (**L1**); backend product **done**                               |
+| **Interface** (`contracts`, SDL, OpenAPI transport, **M1**)                  | In parallel with DB                                         | **Frontend** major UI (**L1**); backend product **done**                               |
 | **Backend product** (resolvers, product SQL, loaders **K1**, idempotency **I2**) | DB + interface both underway                                | Declaring cutover complete under **B1**                                                |
 | **Frontend** (web on new stack)                                                  | After interface complete (**L1**)                           | —                                                                                      |
 

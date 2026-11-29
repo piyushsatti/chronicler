@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-from pi.chronicler.qa.contracts import CanonicalRoute, PublicDocument
+from chronicler.qa.contracts import CanonicalRoute, PublicDocument
 
 
 def projection_digest(document: PublicDocument, route: CanonicalRoute) -> str:

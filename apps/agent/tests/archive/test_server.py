@@ -6,10 +6,10 @@ from dataclasses import asdict, replace
 import pytest
 from mcp import Client
 
-from pi.chronicler.archive import server
-from pi.chronicler.archive.index import SyncResult
-from pi.chronicler.archive.settings import ArchiveSettings
-from pi.chronicler.qa.contracts import PublicDocument
+from chronicler.archive import server
+from chronicler.archive.index import SyncResult
+from chronicler.archive.settings import ArchiveSettings
+from chronicler.qa.contracts import PublicDocument
 
 
 class Closable:

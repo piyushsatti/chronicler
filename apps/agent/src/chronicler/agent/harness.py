@@ -11,9 +11,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from typing import Literal, NamedTuple, Protocol, cast
 
-from pi.chronicler.agent.budget import ContextBudget
-from pi.chronicler.agent.model import GROUNDED_ANSWER_SCHEMA, ModelTurn, ToolCall
-from pi.chronicler.agent.trace import Outcome, TraceRecorder, is_timeout_error
+from chronicler.agent.budget import ContextBudget
+from chronicler.agent.model import GROUNDED_ANSWER_SCHEMA, ModelTurn, ToolCall
+from chronicler.agent.trace import Outcome, TraceRecorder, is_timeout_error
 
 logger = logging.getLogger(__name__)
 _UNSAFE_ANSWER = re.compile(r"https?://|@everyone|@here|<@", re.IGNORECASE)

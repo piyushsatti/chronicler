@@ -7,7 +7,7 @@ from typing import cast
 
 import httpx
 
-from pi.chronicler.agent.budget import ContextBudget
+from chronicler.agent.budget import ContextBudget
 
 GROUNDED_ANSWER_SCHEMA: dict[str, object] = {
     "type": "object",

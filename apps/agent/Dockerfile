@@ -6,7 +6,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
-COPY src/pi/chronicler/agent/ ./src/pi/chronicler/agent/
+COPY src/chronicler/agent/ ./src/chronicler/agent/
 COPY context.md ./context.md
 RUN uv sync --frozen --no-dev
 

@@ -2,7 +2,7 @@
 
 Campaign-management software for a West Marches Dungeons & Dragons community: authoritative records on the web, identity and activity from Discord, imported character snapshots from external sheet tools.
 
-**Chronicler** is the product name. **PI** is the maintainer namespace: JavaScript workspaces use `@pi/*` (for example `@pi/discord`), the Go API module is under `apps/api`, and the agent service uses `pi.chronicler.agent`. The project is volunteer-maintained under that namespace and licensed under the [GNU GPL version 2](/LICENSE), the same license as the Linux kernel.
+**Chronicler** is volunteer-maintained and licensed under the [GNU GPL version 2](/LICENSE), the same license as the Linux kernel. JavaScript workspaces are `web`, `discord` and `contracts`; the agent service is the Python package `chronicler.agent`.
 
 [**Start here**](/docs/start-here.md) · [**Systems**](/docs/systems.md) · [**Docs index**](/docs/README.md) · [**Contributing**](/CONTRIBUTING.md) · [**Changelog**](/CHANGELOG.md) · [**License**](/LICENSE)
 
@@ -27,10 +27,10 @@ Equivalent: `bun run verify` after setup. Tooling and hooks: [CONTRIBUTING.md](/
 | Path                 | Role                                                                        |
 | -------------------- | --------------------------------------------------------------------------- |
 | `apps/api`           | Go GraphQL + REST API and worker                                            |
-| `apps/web`           | React SPA (`@pi/web`)                                                       |
-| `apps/discord`       | discord.js sensor and mention agent (`@pi/discord`)                         |
-| `apps/agent`         | Server-side agent (`pi.chronicler.agent`) for Discord and future callers    |
-| `packages/contracts` | GraphQL SDL (`graphql/`), OpenAPI, field routing (`@pi/contracts`)          |
+| `apps/web`           | React SPA (`web`)                                                           |
+| `apps/discord`       | discord.js sensor and mention agent (`discord`)                             |
+| `apps/agent`         | Server-side agent (`chronicler.agent`) for Discord and future callers       |
+| `packages/contracts` | GraphQL SDL (`graphql/`), OpenAPI, field routing (`contracts`)              |
 | `scripts/`           | `setup`, `verify`, automation                                               |
 | `docs/`              | Product intent + as-built documentation ([start here](/docs/start-here.md)) |
 

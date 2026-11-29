@@ -6,8 +6,8 @@ import json
 import httpx
 import pytest
 
-from pi.chronicler.archive import benchmark
-from pi.chronicler.archive.benchmark import (
+from chronicler.archive import benchmark
+from chronicler.archive.benchmark import (
     EMBEDDING_ALIAS,
     EMBEDDING_DIMENSIONS,
     LITELLM_BASE_URL,

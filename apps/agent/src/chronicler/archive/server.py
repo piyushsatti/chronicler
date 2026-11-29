@@ -15,18 +15,18 @@ from mcp.server.mcpserver import Context
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from pi.chronicler.archive.chunking import TokenChunker
-from pi.chronicler.archive.embeddings import LiteLlmEmbeddings
-from pi.chronicler.archive.index import Indexer, LanceStore, SyncResult
-from pi.chronicler.archive.rerank import HttpReranker
-from pi.chronicler.archive.service import ArchiveService
-from pi.chronicler.archive.settings import ArchiveSettings
-from pi.chronicler.archive.source import (
+from chronicler.archive.chunking import TokenChunker
+from chronicler.archive.embeddings import LiteLlmEmbeddings
+from chronicler.archive.index import Indexer, LanceStore, SyncResult
+from chronicler.archive.rerank import HttpReranker
+from chronicler.archive.service import ArchiveService
+from chronicler.archive.settings import ArchiveSettings
+from chronicler.archive.source import (
     ArchiveSource,
     FrozenSnapshotSource,
     ProjectionReader,
 )
-from pi.chronicler.qa.remote_source import AnonymousGraphqlSource
+from chronicler.qa.remote_source import AnonymousGraphqlSource
 
 logger = logging.getLogger(__name__)
 

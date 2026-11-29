@@ -41,4 +41,4 @@ Do not ask the user to perform raw SSH or on-server file edits for routine opera
 
 ## Verify before claiming done
 
-From the repository root, `scripts/verify` (or `bun run verify`) must pass for changes that touch covered apps. Say what you ran; do not claim verification you did not perform. Docs changes should also pass `python3 scripts/docs-lint.py`. CI runs unit and integration tests only; before submitting a pull request that touches `apps/web` or `apps/discord`, run the end-to-end suites locally: `VITE_API_MODE=mock bun run --filter @pi/web test:e2e` and `bun run --filter @pi/discord test:e2e`.
+From the repository root, `scripts/verify` (or `bun run verify`) must pass for changes that touch covered apps. Say what you ran; do not claim verification you did not perform. Docs changes should also pass `python3 scripts/docs-lint.py`. CI runs unit and integration tests only; before submitting a pull request that touches `apps/web` or `apps/discord`, run the end-to-end suites locally: `VITE_API_MODE=mock bun run --filter web test:e2e` and `bun run --filter discord test:e2e`.

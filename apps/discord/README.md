@@ -25,10 +25,10 @@ App-local docs: [docs/README.md](/apps/discord/docs/README.md). Interfaces: [dis
 From the repo root:
 
 ```bash
-bun run --filter @pi/discord test
-bun run --filter @pi/discord lint
-bun run --filter @pi/discord build
-bun run --filter @pi/discord dev
+bun run --filter discord test
+bun run --filter discord lint
+bun run --filter discord build
+bun run --filter discord dev
 ```
 
 Unit tests (`tests/unit/`) run only under Node: their `vi.mock` module mocks do not apply under the Bun runtime (`bun --bun vitest`). Integration and e2e suites run under both.
@@ -41,7 +41,7 @@ Default tests skip live network. With `chronicler-dev` API up (`scripts/dev-stac
 CHRONICLER_LIVE_INGEST=1 \
 CHRONICLER_LIVE_API_URL=http://127.0.0.1:8080 \
 CHRONICLER_LIVE_INGEST_SECRET=local-test-only-ingest-secret \
-bun run --filter @pi/discord test:live-ingest
+bun run --filter discord test:live-ingest
 ```
 
 Does not call GraphQL or announce (D1). Product Discord delivery stays API-owned.

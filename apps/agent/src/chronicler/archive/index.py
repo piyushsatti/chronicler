@@ -12,10 +12,10 @@ from lancedb.index import FTS
 from lancedb.rerankers import RRFReranker
 from lancedb.table import Table
 
-from pi.chronicler.archive.chunking import TokenChunker
-from pi.chronicler.qa.contracts import PublicDocument
-from pi.chronicler.qa.retrieval import canonical_route_for
-from pi.chronicler.qa.source import projection_digest
+from chronicler.archive.chunking import TokenChunker
+from chronicler.qa.contracts import PublicDocument
+from chronicler.qa.retrieval import canonical_route_for
+from chronicler.qa.source import projection_digest
 
 
 @dataclass(frozen=True, slots=True)

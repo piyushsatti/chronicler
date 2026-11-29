@@ -15,8 +15,8 @@ The database view `archive_documents_v1` (migration `0015`) supplies only the ID
 | ------------------------------------------ | ----------------------------------------------------------- |
 | Document eligibility and marker projection | API Document Specification and `effectiveBody`              |
 | Candidate IDs                              | `ProjectionReader`, expecting `archive_documents_v1`        |
-| Current body and projection digest         | Anonymous GraphQL `documentById` and `pi.chronicler.qa`     |
-| Chunking, embeddings, and LanceDB          | `pi.chronicler.archive`                                     |
+| Current body and projection digest         | Anonymous GraphQL `documentById` and `chronicler.qa`     |
+| Chunking, embeddings, and LanceDB          | `chronicler.archive`                                     |
 | MCP tools                                  | `search_documents`, `read_document`, `read_document_by_url` |
 
 The source batches anonymous revalidation in groups of four. Requested IDs must remain eligible in the current candidate projection. The source obtains body text from GraphQL, never from frozen snapshot text.

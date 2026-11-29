@@ -22,8 +22,8 @@ This page records what first-party docs and code claimed before the HTTP-first a
 | --------------------------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------- |
 | [apps/agent/README.md](/apps/agent/README.md)                                           | partial                  | Layout correct; still describes Rabbit-style `.env` and incomplete archive |
 | [apps/agent/docs/README.md](/apps/agent/docs/README.md)                                 | stale                    | Claimed agent/archive code was placeholder after agent harness landed      |
-| [apps/agent/src/.../agent/README.md](/apps/agent/src/pi/chronicler/agent/README.md)     | stale                    | Placeholder title only                                                     |
-| [apps/agent/src/.../archive/README.md](/apps/agent/src/pi/chronicler/archive/README.md) | stale                    | Placeholder; archive not ported                                            |
+| [apps/agent/src/.../agent/README.md](/apps/agent/src/chronicler/agent/README.md)     | stale                    | Placeholder title only                                                     |
+| [apps/agent/src/.../archive/README.md](/apps/agent/src/chronicler/archive/README.md) | stale                    | Placeholder; archive not ported                                            |
 | [apps/agent/.env.example](/apps/agent/.env.example)                                     | stale                    | RabbitMQ vars; target is `API_URL` / `INGEST_SECRET`                       |
 | [apps/discord/docs/mentions.md](/apps/discord/docs/mentions.md)                         | accurate                 | HTTP POST + poll already documented                                        |
 | [D42](/apps/api/docs/decisions/D42-Worker-And-Migrations.md)                            | partial                  | Agent boundary correct; does not name claim route                          |
@@ -48,7 +48,7 @@ This page records what first-party docs and code claimed before the HTTP-first a
 | No claim route                       | `POST /v1/agent/questions/claim`                            |
 | OpenAPI incomplete                   | claim + complete documented                                 |
 | Rabbit worker                        | HTTP claim/complete worker; Rabbit env retired              |
-| Archive absent                       | `pi.chronicler.archive` + `pi.chronicler.qa` ported         |
+| Archive absent                       | `chronicler.archive` + `chronicler.qa` ported         |
 
 ## Retired (do not document as current)
 

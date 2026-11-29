@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from pi.chronicler.archive.reindex import SnapshotSource, rebuild
+from chronicler.archive.reindex import SnapshotSource, rebuild
 
 
 @pytest.mark.asyncio

@@ -4,14 +4,14 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from pi.chronicler.qa.chunking import (
+from chronicler.qa.chunking import (
     ChunkingConfig,
     ChunkingError,
     chunk_document,
     public_body_hash,
 )
-from pi.chronicler.qa.contracts import PublicDocument
-from pi.chronicler.qa.retrieval import (
+from chronicler.qa.contracts import PublicDocument
+from chronicler.qa.retrieval import (
     canonical_route_for,
     is_eligible_public_document,
 )

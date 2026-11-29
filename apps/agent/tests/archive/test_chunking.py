@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from pi.chronicler.archive.chunking import BGE_REVISION, TokenChunker
-from pi.chronicler.qa.contracts import PublicDocument
+from chronicler.archive.chunking import BGE_REVISION, TokenChunker
+from chronicler.qa.contracts import PublicDocument
 
 
 def document(body: str, title: str = "Dense rules") -> PublicDocument:

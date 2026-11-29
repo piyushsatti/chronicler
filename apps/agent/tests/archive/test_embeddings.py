@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from pi.chronicler.archive.embeddings import BGE_EN_QUERY_PREFIX, LiteLlmEmbeddings
+from chronicler.archive.embeddings import BGE_EN_QUERY_PREFIX, LiteLlmEmbeddings
 
 
 @pytest.mark.asyncio

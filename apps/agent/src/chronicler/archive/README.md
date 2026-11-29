@@ -1,4 +1,4 @@
-# `pi.chronicler.archive`
+# `chronicler.archive`
 
 Archive MCP server and LanceDB indexer. Contract and ops: [archive.md](/apps/agent/docs/archive.md).
 
