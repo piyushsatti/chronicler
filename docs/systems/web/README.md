@@ -11,7 +11,9 @@ The React single-page app members use in the browser. It is a static Vite build 
 
 ## Carries
 
-No HLRs yet.
+- [HLR-WEB-001](/docs/requirements/hlrs/HLR-WEB-001.md): The frontend is a static Vite/React app on Vercel.
+- [HLR-WEB-002](/docs/requirements/hlrs/HLR-WEB-002.md): Connection setup and round trips are costed separately.
+- [HLR-WEB-003](/docs/requirements/hlrs/HLR-WEB-003.md): Frontend reflects authority and never computes it.
 
 ## Talks to
 
@@ -28,6 +30,16 @@ No HLRs yet.
 ## Where it lives in the code
 
 `apps/web`, TypeScript with Bun. From the repo root: `bun run --filter web dev`, `test`, `lint`, `build`. `VITE_API_MODE=mock` serves MSW in the browser. To use a real local API, start `scripts/dev-stack`, load fixtures with `./scripts/load-qa.sh` from `apps/api`, and leave the mode unset (Vite proxies `/v1` and `/auth` to `VITE_DEV_API_ORIGIN`, default `http://127.0.0.1:8080`). See `apps/web/README.md`.
+
+## Assumptions
+
+| #   | Assumption                                                                                                                                                                      | If wrong                                                                                                                                                                                                                                                                                                                                                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1  | The deployed frontend and API path allows common page requests to complete without a long serial waterfall                                                                      | Unmeasured. Use a network trace of a real page load to assess request concurrency and latency (`GQL-CONN-2`)                                                                                                                                                                                                                                                                                   |
+| A2  | A mutation author's hand-written `invalidateQueries` list is complete for every surface currently rendering the entity                                                          | It is not, confirmed live: `arc.quests[]`'s nested quest copies are never invalidated by `useSignupForQuest`, and the same bug shape reproduces anywhere an entity is denormalized into a sibling's cached response                                                                                                                                                                            |
+| A3  | The browser's per-origin connection limit does not turn Home's roughly 11 parallel hook-mounts into a de-facto waterfall                                                        | Unmeasured; a network trace of a real Home load, not code reading, is the only way to confirm this (Loading and performance)                                                                                                                                                                                                                                                                   |
+| A4  | A cached, already-redacted document body bounded only by `gcTime`/`staleTime` is an acceptable proxy for "this content is still owed to this viewer"                            | It is not guaranteed to be: nothing invalidates a scoped body on a mid-session authority change, so the cache TTL, not an access decision, currently bounds how long stale privileged content can render. Caching server-decided per-viewer content client-side, scoped only to session, rebuilds the shape [shared/003](/docs/decisions/shared/003-scoped-body-cache.md) rejected server-side |
+| A5  | Errors staying uniformly generic (per the `#266` ruling) is the right default even for the one failure class the viewer could act on: their own permission changing mid-session | If Data and caching's R5 resolves the other way, actionable-but-still-safe error content becomes a requirement instead of a rejected option                                                                                                                                                                                                                                                    |
 
 ## Diagrams
 

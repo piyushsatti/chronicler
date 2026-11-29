@@ -1,23 +1,27 @@
-# \<System name\>
+# <system>
 
-**Map:** [systems.md](/docs/README.md)
+<Two or three sentences: what this system is for, in product words.>
 
-## What it is
+## Owns
 
-One short paragraph: the product area and its boundary.
+- <The data, behaviour or devices only this system is responsible for. Link each term to the ontology.>
 
-## Interfaces
+## Carries
 
-| Interface                        | Role                          |
-| -------------------------------- | ----------------------------- |
-| [name](/docs/interfaces/name.md) | Why this system depends on it |
+- [HLR-<SYSTEM>-NNN](/docs/requirements/hlrs/HLR-<SYSTEM>-NNN.md): <title>.
 
-## Implemented by
+## Talks to
 
-| App          | Local docs                                    |
-| ------------ | --------------------------------------------- |
-| `apps/<app>` | [path under apps/…/docs/](/apps/<app>/docs/…) |
+- [<from>--<to>](/docs/interfaces/<from>--<to>.md): <what passes, in one line>.
 
-## Requirements
+## Depends on
 
-R-ids for this system live in [requirements/](/docs/requirements). Link rows; do not paste full tables here unless this page is the temporary home during migration.
+- <Named dependency: library, service or tool, and what it is used for.>
+
+## Where it lives in the code
+
+`<code folder>`, <language>, <how to build or run it, one line>.
+
+## Diagrams
+
+The structure, sequences and states are drawn here in Mermaid.

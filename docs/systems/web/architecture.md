@@ -70,7 +70,7 @@ Color and type stay Chronicler tokens. Skin Imposition chrome via `--imposition-
 
 ## Identity and current authority
 
-Cross-links: [live authority](/docs/systems/api/identity-lifecycle/live-authority.md), [identity lifecycle requirements](/docs/requirements/by-system/identity-lifecycle.md).
+Cross-links: [live authority](/docs/systems/api/identity-lifecycle/live-authority.md), [identity lifecycle requirements](/docs/systems/api/identity-lifecycle/README.md#requirements).
 
 Discord authentication returns a bearer token from `POST /auth/discord/callback`. The token identifies the caller. Current PostgreSQL authority, resource ownership and assignments determine API admission. Existing read and command policies remain authoritative.
 

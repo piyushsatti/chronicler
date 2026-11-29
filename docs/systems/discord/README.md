@@ -11,7 +11,12 @@ The discord.js bot. It is an activity sensor: it watches the guild and forwards 
 
 ## Carries
 
-No HLRs yet.
+- [HLR-DISCORD-001](/docs/requirements/hlrs/HLR-DISCORD-001.md): The bot's capability set is a short, named list.
+- [HLR-DISCORD-002](/docs/requirements/hlrs/HLR-DISCORD-002.md): Forwarded events are idempotent at the backend.
+- [HLR-DISCORD-003](/docs/requirements/hlrs/HLR-DISCORD-003.md): Announce content uses the shared redaction specification.
+- [HLR-DISCORD-004](/docs/requirements/hlrs/HLR-DISCORD-004.md): Bot downtime is visible as lost activity telemetry.
+- [HLR-DISCORD-005](/docs/requirements/hlrs/HLR-DISCORD-005.md): Identity is minted in exactly one place.
+- [HLR-DISCORD-006](/docs/requirements/hlrs/HLR-DISCORD-006.md): Liveness, readiness and delivery health are separate.
 
 ## Talks to
 

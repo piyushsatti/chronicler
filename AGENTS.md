@@ -36,7 +36,9 @@ Do not ask the user to perform raw SSH or on-server file edits for routine opera
 | [docs/README.md](/docs/README.md)                   | How to read the docs; systems    | First read; shaping the product   |
 | [docs/interfaces/](/docs/interfaces/README.md)      | Boundaries both sides must honor | Changing a seam                   |
 | [docs/ontology/](/docs/ontology/nouns-and-verbs.md) | What the repo's words mean       | Naming concepts                   |
-| [docs/requirements/](/docs/requirements/README.md)  | R-id verdict index               | Flipping met/partial/absent       |
+| [docs/requirements/](/docs/requirements/README.md)  | Needs and HLRs                   | Stating what a system must do     |
+| [docs/decisions/](/docs/decisions/README.md)        | Rulings, by folder               | Before reopening a choice         |
+| [docs/templates/](/docs/templates/README.md)        | One template per page type       | Writing a new docs page           |
 
 ## Verify before claiming done
 

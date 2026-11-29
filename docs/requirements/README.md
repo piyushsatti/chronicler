@@ -1,13 +1,8 @@
 # Requirements
 
-Curated **R-id index** and per-system requirement extracts. This is not a second copy of system essays.
+What the product must do, in two layers.
 
-| Doc                                        | Use                                                   |
-| ------------------------------------------ | ----------------------------------------------------- |
-| [index.md](/docs/requirements/index.md)    | Sample R-ids with verdict one-liners                  |
-| [by-system/](/docs/requirements/by-system) | Requirement tables extracted from former system pages |
-| [docs/README.md](/docs/README.md)          | Stakeholder needs → SYS01–SYS14                       |
+- [Needs](/docs/requirements/needs/README.md): what must be true for the user, in product words. A need names no system.
+- [High-level requirements](/docs/requirements/hlrs/README.md): what one system must do, be or stay within. Each HLR names its system and its basis: the need, decision or other obligation it rests on.
 
-**Authoritative product obligations** live here (index + by-system). System pages link here; they do not paste full tables. Update [index.md](/docs/requirements/index.md) when a curated row’s verdict changes.
-
-Historical audit ledger (full RTM): historical RTM ledger outside the clone — not day-to-day authority.
+A need lists the HLRs that cover it. A system page lists the HLRs it carries. Templates: [need](/docs/templates/need.md), [HLR](/docs/templates/hlr.md).
