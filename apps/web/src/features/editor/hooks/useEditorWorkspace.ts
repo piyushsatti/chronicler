@@ -275,7 +275,7 @@ export function useEditorWorkspace({
       else void onReloadRef.current();
     },
   });
-  // Keyed per member (D52); the version in the fingerprint changes after a success.
+  // Keyed per member (decision web/003); the version in the fingerprint changes after a success.
   const lifecycleKeys = useMemberKeys(actorId ?? null);
   const lifecycle = useMutation({
     mutationFn: async (command: LifecycleAction) => {

@@ -1,35 +1,26 @@
-# D#: \<one-line title\>
+---
+first-taken: YYYY-MM-DD
+last-updated: YYYY-MM-DD
+---
 
-**Status:** decided YYYY-MM-DD | ruled-provisional YYYY-MM-DD  
-**Kind:** boundary | local  
-**Owner:** global (`docs/decisions/`) | `apps/<app>/docs/decisions/`  
-**Interface:** [name](/docs/interfaces/name.md) (boundary only) or n/a
-
-Target **≤60 lines**. Hard cap **100**. No DDL, inventories, tutorials, or requirement tables.
+# NNN: <The decision, stated as the ruling>
 
 ## Context
 
-What forced a choice (two or three sentences).
+<What forced a choice. Link the needs, HLRs and decisions it rests on.>
 
 ## Decision
 
-The ruling in plain words. Preserve owner-ruling quotes and dates verbatim when present.
+<The ruling, as it stands now.>
 
-## Alternatives rejected
+## Reasoning
 
-| Alternative | Why not |
-| ----------- | ------- |
-| …           | …       |
+<Why. Quote the user where they gave reasons. If no reasons were recorded, say so.>
+
+## Options turned down
+
+- **<Option>.** <Why it lost.>
 
 ## Consequences
 
-What becomes true / impossible after this ruling.
-
-## Enforced by
-
-Durable anchors only: symbol names, test names, schema field names, CI job names.  
-No `file:line`, no commit hashes. If nothing enforces it: **not enforced**.
-
-## Reopen triggers
-
-Falsifiable conditions that would reopen the decision.
+- <What follows from it, including what enforces it and what would reopen it.>

@@ -91,7 +91,7 @@ export function useEditorPublish({
   category?: string;
   admit?: () => boolean;
   scopeKey?: string;
-  /** The signed-in member; replay keys are dropped when it changes (D52). */
+  /** The signed-in member; replay keys are dropped when it changes (decision web/003). */
   memberId?: string | null;
   onInvalidTitle: () => void;
   onSuccess: (result: EditorPublishResult, publish?: boolean) => void;
@@ -111,7 +111,7 @@ export function useEditorPublish({
   const currentAdmission = useRef({ admit, scopeKey });
   currentAdmission.current = { admit, scopeKey };
   // Keys stay with the member across a token refresh and drop when the member
-  // changes (D52). Each step of a save has its own key.
+  // changes (decision web/003). Each step of a save has its own key.
   const replayKeys = useMemberKeys(memberId);
   const replayKey = (operation: string, input: unknown) =>
     replayKeys.keyFor(JSON.stringify([operation, scopeKey, input]));

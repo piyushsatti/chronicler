@@ -61,4 +61,4 @@ Not yet drawn.
 - [backend-working-rules](/docs/systems/api/backend-working-rules.md): layering and the session commit footgun.
 - [capacity](/docs/systems/api/capacity.md): capacity levers and attribution.
 - [object-storage](/docs/systems/api/object-storage.md): object storage and multimedia.
-- API-local decisions stay in [apps/api/docs/decisions](/apps/api/docs/decisions) until they move.
+- API decisions are in `docs/decisions/api/`, listed in the [decisions index](/docs/decisions/README.md).

@@ -591,7 +591,7 @@ func (p *ProductPostgres) ReadBatchDocuments(ctx context.Context, actor auth.Aut
 	return out, nil
 }
 
-// ReadBatchDmTables is implemented in product_postgres_dm_tables.go (member-keyed D5 lookup).
+// ReadBatchDmTables is implemented in product_postgres_dm_tables.go (member-keyed decision api/006 lookup).
 
 func (p *ProductPostgres) ReadBatchReaderIds(ctx context.Context, _ auth.Authority, keys []IDKey) ([]product.BatchResult[ReaderIDList], error) {
 	out := make([]product.BatchResult[ReaderIDList], len(keys))

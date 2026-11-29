@@ -6,13 +6,13 @@ How the API decides who a caller is and what that caller may do. What crosses to
 
 The JWT asserts identity only. Roles, permissions, and status are read live from the `members` row (or equivalent authority object) once per request. Clients and tokens are never trusted as authorization sources.
 
-Ownership is an invariant in code; operation declarations name any non-owner authority. [D14](/docs/decisions/D14-Ownership-Is-Code-Override-Is-Declared.md) separates document read audience from write ownership. [D29](/docs/decisions/D29-Owner-And-Admin-Bypass-Identity-Predicates.md) separates existing surfaces, caller-dependent authorization and caller-independent state validity.
+Ownership is an invariant in code; operation declarations name any non-owner authority. [shared/007](/docs/decisions/shared/007-ownership-is-code.md) separates document read audience from write ownership. [shared/017](/docs/decisions/shared/017-owner-and-admin-bypass.md) separates existing surfaces, caller-dependent authorization and caller-independent state validity.
 
 **Player-character exception (2026-09-16, profile carve-out 2026-11-07):** only the owning player may mutate the aggregate, including progression/logs, verification submission, downtime and D&D Beyond sync. Profile fields written by `updateCharacterProfile` may also be edited by an admin or the platform owner. Verifiers and other DMs have no mutation bypass. Admin/verifier assessment decisions remain separately authorized and ledgered; they may change approval/lifecycle state without editing other player-authored fields or syncing.
 
 The per-row read-audience family is documents, revisions and links; public quests and characters do not make their linked documents readable. [scoped-body](/docs/systems/api/documents-and-audience/scoped-body.md) preserves the whole-document gate, per-viewer blocks on every readable document, and author/admin raw-body grants.
 
-**Lifecycle admission:** [D30](/docs/decisions/D30-Deletion-Is-Named-Per-Entity.md) supplies the per-entity deletion/retention matrix. [D31](/docs/decisions/D31-No-Erasure-Anonymize-In-Place.md) keeps member anonymization provisional, unbuilt and user-confirmed before first execution. A cascade, retirement state or missing delete route is not a replacement for either policy.
+**Lifecycle admission:** [shared/018](/docs/decisions/shared/018-deletion-is-named-per-entity.md) supplies the per-entity deletion/retention matrix. [shared/019](/docs/decisions/shared/019-no-erasure-anonymize-in-place.md) keeps member anonymization provisional, unbuilt and user-confirmed before first execution. A cascade, retirement state or missing delete route is not a replacement for either policy.
 
 ## Enforcement
 
@@ -25,7 +25,7 @@ The per-row read-audience family is documents, revisions and links; public quest
 
 - Document audience/admin bypass and protected override logging are implemented in `Specification.Allows`, `ScopeFromAuthority` and `projectBody`; `TestPrivilegedCallbacksAreGatedBeforeDelegation` and `TestAdminBlockOverrideAuditOmitsProtectedBytes` cover those boundaries.
 - Character reads exist, but owner-only mutation, sync and staff assessment commands are absent from the current Go character API. Their authorization requirements are **not enforced as implemented operations**.
-- Platform-owner fixed-account representation, complete declaration coverage across aggregates, and a common audit distinction for all privileged overrides are **not enforced** by the current provider. Existing quest admin branches are not proof of shared D29 conformance.
+- Platform-owner fixed-account representation, complete declaration coverage across aggregates, and a common audit distinction for all privileged overrides are **not enforced** by the current provider. Existing quest admin branches are not proof of shared shared/017 conformance.
 - The full lifecycle matrix is **not enforced**. Document reads filter tombstones; quest/character/region soft-delete columns and commands are absent. Current aggregate cascades can remove retained ledgers/revisions on physical deletion.
 
 ## How it is built
@@ -40,15 +40,15 @@ Web and Discord send identity credentials. Web may cache a validated member resp
 
 ## Related decisions
 
-- [D11](/docs/decisions/D11-Live-Authority-At-The-Boundary.md)
-- [D18](/docs/decisions/D18-The-Member-Row-Is-The-Session.md)
-- [D19](/docs/decisions/D19-Machine-Principals.md)
-- [D14](/docs/decisions/D14-Ownership-Is-Code-Override-Is-Declared.md)
-- [D29](/docs/decisions/D29-Owner-And-Admin-Bypass-Identity-Predicates.md)
-- [D30](/docs/decisions/D30-Deletion-Is-Named-Per-Entity.md)
-- [D31](/docs/decisions/D31-No-Erasure-Anonymize-In-Place.md)
-- [D47](/docs/decisions/D47-Guest-Onboarding-And-Player-Promotion.md)
-- [D48](/docs/decisions/D48-Former-DMs-Retain-Owned-Quest-Management.md)
+- [shared/004](/docs/decisions/shared/004-live-authority-at-boundary.md)
+- [shared/009](/docs/decisions/shared/009-member-row-is-the-session.md)
+- [shared/010](/docs/decisions/shared/010-machine-principals.md)
+- [shared/007](/docs/decisions/shared/007-ownership-is-code.md)
+- [shared/017](/docs/decisions/shared/017-owner-and-admin-bypass.md)
+- [shared/018](/docs/decisions/shared/018-deletion-is-named-per-entity.md)
+- [shared/019](/docs/decisions/shared/019-no-erasure-anonymize-in-place.md)
+- [shared/022](/docs/decisions/shared/022-guest-onboarding-and-promotion.md)
+- [shared/023](/docs/decisions/shared/023-former-dms-keep-quests.md)
 
 ## Route cutover
 

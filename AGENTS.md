@@ -20,8 +20,8 @@ We do **not** use GitHub’s wiki feature. Product architecture and accepted dec
 
 ## Earned footguns
 
-- **Database sessions:** Go commands own one transaction via `uow.Runner.Do` (commit on nil, rollback otherwise). Repositories never commit. Expected failures are values ([D25](/apps/api/docs/decisions/D25-Expected-Failures-Are-Values.md)). Backend rules: [docs/systems/api/backend-working-rules.md](/docs/systems/api/backend-working-rules.md).
-- **Production releases:** deployments, promotions, and rollbacks run **only** through GitHub Actions. No manual SCP/rsync, SSH mutation, or workstation deploy scripts as a production release path. Repo scripts may be workflow primitives only. If Actions cannot run, stop. Canonical record: [D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md). Interface: [actions-releases](/docs/systems/operations/release-authority.md).
+- **Database sessions:** Go commands own one transaction via `uow.Runner.Do` (commit on nil, rollback otherwise). Repositories never commit. Expected failures are values ([api/009](/docs/decisions/api/009-expected-failures-are-values.md)). Backend rules: [docs/systems/api/backend-working-rules.md](/docs/systems/api/backend-working-rules.md).
+- **Production releases:** deployments, promotions, and rollbacks run **only** through GitHub Actions. No manual SCP/rsync, SSH mutation, or workstation deploy scripts as a production release path. Repo scripts may be workflow primitives only. If Actions cannot run, stop. Canonical record: [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md). Interface: [actions-releases](/docs/systems/operations/release-authority.md).
 
 ## Secrets and operations
 

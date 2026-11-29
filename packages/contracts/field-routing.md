@@ -1,6 +1,6 @@
 # Product field routing
 
-Status: accepted breaking contract. Quest commands and character/member legacy reads now use GraphQL only. Other product REST routes remain mounted during the transition. [D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md) replaces the old fixed-read/command REST rule. All164 business roots are declared in split SDL.
+Status: accepted breaking contract. Quest commands and character/member legacy reads now use GraphQL only. Other product REST routes remain mounted during the transition. [api/016](/docs/decisions/api/016-graphql-versus-rest.md) replaces the old fixed-read/command REST rule. All164 business roots are declared in split SDL.
 
 ## Original operation dispositions
 

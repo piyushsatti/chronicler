@@ -30,7 +30,7 @@ LEFT JOIN members author ON author.id = d.author_id
 LEFT JOIN members deleter ON deleter.id = d.deleted_by
 ORDER BY input.ordinality`
 
-// ReadBatchDmTables loads each member's live dm_table community document (D5 / NEST-quest).
+// ReadBatchDmTables loads each member's live dm_table community document (decision api/006 / NEST-quest).
 // Keys are member public IDs. Missing or unreadable tables return nil Value without error.
 func (p *ProductPostgres) ReadBatchDmTables(ctx context.Context, actor auth.Authority, keys []IDKey) ([]product.BatchResult[DocumentView], error) {
 	out := make([]product.BatchResult[DocumentView], len(keys))

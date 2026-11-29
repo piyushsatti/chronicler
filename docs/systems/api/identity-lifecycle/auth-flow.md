@@ -25,7 +25,7 @@ The configured redirect must reach the frontend callback on the initiating brows
 
 The web uses validated member responses for presentation and role-based navigation, and clears caches on account or authority changes. The server makes the authorization decision for every protected request.
 
-Guests can author summaries and set availability, but cannot sign up for quests. They can withdraw existing participation. The first approved character promotes its guest owner to player within the verification transaction, preserving staff roles and appending role history. Later retirement or deletion does not remove player. See [D47](/docs/decisions/D47-Guest-Onboarding-And-Player-Promotion.md).
+Guests can author summaries and set availability, but cannot sign up for quests. They can withdraw existing participation. The first approved character promotes its guest owner to player within the verification transaction, preserving staff roles and appending role history. Later retirement or deletion does not remove player. See [shared/022](/docs/decisions/shared/022-guest-onboarding-and-promotion.md).
 
 ## Verification boundaries
 

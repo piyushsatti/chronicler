@@ -31,4 +31,4 @@ The lease boundary preserves the existing admission, retrieval, grounding, sourc
 
 Mock HTTP tests cover receipts, response loss, renewal and delivery cancellation, shutdown, deadlines, payload bounds, and source compatibility. Native Postgres/API proof is recorded separately in the migration evidence. Production must run this worker with `AGENT_INLINE_COMPLETE` unset; that API flag remains a development stub.
 
-Related: [architecture](/docs/systems/agent/architecture.md), [environment](/docs/systems/agent/environment.md), [D43](/apps/api/docs/decisions/D43-Agent-Worker-HTTP-Claim.md).
+Related: [architecture](/docs/systems/agent/architecture.md), [environment](/docs/systems/agent/environment.md), [api/014](/docs/decisions/api/014-agent-worker-http-claim.md).

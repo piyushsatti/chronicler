@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pre-job hook for the production runner (ACTIONS_RUNNER_HOOK_JOB_STARTED, D51).
+# Pre-job hook for the production runner (ACTIONS_RUNNER_HOOK_JOB_STARTED, decision operations/003).
 # Runner labels route jobs but do not authorize them, so this refuses every job
 # except the production release workflow started by a CalVer tag push.
 # GITHUB_WORKFLOW_REF names the calling workflow, also for jobs that run inside

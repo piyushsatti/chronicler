@@ -26,7 +26,7 @@ This page records what first-party docs and code claimed before the HTTP-first a
 | [apps/agent/src/.../archive/README.md](/apps/agent/src/chronicler/archive/README.md) | stale                    | Placeholder; archive not ported                                            |
 | [apps/agent/.env.example](/apps/agent/.env.example)                                  | stale                    | RabbitMQ vars; target is `API_URL` / `INGEST_SECRET`                       |
 | [docs/systems/discord/mentions.md](/docs/systems/discord/mentions.md)                | accurate                 | HTTP POST + poll already documented                                        |
-| [D42](/apps/api/docs/decisions/D42-Worker-And-Migrations.md)                         | partial                  | Agent boundary correct; does not name claim route                          |
+| [api/013](/docs/decisions/api/013-worker-and-migrations.md)                          | partial                  | Agent boundary correct; does not name claim route                          |
 | [docs/README.md](/docs/README.md)                                                    | stale                    | Still describes API as FastAPI Python                                      |
 | [docs/README.md](/docs/README.md)                                                    | partial                  | “No queue broker by default” fits HTTP; no Agent Q&A system row            |
 | Discord system page (map)                                                            | stale (fixed in Phase A) | Previously ignored the mention agent path                                  |

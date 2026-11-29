@@ -2,7 +2,7 @@ import type { BodySpanAudit, BodySpanKind } from './types.js';
 
 /**
  * User copy for the server's body audit (`auditBody`). Everything here reads
- * the spans the server reported; nothing re-reads marker grammar (D22, D46).
+ * the spans the server reported; nothing re-reads marker grammar (decision shared/012, decision shared/021).
  */
 
 /** Who the preview shows the body to. */
@@ -99,7 +99,7 @@ export function viewerLabel(viewer: PreviewViewer): string {
   return viewer.kind === 'dm' ? 'DMs' : 'players';
 }
 
-/** The fixed first line of each placeholder the server writes for a hidden span (D45). */
+/** The fixed first line of each placeholder the server writes for a hidden span (decision shared/020). */
 const REDACTED_LINE = '> [!redacted]';
 
 function redactedLines(text: string): number[] {

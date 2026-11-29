@@ -100,7 +100,7 @@ describe('usePrivateNotes save key', () => {
     expect(keys[1]).not.toBe(keys[0]);
   });
 
-  it('keeps the key when the same member refreshes the token (D52)', async () => {
+  it('keeps the key when the same member refreshes the token (decision web/003)', async () => {
     const { result, client, keys } = setup(() => HttpResponse.error());
     await ready(client);
     await waitFor(() => expect(result.current.notes.status).toBe('empty'));
@@ -114,7 +114,7 @@ describe('usePrivateNotes save key', () => {
     expect(keys[1]).toBe(keys[0]);
   });
 
-  it('drops the key when another member signs in (D52)', async () => {
+  it('drops the key when another member signs in (decision web/003)', async () => {
     const { result, client, keys } = setup(() => HttpResponse.error());
     await ready(client);
     await waitFor(() => expect(result.current.notes.status).toBe('empty'));

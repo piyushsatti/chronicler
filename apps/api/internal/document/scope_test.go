@@ -55,7 +55,7 @@ func TestGuestScopeReadsPlayerAudience(t *testing.T) {
 	}
 	scope := ScopeFromAuthority(guest)
 	if !Specify(doc).Allows(scope) {
-		t.Fatal("a guest must read a player-audience document (D47)")
+		t.Fatal("a guest must read a player-audience document (decision shared/022)")
 	}
 	if !slices.Contains(SQLScope(scope).Roles, "player") {
 		t.Fatal("the SQL viewer roles must carry player for a guest")

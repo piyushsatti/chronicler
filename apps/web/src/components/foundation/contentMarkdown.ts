@@ -12,7 +12,7 @@ import { SKIP, visit } from 'unist-util-visit';
 type RedactedShape = {
   /** Bar length per hidden line (0 = blank line). */
   lengths: number[];
-  /** Lines the server cut under its D45 cap (`> +N more lines`). */
+  /** Lines the server cut under its decision shared/020 cap (`> +N more lines`). */
   more: number;
   /** Last source line of the shape; later lines are ordinary content. */
   lastLine: number;
@@ -24,7 +24,7 @@ const BAR_LINE = /^[ \t]{0,3}>[ \t]?(█*)[ \t]*$/;
 const MORE_LINE = /^[ \t]{0,3}>[ \t]?\+(\d+) more lines?[ \t]*$/;
 
 /**
- * Shape of a server redaction (D45), read from the source lines after the
+ * Shape of a server redaction (decision shared/020), read from the source lines after the
  * `[!redacted]` marker: bar lines (`> ████`), blank `>` lines and one optional
  * `> +N more lines` count. The first other line ends the shape, so content
  * Markdown folded into the quote (a quoted callout or a lazy line) is put back

@@ -1,6 +1,6 @@
 # Vercel frontend routing
 
-The frontend is a static Vite and React application hosted on Vercel. The production site is `chronicler.smokebombstudios.com`; its API origin is `chronicler-prod-api.piyushsatti.com`, a Cloudflare Tunnel hostname ([D51](/docs/decisions/D51-Production-On-One-VM-Behind-Cloudflare-Tunnel.md)). Staging uses `chronicler.piyushsatti.com` and `chronicler-api.piyushsatti.com`.
+The frontend is a static Vite and React application hosted on Vercel. The production site is `chronicler.smokebombstudios.com`; its API origin is `chronicler-prod-api.piyushsatti.com`, a Cloudflare Tunnel hostname ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). Staging uses `chronicler.piyushsatti.com` and `chronicler-api.piyushsatti.com`.
 
 [`apps/web/vercel.json`](/apps/web/vercel.json) contains the production API rewrites, the SPA fallback, and the install and build commands for the monorepo. [`apps/web/vercel.staging.json`](/apps/web/vercel.staging.json) has the same commands, with the rewrites pointed at `https://chronicler-api.piyushsatti.com`. Each release workflow selects its file with `--local-config`. Do not use `vercel.json` unchanged for staging.
 

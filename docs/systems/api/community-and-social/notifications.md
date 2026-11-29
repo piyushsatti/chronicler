@@ -77,10 +77,10 @@ The web side's rules (one feature owner, query keys, batching, cache clearing) a
 
 ## Related decisions
 
-- [D14](/docs/decisions/D14-Ownership-Is-Code-Override-Is-Declared.md) — ownership and the document read-scope boundary
-- [D29](/docs/decisions/D29-Owner-And-Admin-Bypass-Identity-Predicates.md) — declared identity bypass and player-character exception
-- [D22](/docs/decisions/D22-Renderers-Never-Know-The-Viewer.md) — scope before rendering
-- [D40](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md) — reads and explicit commands follow the accepted wire routing
+- [shared/007](/docs/decisions/shared/007-ownership-is-code.md) — ownership and the document read-scope boundary
+- [shared/017](/docs/decisions/shared/017-owner-and-admin-bypass.md) — declared identity bypass and player-character exception
+- [shared/012](/docs/decisions/shared/012-renderers-never-know-viewer.md) — scope before rendering
+- [api/016](/docs/decisions/api/016-graphql-versus-rest.md) — reads and explicit commands follow the accepted wire routing
 
 ## Current inbox repair (2026-10-20)
 

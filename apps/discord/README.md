@@ -44,4 +44,4 @@ CHRONICLER_LIVE_INGEST_SECRET=local-test-only-ingest-secret \
 bun run --filter discord test:live-ingest
 ```
 
-Does not call GraphQL or announce (D1). Product Discord delivery stays API-owned.
+Does not call GraphQL or announce (shared/001). Product Discord delivery stays API-owned.

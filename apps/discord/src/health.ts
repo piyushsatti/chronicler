@@ -23,7 +23,7 @@
  * logs contained zero of them while reconnecting every couple of hours.
  *
  * This module only observes. Recovering a lost gap is the high-water-mark
- * backfill in D23, which belongs here later and is deliberately not built yet.
+ * backfill in decision shared/013, which belongs here later and is deliberately not built yet.
  */
 
 import { writeFileSync } from 'node:fs';

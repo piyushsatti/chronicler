@@ -148,7 +148,7 @@ func decodeBoundedJSON(reader io.Reader, target any) error {
 	return json.Unmarshal(raw, target)
 }
 
-// Claims is the JWT payload (D41).
+// Claims is the JWT payload (decision api/012).
 type Claims struct {
 	MemberID      string      `json:"member_id"`
 	Roles         []auth.Role `json:"roles"`

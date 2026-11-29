@@ -12,7 +12,7 @@ Chronicler is the record-keeping platform for a West Marches D&D community. Memb
 6. [Decisions](/docs/decisions/README.md): accepted rulings.
 7. [AGENTS.md](/AGENTS.md) and [CONTRIBUTING.md](/CONTRIBUTING.md) before changing code or docs.
 
-Docs live only under `docs/`; no `docs/` folder sits beside code. Only the decision folders `apps/api/docs/decisions` and `apps/web/docs/decisions` remain beside code, until they move. A topic has one page; link to it rather than copying it. Evidence is dated: older notes and release receipts describe earlier revisions, so never read one as proof of current provider settings or release behavior.
+Docs live only under `docs/`; no `docs/` folder sits beside code. A topic has one page; link to it rather than copying it. Evidence is dated: older notes and release receipts describe earlier revisions, so never read one as proof of current provider settings or release behavior.
 
 ## Systems and their code
 

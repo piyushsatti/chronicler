@@ -59,4 +59,4 @@ Spatial hex/mapView resolvers removed from config; pointcrawl nested field resol
 - **gqlgen regen** when generation-order prerequisites exist (do not hand-edit `generated.go`).
 - **Endpoint review baseline** — bulk fingerprint drift (~293 inputs); refresh when the endpoint review is re-run, not graphql-only.
 - **Web** adapter query strings (L1) when adopting `contracts`.
-- **field-routing.md** REST identity rows toward **D40** DROP for retired product commands.
+- **field-routing.md** REST identity rows toward **api/016** DROP for retired product commands.

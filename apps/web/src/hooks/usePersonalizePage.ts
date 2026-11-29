@@ -24,7 +24,7 @@ export function usePersonalizePage() {
   const settingsMutation = useMutation({
     // A new member key detaches the observer, so sign-out drops the old save state.
     mutationKey: ['updateMySettings', memberId],
-    // A retry of the same patch reuses its key; another member never does (D52).
+    // A retry of the same patch reuses its key; another member never does (decision web/003).
     mutationFn: async (patch: Parameters<typeof updateMySettings>[0]) => ({
       data: await updateMySettings(patch, keys.keyFor(JSON.stringify(patch))),
       account: memberId,

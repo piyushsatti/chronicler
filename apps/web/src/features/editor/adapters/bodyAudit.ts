@@ -21,7 +21,7 @@ const spans = z.array(span);
 /**
  * field-routing: auditBody → GraphQL Query.auditBody
  *
- * The server classifies every marked span of an unsaved body (D22, D46): the
+ * The server classifies every marked span of an unsaved body (decision shared/012, decision shared/021): the
  * editor shows what it reports and never reads marker grammar itself.
  */
 export async function auditBody(

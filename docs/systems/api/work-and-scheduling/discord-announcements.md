@@ -8,7 +8,7 @@ The API owns Discord announcement and scheduled-event creation, and authoritativ
 
 Quest cancellation and deletion use **transactional outbox** and **desired-state reconciliation** in the API. Deletion commits its desired revision, tombstone, and delivery job together. The worker sets existing announcements' Game Information status row to `Cancelled` or `Deleted`, creates no missing objects for these quests, and terminates existing events even after their start or removal of a voice channel. Scheduled events become canceled, active events become completed, and terminal events remain unchanged. Unknown or missing remote state requires repair without automatic replacement.
 
-Announcements use the member-projected brief and preserve the complete Game Information block within the message limit. Every future quest that is neither cancelled nor deleted uses a VOICE scheduled event when a voice channel is configured, or an EXTERNAL event at its Chronicler URL otherwise. The API reconciles type, channel, and location changes on the stored event. Ordinary updates leave past-start events alone. [D49](/docs/decisions/D49-Quest-Discord-Terminal-Synchronization.md) records the field requirements and the [repair runbook](/docs/systems/operations/discord-repair.md#announcement-format) shows the message layout.
+Announcements use the member-projected brief and preserve the complete Game Information block within the message limit. Every future quest that is neither cancelled nor deleted uses a VOICE scheduled event when a voice channel is configured, or an EXTERNAL event at its Chronicler URL otherwise. The API reconciles type, channel, and location changes on the stored event. Ordinary updates leave past-start events alone. [shared/024](/docs/decisions/shared/024-quest-discord-terminal-sync.md) records the field requirements and the [repair runbook](/docs/systems/operations/discord-repair.md#announcement-format) shows the message layout.
 
 Message creation sends a stable quest-derived nonce with `enforce_nonce: true`. Discord's deduplication covers only the past few minutes, not durable exactly-once delivery ([Create Message](https://docs.discord.com/developers/resources/message#create-message)). Returned IDs use bounded five-second persistence after work cancellation; this does not authorize further remote work. The API and its GraphQL product commands remain the single authority. [Implementation](/docs/systems/api/work-and-scheduling/background-work.md), [repair runbook](/docs/systems/operations/discord-repair.md).
 
@@ -28,5 +28,5 @@ API announce paths and Discord webhook and outbound calls; see [background-work]
 
 ## Related decisions
 
-- [D1](/docs/decisions/D1-Discord-Announce-Ownership.md)
-- [D49](/docs/decisions/D49-Quest-Discord-Terminal-Synchronization.md)
+- [shared/001](/docs/decisions/shared/001-discord-announce-ownership.md)
+- [shared/024](/docs/decisions/shared/024-quest-discord-terminal-sync.md)

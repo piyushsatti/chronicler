@@ -10,4 +10,4 @@ Run it from the repository root. `CHRONICLER_REPO_ROOT` can name another physica
 
 The script writes its status and service logs under `/tmp/chronicler-dev`. Read `latest-status` before interpreting an older health receipt. See the script output for the startup result and the current service state.
 
-This command is for local development only. Production deploy, promotion, and rollback belong to GitHub Actions under [D33](/docs/decisions/D33-GitHub-Actions-Owns-Production-Releases.md).
+This command is for local development only. Production deploy, promotion, and rollback belong to GitHub Actions under [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md).

@@ -1,5 +1,5 @@
 /**
- * In-memory transport buffer for activity ingest (D23).
+ * In-memory transport buffer for activity ingest (decision shared/013).
  */
 
 import { createHttp, type FetchFn } from '../api/http.js';

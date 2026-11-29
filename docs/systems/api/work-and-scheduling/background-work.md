@@ -1,6 +1,6 @@
 # Durable background work
 
-Current Go implementation reference. [D42](/apps/api/docs/decisions/D42-Worker-And-Migrations.md) owns the worker/migration boundary; [D44](/apps/api/docs/decisions/D44-Leased-Work-With-Fencing.md) owns the accepted leased work queue with fencing token. Imported Python/PGMQ/pg_cron deployment descriptions do not describe this checkout.
+Current Go implementation reference. [api/013](/docs/decisions/api/013-worker-and-migrations.md) owns the worker/migration boundary; [api/015](/docs/decisions/api/015-leased-work-with-fencing.md) owns the accepted leased work queue with fencing token. Imported Python/PGMQ/pg_cron deployment descriptions do not describe this checkout.
 
 ## One lifecycle authority
 

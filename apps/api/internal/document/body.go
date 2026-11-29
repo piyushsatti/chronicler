@@ -11,13 +11,13 @@ import (
 const (
 	redactedMarker   = "> [!redacted]"
 	redactedBar      = "█"   // U+2588 FULL BLOCK
-	redactedBucket   = 20    // runes; D45 rounds each hidden line up to a multiple
+	redactedBucket   = 20    // runes; decision shared/020 rounds each hidden line up to a multiple
 	redactedMaxLines = 100   // shape lines (bars or blanks) per hidden span
 	redactedMaxBars  = 200   // bars per shape line
 	redactedBudget   = 10000 // bar runes per projected body, spent in span order
 )
 
-// redactedBlock is the D45 placeholder for one hidden span: the fixed
+// redactedBlock is the decision shared/020 placeholder for one hidden span: the fixed
 // `> [!redacted]` line, then one quoted bar line per hidden text line with its
 // rune length rounded up to the next multiple of redactedBucket. A blank
 // hidden line stays a blank quote line. Quote prefixes and `[!…]` callout
@@ -304,7 +304,7 @@ func (d Document) projectBody(scope ViewerScope) (bodyProjection, error) {
 	redactedPrevious := false
 	budget := redactedBudget
 	for _, span := range spans {
-		// D45: a placeholder ends in a quote line, so content that follows it
+		// decision shared/020: a placeholder ends in a quote line, so content that follows it
 		// directly would continue that blockquote (or fold in as a lazy line).
 		// A blank line ends the redaction for every consumer.
 		if redactedPrevious && startsWithContent(span.Text) {

@@ -7,7 +7,7 @@
 
 Archive indexes current anonymous GraphQL projections as token-bounded passages in LanceDB and exposes them over MCP. The API owns disclosure through `effectiveBody`. Search hits require a current read before citation.
 
-The database view `archive_documents_v1` (migration `0015`) supplies only the IDs of documents an anonymous reader may see, using `document_readable`. Bodies come from the anonymous GraphQL API, already projected in Go ([D50](/docs/decisions/D50-Archive-Uses-Current-Anonymous-Projections.md)). See [local stack](/docs/systems/operations/agent-archive-local.md).
+The database view `archive_documents_v1` (migration `0015`) supplies only the IDs of documents an anonymous reader may see, using `document_readable`. Bodies come from the anonymous GraphQL API, already projected in Go ([shared/025](/docs/decisions/shared/025-archive-reads-anonymous-projections.md)). See [local stack](/docs/systems/operations/agent-archive-local.md).
 
 ## Responsibilities
 

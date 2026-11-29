@@ -11,7 +11,7 @@ High-signal notes for the shared wire contract under `packages/contracts/`. Trut
 
 Related (do not duplicate here):
 
-- [D40 — GraphQL versus REST](/apps/api/docs/decisions/D40-GraphQL-Versus-REST.md) — transport rule
+- [api/016 — GraphQL versus REST](/docs/decisions/api/016-graphql-versus-rest.md) — transport rule
 - [field-routing.md](/packages/contracts/field-routing.md) — old field → GQL / REST / DROP map
 - [graphql-schema interface](/docs/interfaces/web--api.md) — one SDL, enforced drift check
 

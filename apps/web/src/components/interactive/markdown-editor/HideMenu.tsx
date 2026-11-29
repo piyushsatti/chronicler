@@ -138,7 +138,7 @@ function confirmCopy(marker: HideMarker): { question: string; action: string } {
 }
 
 /**
- * Toolbar "Hide" menu: writes a D20 audience marker around the selection so
+ * Toolbar "Hide" menu: writes a decision shared/011 audience marker around the selection so
  * authors never type marker syntax. `onOpen` lets the editor keep the
  * selection before focus moves into the menu or a dialog. Changing text that
  * is already hidden asks first. After an edit, the menu or dialog that

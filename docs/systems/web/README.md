@@ -48,4 +48,4 @@ Structure not yet drawn. Sequence and state diagrams for map activation are in [
   - [e2e-port-list](/docs/systems/web/parity/e2e-port-list.md)
   - [web-route-fixes](/docs/systems/web/parity/apps/web-route-fixes.md)
   - [imposition declaration index](/docs/systems/web/parity/imposition/index.md)
-- Web-local decisions stay in [apps/web/docs/decisions](/apps/web/docs/decisions) until they move.
+- Web decisions are in `docs/decisions/web/`, listed in the [decisions index](/docs/decisions/README.md).

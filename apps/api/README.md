@@ -38,7 +38,7 @@ CHRONICLER_LIVE_JWT_SECRET=local-test-only-jwt-secret \
 go test ./internal/delivery/ -run LiveProductDiscordDelivery -count=1
 ```
 
-API-owned GraphQL only (`discordDeliveryMode`, `syncQuestDiscord`, `redriveDiscordDelivery`). Does not go through the Discord bot (D1).
+API-owned GraphQL only (`discordDeliveryMode`, `syncQuestDiscord`, `redriveDiscordDelivery`). Does not go through the Discord bot (shared/001).
 
 ## Contract
 

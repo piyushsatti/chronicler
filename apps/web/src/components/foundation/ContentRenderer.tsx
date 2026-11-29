@@ -30,7 +30,7 @@ export function safeContentUrl(value: string): string {
   return defaultUrlTransform(value);
 }
 
-/** D45 server redaction: rough-size bars only; the hidden text never arrives. */
+/** decision shared/020 server redaction: rough-size bars only; the hidden text never arrives. */
 function RedactedCallout({
   lines,
   more,
@@ -70,7 +70,7 @@ function RedactedCallout({
   );
 }
 
-/** `[!spoiler]` is presentation only (D20): blurred until the reader reveals it. */
+/** `[!spoiler]` is presentation only (decision shared/011): blurred until the reader reveals it. */
 function SpoilerCallout({
   title,
   children,
