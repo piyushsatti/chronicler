@@ -48,7 +48,7 @@ jobs:
               - 'uv.lock'
               - 'scripts/**'
               - 'docs/**'
-                      - 'apps/*/docs/**'
+              - 'apps/*/docs/**'
               - 'CHANGELOG.md'
               - 'README.md'
               - 'CONTRIBUTING.md'
