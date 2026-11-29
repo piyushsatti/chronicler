@@ -13,9 +13,7 @@
    - .hf2 .page frame removed (round 3 L1); base.css owns the one page frame.
    - .dm / .dm .fam chip rules removed (round 3); their only user, AtlasDmChip, was deleted.
    - No all-caps labels (round 3 L7 S1): .eyebrow, .live-band .lbl, .tbl th and
-     .gameinfo .k are sentence case in the body face; .eyebrow is no longer mono.
-   The source hash pinned for this file in tests/fixtures/qa-route-registry.json
-   predates these edits; that receipt needs a fresh review, not a re-pinned hash. */
+     .gameinfo .k are sentence case in the body face; .eyebrow is no longer mono. */
 
 /* issue 453: atlas-vendor/atlas-tokens.css (68 duplicate props) was deleted — every
    var it pinned now has a global semantic-tier equivalent in tokens.css EXCEPT

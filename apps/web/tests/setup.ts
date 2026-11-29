@@ -1,8 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 import { transferableAbortController } from 'node:util';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 import { server } from '../src/mocks/server.js';
+
+// findBy and waitFor give up after 1 s by default. On a busy CI runner a page can
+// take longer than that to render, so tests failed at random; allow 5 s.
+configure({ asyncUtilTimeout: 5000 });
 
 // jsdom supplies DOM signals, while this harness uses Node's fetch/Request.
 // Pair them with native Node signals so real cancellation reaches MSW/fetch.

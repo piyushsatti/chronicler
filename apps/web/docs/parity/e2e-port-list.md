@@ -14,4 +14,4 @@
 | `tests/e2e/screenshot-vercel.spec.ts` | `tests/e2e/screenshot-vercel.spec.ts` | optional | T900 |
 | `tests/e2e/v03-fidelity/fidelity.spec.ts` | `tests/e2e/v03-fidelity/fidelity.spec.ts` | done (scaffold: home/quests/gallery landmarks) | FIDELITY |
 
-Use `apps/web/tests/fixtures/qa-route-registry.json` for walkthrough paths (no legacy `Q-201`-style codes).
+Use `apps/web/tests/fixtures/qa-walkthrough-routes.json` for walkthrough paths (no legacy `Q-201`-style codes).
