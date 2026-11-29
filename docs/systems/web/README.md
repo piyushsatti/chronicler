@@ -43,7 +43,26 @@ The React single-page app members use in the browser. It is a static Vite build 
 
 ## Diagrams
 
-Structure not yet drawn. Sequence and state diagrams for map activation are in [map-authoring](/docs/systems/web/map-authoring.md).
+The web app is static files served by Vercel. Vercel rewrites API paths to the production host through the Cloudflare Tunnel and sends every other path to `index.html` (`apps/web/vercel.json`).
+
+```mermaid
+C4Container
+  title web
+  Person(user, "Member", "Uses the browser")
+  System_Boundary(websys, "web") {
+    Container(spa, "Single-page app", "React, Vite", "Built to dist and run in the browser")
+    Container(vercel, "Vercel", "Static hosting", "Serves dist; rewrites /v1, /auth/discord and /health")
+  }
+  System_Ext(api, "api", "Go GraphQL and REST server")
+  System_Ext(discord, "Discord", "OAuth2 sign-in")
+  Rel(user, vercel, "HTTPS")
+  Rel(vercel, spa, "index.html and assets")
+  Rel(spa, vercel, "POST /v1/graphql, /v1/* REST, /auth/discord")
+  Rel(vercel, api, "Rewrite to the production host")
+  Rel(user, discord, "Authorizes sign-in")
+```
+
+Sequence and state diagrams for map activation are in [map-authoring](/docs/systems/web/map-authoring.md).
 
 ## Pages
 

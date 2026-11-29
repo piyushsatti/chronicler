@@ -33,7 +33,21 @@ The discord.js bot. It is an activity sensor: it watches the guild and forwards 
 
 ## Diagrams
 
-Not yet drawn.
+The bot and what it talks to.
+
+```mermaid
+C4Container
+  title discord
+  System_Ext(gateway, "Discord", "Gateway and REST")
+  System_Boundary(discordsys, "discord") {
+    Container(bot, "chronicler-discord-bot", "discord.js, TypeScript", "apps/discord")
+  }
+  Container(api, "api", "Go")
+  Rel(gateway, bot, "Gateway events (guilds, messages, reactions, voice states)")
+  Rel(bot, gateway, "Replies to mention questions")
+  Rel(bot, api, "POST /v1/ingest/discord-event, POST /v1/ingest/heartbeat (X-Ingest-Secret)")
+  Rel(bot, api, "POST /v1/agent/questions, poll GET /v1/agent/questions/{id}")
+```
 
 ## Pages
 
