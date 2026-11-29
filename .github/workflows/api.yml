@@ -38,7 +38,25 @@ jobs:
               - 'bun.lock'
               - '.github/workflows/api.yml'
 
-  go:
+  # golangci-lint (it includes govet), beside the tests so a lint failure shows in
+  # about a minute instead of after them
+  go-lint:
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.x'
+          cache-dependency-path: apps/api/go.sum
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v9.3.0
+        with:
+          version: v2.15.0
+          working-directory: apps/api
+
+  go-test:
     needs: changes
     if: needs.changes.outputs.go == 'true'
     runs-on: ubuntu-latest
@@ -84,17 +102,23 @@ jobs:
         run: gqlgen generate && git diff --exit-code -- internal/graph
       - name: Download modules
         run: go mod download
-      - name: Vet
-        run: go vet ./...
       - name: Verify loop (unit, contract, integration via testcontainers)
         run: bash scripts/verify-loop.sh
         env:
           # Force testcontainers; do not reuse a host DB in CI.
           DATABASE_URL: ''
-      - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9.3.0
-        with:
-          version: v2.15.0
-          working-directory: apps/api
       - name: Build
         run: go build -o /tmp/chronicler-api ./cmd/api && go build -o /tmp/chronicler-worker ./cmd/worker
+
+  # The required check. It passes when the jobs above passed or were skipped.
+  go:
+    needs: [changes, go-lint, go-test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Go jobs passed or were skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1;; esac

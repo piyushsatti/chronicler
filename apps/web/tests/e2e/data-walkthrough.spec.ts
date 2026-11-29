@@ -9,7 +9,7 @@ test.use({ serviceWorkers: 'block' });
 
 const registryPath = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  '../fixtures/qa-route-registry.json',
+  '../fixtures/qa-walkthrough-routes.json',
 );
 
 const registry = z
