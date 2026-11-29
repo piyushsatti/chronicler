@@ -103,12 +103,12 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 
 ### Stages (architecture and epics)
 
-| Stage              | Outcome                                                                                                             |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Interface / system | Update the interface or system page; keep it linked from [docs/README.md](/docs/README.md)                          |
-| Epic cut           | Trace R-ids in [requirements/index.md](/docs/requirements/index.md); open issues with acceptance tied to those rows |
-| Issue build        | Plan → implement → `scripts/verify` → PR with verification named                                                    |
-| Close              | Distill durable conclusions into the owning path; leave scratch outside the clone                                   |
+| Stage              | Outcome                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Interface / system | Update the interface or system page; keep it linked from [docs/README.md](/docs/README.md)                    |
+| Epic cut           | Trace the [HLRs](/docs/requirements/hlrs/README.md) it covers; open issues with acceptance tied to those HLRs |
+| Issue build        | Plan → implement → `scripts/verify` → PR with verification named                                              |
+| Close              | Distill durable conclusions into the owning path; leave scratch outside the clone                             |
 
 ### Writing rules
 

@@ -1,33 +1,21 @@
-# Interface: \<short name\>
+# <from>--<to>
 
-**Status:** draft | accepted | superseded  
-**Provider:** `apps/<app>` (or `packages/contracts`)  
-**Consumers:** `apps/<app>`, …
+<One sentence: why these two systems talk.>
 
-## Rule
+## What passes
 
-One or two sentences: the obligation both sides must honor.
+| Message or call | Direction     | Carries                            | Meaning                       |
+| --------------- | ------------- | ---------------------------------- | ----------------------------- |
+| <name>          | <from> → <to> | <fields, linked to ontology terms> | <what it asks for or reports> |
 
-## Enforcement
+## Rules both sides follow
 
-| Mechanism                            | Location         | Status                   |
-| ------------------------------------ | ---------------- | ------------------------ |
-| Schema check / test / CI step / lint | path or job name | enforced \| not enforced |
+- <Rule.> Enforced by: <the test, type or check that enforces it, or "nothing yet">.
 
-If every row is **not enforced**, list this interface on [interfaces/README.md](/docs/interfaces/README.md#not-enforced).
+## Transport
 
-## Provider
+<How it travels: protocol, address, authentication.>
 
-How the providing side satisfies the rule. Link into `apps/<provider>/docs/…` only.
+## Carries
 
-## Consumers
-
-How each consumer relies on the rule. Link into each `apps/<consumer>/docs/…` only.
-
-## Related decisions
-
-- [D#](/docs/decisions/D#.md) — one-line why this interface exists
-
-## Reopen
-
-What evidence would force rewriting this interface (not a code bug report).
+- [HLR-<SYSTEM>-NNN](/docs/requirements/hlrs/HLR-<SYSTEM>-NNN.md): <an HLR, on either side, that needs this link>.

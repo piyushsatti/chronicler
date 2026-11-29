@@ -11,7 +11,7 @@ last-updated: 2026-07-30
 
 ## Decision
 
-Session-per-task, **no lock**. Every resolver field, DataLoader batch, and look-ahead prefetch opens its own session via `with_resolver_session`. The authoritative requirement is [serving-a-request R1](/docs/requirements/by-system/serving-a-request.md).
+Session-per-task, **no lock**. Every resolver field, DataLoader batch, and look-ahead prefetch opens its own session via `with_resolver_session`. The authoritative requirement is [HLR-API-042](/docs/requirements/hlrs/HLR-API-042.md).
 
 Size `pool_size` / `max_overflow` explicitly, and honor batching decisions (`GQL-SQL-3` etc.); the connection budget remains the ceiling. Supavisor transaction mode (6543) is deferred until pool waits or backend limits approach (API + scheduler + operator CLI spenders).
 

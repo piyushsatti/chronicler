@@ -20,7 +20,10 @@ What runs today runs alone. One `scheduler` container, `supercronic` reading a c
 
 ## Requirements
 
-R-ids for this system: [../requirements/by-system/work-and-scheduling.md](/docs/requirements/by-system/work-and-scheduling.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
+- [HLR-API-052](/docs/requirements/hlrs/HLR-API-052.md): Every job's last outcome is observable.
+- [HLR-API-053](/docs/requirements/hlrs/HLR-API-053.md): A job never runs against a schema it does not understand.
+- [HLR-API-054](/docs/requirements/hlrs/HLR-API-054.md): Missed or failed work raises an alert.
+- [HLR-API-055](/docs/requirements/hlrs/HLR-API-055.md): At most one instance of a job's logic runs.
 
 ## Pages
 

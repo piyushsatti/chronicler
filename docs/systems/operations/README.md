@@ -12,7 +12,12 @@ These pages describe the approved deployment plan and distinguish it from the wo
 
 ## Carries
 
-No HLRs yet.
+- [HLR-OPERATIONS-001](/docs/requirements/hlrs/HLR-OPERATIONS-001.md): Credentials stay within their owning boundary.
+- [HLR-OPERATIONS-002](/docs/requirements/hlrs/HLR-OPERATIONS-002.md): Production database is pulled to the workstation.
+- [HLR-OPERATIONS-003](/docs/requirements/hlrs/HLR-OPERATIONS-003.md): Operator-facing failures raise an alert.
+- [HLR-OPERATIONS-004](/docs/requirements/hlrs/HLR-OPERATIONS-004.md): One Actions run admits and recovers a release.
+- [HLR-OPERATIONS-005](/docs/requirements/hlrs/HLR-OPERATIONS-005.md): Deployment config does not prove running state.
+- [HLR-OPERATIONS-006](/docs/requirements/hlrs/HLR-OPERATIONS-006.md): User-visible failures correlate to safe diagnostics.
 
 ## Talks to
 
@@ -29,6 +34,14 @@ None. Releases are driven from the repo's own workflows, and no other system cal
 ## Where it lives in the code
 
 `deploy/` (Compose files, runner hook scripts, `production.env.example`) and `.github/workflows/`. Local stack: `scripts/dev-stack`, described in [dev-stack](/docs/systems/operations/dev-stack.md).
+
+## Assumptions
+
+- A1: The production droplet (1 vCPU, 2 GB) has enough measured capacity for the workload. If false: Measure the host and workload before selecting production capacity.
+- A2: The workstation and backup medium are available for scheduled and pre-deployment pulls. If false: operations/001's single-copy data-loss risk remains. The second-copy strategy is open.
+- A3: Public application configuration grants no unintended database authority. If false: Review actual database grants and provider identities before release.
+- A4: Actions, protected jobs, credentials, and target connectivity are available. If false: Stop production changes. Do not use a workstation release fallback.
+- A5: Host and provider access remain scoped to their declared identities. If false: Review privileges before admitting a mutating job.
 
 ## Diagrams
 

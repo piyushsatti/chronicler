@@ -25,7 +25,12 @@ quietly edit the requirements.
 
 ## Requirements
 
-R-ids for this system: [../requirements/by-system/identity-lifecycle.md](/docs/requirements/by-system/identity-lifecycle.md) (when present). Index: [../requirements/index.md](/docs/requirements/index.md).
+- [HLR-API-022](/docs/requirements/hlrs/HLR-API-022.md): A session ends by expiry, logout or revocation, distinguishably.
+- [HLR-API-023](/docs/requirements/hlrs/HLR-API-023.md): Session expiry is a designed experience.
+- [HLR-API-024](/docs/requirements/hlrs/HLR-API-024.md): A compromised token can be revoked before expiry.
+- [HLR-API-025](/docs/requirements/hlrs/HLR-API-025.md): No in-app account-death transition.
+- [HLR-API-026](/docs/requirements/hlrs/HLR-API-026.md): Every identity-lifecycle transition leaves a record.
+- [HLR-API-027](/docs/requirements/hlrs/HLR-API-027.md): Provisioning a member and authorizing it are separate mechanisms.
 
 ## Pages
 

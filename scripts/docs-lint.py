@@ -6,6 +6,9 @@ Checks:
 - Link targets stay under the git root, exist, and have real content
   (directories need a contentful README.md)
 - Decision files: NNN-<slug>.md, front matter, template sections, ≤100 lines
+- HLR files: HLR-<SYSTEM>-NNN.md, title, Kind and System lines, sections,
+  a non-empty Basis
+- Need files: NED-NNN.md, title, sections
 - Interface required sections
 - No file:line evidence; no wiki / epic working-file cites
 
@@ -27,6 +30,22 @@ DECISION_SECTIONS = [
     "## Reasoning",
     "## Options turned down",
     "## Consequences",
+]
+
+HLR_SECTIONS = [
+    "## Requirement",
+    "## Conditions and scope",
+    "## Assessed by",
+    "## Basis",
+]
+HLR_KINDS = {"capability", "result", "quality", "constraint"}
+HLR_SYSTEMS = {"API", "WEB", "DISCORD", "AGENT", "OPERATIONS"}
+
+NEED_SECTIONS = [
+    "## For whom and why",
+    "## Examples",
+    "## Out of scope",
+    "## Covered by",
 ]
 
 HUBS = [REPO / "AGENTS.md", REPO / "CONTRIBUTING.md", REPO / "README.md"]
@@ -139,6 +158,59 @@ def check_decision_size(findings: list[str]) -> None:
             findings.append(f"{rel}: decision has {len(lines)} lines (cap 100)")
 
 
+def check_hlrs(findings: list[str]) -> None:
+    """Check each HLR file's name, header lines, sections and basis."""
+    base = REPO / "docs" / "requirements" / "hlrs"
+    for p in sorted(base.glob("*.md")):
+        if p.name == "README.md":
+            continue
+        rel = p.relative_to(REPO)
+        m = re.fullmatch(r"HLR-([A-Z]+)-(\d{3})\.md", p.name)
+        if not m or m.group(1) not in HLR_SYSTEMS:
+            findings.append(f"{rel}: HLR file name must be HLR-<SYSTEM>-NNN.md")
+            continue
+        text = p.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        if not lines or not re.match(rf"# {re.escape(p.stem)}: \S", lines[0]):
+            findings.append(f"{rel}: first line must be '# {p.stem}: <title>'")
+        kind = re.search(r"^\*\*Kind:\*\* (\w+)$", text, re.M)
+        if not kind or kind.group(1) not in HLR_KINDS:
+            findings.append(f"{rel}: Kind must be one of {sorted(HLR_KINDS)}")
+        system = m.group(1).lower()
+        want = f"**System:** [{system}](/docs/systems/{system}/README.md)"
+        if want not in lines:
+            findings.append(f"{rel}: System line must be {want}")
+        heads = [ln for ln in lines if ln.startswith("## ")]
+        if heads != HLR_SECTIONS:
+            names = ", ".join(h[3:] for h in HLR_SECTIONS)
+            findings.append(f"{rel}: sections must be {names}")
+            continue
+        basis = text.split("## Basis", 1)[1]
+        if not re.search(r"^- \S", basis, re.M):
+            findings.append(f"{rel}: Basis must hold at least one bullet")
+
+
+def check_needs(findings: list[str]) -> None:
+    """Check each need file's name, title and sections."""
+    base = REPO / "docs" / "requirements" / "needs"
+    for p in sorted(base.glob("*.md")):
+        if p.name == "README.md":
+            continue
+        rel = p.relative_to(REPO)
+        if not re.fullmatch(r"NED-\d{3}\.md", p.name):
+            findings.append(f"{rel}: need file name must be NED-NNN.md")
+            continue
+        text = p.read_text(encoding="utf-8")
+        if not re.match(rf"# {re.escape(p.stem)}: \S", text):
+            findings.append(f"{rel}: first line must be '# {p.stem}: <title>'")
+        heads = [ln for ln in text.splitlines() if ln.startswith("## ")]
+        if heads != NEED_SECTIONS:
+            names = ", ".join(h[3:] for h in NEED_SECTIONS)
+            findings.append(f"{rel}: sections must be {names}")
+        if "**Not yet covered:**" not in text:
+            findings.append(f"{rel}: missing the 'Not yet covered' line")
+
+
 def check_interfaces(findings: list[str]) -> None:
     root = REPO / "docs" / "interfaces"
     if not root.exists():
@@ -222,6 +294,8 @@ def check_links_and_patterns(findings: list[str]) -> None:
 def main() -> int:
     findings: list[str] = []
     check_decision_size(findings)
+    check_hlrs(findings)
+    check_needs(findings)
     check_interfaces(findings)
     check_links_and_patterns(findings)
     findings = sorted(set(findings))
