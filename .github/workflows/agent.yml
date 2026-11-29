@@ -34,7 +34,7 @@ jobs:
               - 'apps/agent/**'
               - 'packages/contracts/openapi.yaml'
 
-  agent:
+  agent-test:
     needs: changes
     if: needs.changes.outputs.agent == 'true'
     runs-on: ubuntu-latest
@@ -56,3 +56,31 @@ jobs:
         run: uv run --directory apps/agent pyright
       - name: Pytest
         run: uv run --directory apps/agent pytest -q
+
+  # The agent and archive images (deploy/compose/agent-archive.yml). The test job runs
+  # in a container with no Docker, so the builds run here on the host runner.
+  agent-image:
+    needs: changes
+    if: needs.changes.outputs.agent == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dockerfile: [Dockerfile, Dockerfile.archive]
+    steps:
+      - uses: actions/checkout@v7
+      - name: ${{ matrix.dockerfile }} builds
+        run: docker build -f apps/agent/${{ matrix.dockerfile }} apps/agent
+
+  # The required check. It passes when the jobs above passed or were skipped.
+  agent:
+    needs: [changes, agent-test, agent-image]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Agent jobs passed or were skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1;; esac

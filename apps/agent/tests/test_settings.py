@@ -1,6 +1,6 @@
 import pytest
 
-from pi.chronicler.agent.settings import AgentSettings
+from chronicler.agent.settings import AgentSettings
 
 
 def environment(monkeypatch, tmp_path):

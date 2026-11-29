@@ -4,11 +4,11 @@ import re
 from collections.abc import Sequence
 from typing import Protocol
 
-from pi.chronicler.archive.index import Embedder, Passage, RetrievedPassage, Store
-from pi.chronicler.archive.rerank import RerankScore
-from pi.chronicler.qa.contracts import PublicDocument
-from pi.chronicler.qa.retrieval import canonical_route_for
-from pi.chronicler.qa.source import projection_digest
+from chronicler.archive.index import Embedder, Passage, RetrievedPassage, Store
+from chronicler.archive.rerank import RerankScore
+from chronicler.qa.contracts import PublicDocument
+from chronicler.qa.retrieval import canonical_route_for
+from chronicler.qa.source import projection_digest
 
 _PDF_PAGE_SLUG_RE = re.compile(r"^(?P<prefix>.+-pdf-page-)(?P<page>\d+)$")
 

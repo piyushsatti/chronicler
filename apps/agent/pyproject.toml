@@ -22,11 +22,11 @@ dependencies = [
 dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8", "pyright>=1.1"]
 
 [project.scripts]
-chronicler-agent = "pi.chronicler.agent.worker:main"
-chronicler-agent-eval = "pi.chronicler.agent.evaluation:main"
-chronicler-archive = "pi.chronicler.archive.server:main"
-chronicler-archive-reindex-dev = "pi.chronicler.archive.reindex:main"
-chronicler-archive-benchmark = "pi.chronicler.archive.benchmark:main"
+chronicler-agent = "chronicler.agent.worker:main"
+chronicler-agent-eval = "chronicler.agent.evaluation:main"
+chronicler-archive = "chronicler.archive.server:main"
+chronicler-archive-reindex-dev = "chronicler.archive.reindex:main"
+chronicler-archive-benchmark = "chronicler.archive.benchmark:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -34,15 +34,15 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = [
-    "src/pi/chronicler/agent",
-    "src/pi/chronicler/archive",
-    "src/pi/chronicler/qa",
+    "src/chronicler/agent",
+    "src/chronicler/archive",
+    "src/chronicler/qa",
 ]
 
 [tool.hatch.build.targets.wheel.sources]
-"src/pi/chronicler/agent" = "pi/chronicler/agent"
-"src/pi/chronicler/archive" = "pi/chronicler/archive"
-"src/pi/chronicler/qa" = "pi/chronicler/qa"
+"src/chronicler/agent" = "chronicler/agent"
+"src/chronicler/archive" = "chronicler/archive"
+"src/chronicler/qa" = "chronicler/qa"
 
 [tool.ruff]
 target-version = "py312"
@@ -58,9 +58,9 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ANN"]
 pythonVersion = "3.12"
 typeCheckingMode = "standard"
 include = [
-    "src/pi/chronicler/agent",
-    "src/pi/chronicler/archive",
-    "src/pi/chronicler/qa",
+    "src/chronicler/agent",
+    "src/chronicler/archive",
+    "src/chronicler/qa",
 ]
 extraPaths = ["src"]
 reportMissingTypeStubs = false

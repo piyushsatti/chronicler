@@ -7,10 +7,10 @@ from typing import cast
 import httpx
 import pytest
 
-from pi.chronicler.agent import worker
-from pi.chronicler.agent.harness import AgentHarness, Answer, ReplyHistoryMessage
-from pi.chronicler.agent.settings import AgentSettings
-from pi.chronicler.agent.worker import (
+from chronicler.agent import worker
+from chronicler.agent.harness import AgentHarness, Answer, ReplyHistoryMessage
+from chronicler.agent.settings import AgentSettings
+from chronicler.agent.worker import (
     QuestionJob,
     _failure_diagnostics,
     answer_job,

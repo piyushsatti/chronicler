@@ -7,7 +7,7 @@
  *   CHRONICLER_LIVE_INGEST=1 \
  *   CHRONICLER_LIVE_API_URL=http://127.0.0.1:8080 \
  *   CHRONICLER_LIVE_INGEST_SECRET=local-test-only-ingest-secret \
- *   bun run --filter @pi/discord test:live-ingest
+ *   bun run --filter discord test:live-ingest
  *
  * Evidence level is live HTTP only when this suite runs green; fixture
  * integration tests under api.test.ts do not count as live.

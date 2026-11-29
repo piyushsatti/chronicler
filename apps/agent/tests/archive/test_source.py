@@ -7,9 +7,9 @@ from pathlib import Path
 import httpx
 import pytest
 
-from pi.chronicler.archive.source import ArchiveSource, SnapshotSource
-from pi.chronicler.qa.contracts import PublicDocument
-from pi.chronicler.qa.remote_source import AnonymousGraphqlSource
+from chronicler.archive.source import ArchiveSource, SnapshotSource
+from chronicler.qa.contracts import PublicDocument
+from chronicler.qa.remote_source import AnonymousGraphqlSource
 
 
 class Projection:

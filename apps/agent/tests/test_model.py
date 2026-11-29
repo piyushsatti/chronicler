@@ -3,9 +3,9 @@ import json
 import httpx
 import pytest
 
-from pi.chronicler.agent.budget import ContextBudget, ContextLimitError
-from pi.chronicler.agent.harness import FINISH_TOOL
-from pi.chronicler.agent.model import (
+from chronicler.agent.budget import ContextBudget, ContextLimitError
+from chronicler.agent.harness import FINISH_TOOL
+from chronicler.agent.model import (
     GROUNDED_ANSWER_SCHEMA,
     GROUNDED_RESPONSE_FORMAT,
     LiteLlmChat,

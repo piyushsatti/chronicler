@@ -3,14 +3,14 @@ from pathlib import Path
 
 import pytest
 
-from pi.chronicler.agent.evaluation import (
+from chronicler.agent.evaluation import (
     GoldCase,
     load_cases,
     run_evaluation,
     score_answer,
     summarize,
 )
-from pi.chronicler.agent.harness import Answer, AnswerSource, ReplyHistoryMessage
+from chronicler.agent.harness import Answer, AnswerSource, ReplyHistoryMessage
 
 
 @pytest.mark.parametrize(
@@ -247,7 +247,7 @@ async def test_evaluation_records_operational_failure_instead_of_aborting() -> N
 
 
 def test_latency_is_report_only_unless_explicit_gate_requested() -> None:
-    from pi.chronicler.agent.evaluation import evaluation_passes
+    from chronicler.agent.evaluation import evaluation_passes
 
     summary = {
         "critical_pass": True,

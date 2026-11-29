@@ -5,8 +5,8 @@ from functools import partial
 
 import pytest
 
-from pi.chronicler.agent.budget import ContextBudget
-from pi.chronicler.agent.harness import (
+from chronicler.agent.budget import ContextBudget
+from chronicler.agent.harness import (
     RESEARCH_TOOLS,
     AnswerSource,
     ReadEvidence,
@@ -23,10 +23,10 @@ from pi.chronicler.agent.harness import (
     _warlock_slot_answer_supported,
     _warlock_slot_fact,
 )
-from pi.chronicler.agent.harness import (
+from chronicler.agent.harness import (
     AgentHarness as ResearchHarness,
 )
-from pi.chronicler.agent.model import ModelTurn, ToolCall
+from chronicler.agent.model import ModelTurn, ToolCall
 
 AgentHarness = partial(ResearchHarness, research_rounds=None)
 

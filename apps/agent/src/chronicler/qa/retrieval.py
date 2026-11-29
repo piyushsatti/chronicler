@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from typing import Final
 from urllib.parse import quote, urlsplit
 
-from pi.chronicler.qa.contracts import CanonicalRoute, PublicDocument
+from chronicler.qa.contracts import CanonicalRoute, PublicDocument
 
 RULE_ROUTE_CATEGORIES: Final[frozenset[str | None]] = frozenset({None, "ruling"})
 CODEX_ROUTE_CATEGORIES: Final[frozenset[str]] = frozenset(

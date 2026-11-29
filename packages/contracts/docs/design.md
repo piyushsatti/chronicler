@@ -27,7 +27,7 @@ Do not hand-edit `schema.graphql` for product changes — change the split files
 
 | Consumer        | How                                                         |
 | --------------- | ----------------------------------------------------------- |
-| `apps/web`      | GraphQL codegen / types from `@pi/contracts`                |
+| `apps/web`      | GraphQL codegen / types from `contracts`                |
 | `apps/discord`  | Same package; ingest/auth via OpenAPI paths                 |
 | `apps/api` (Go) | gqlgen + OpenAPI-driven handlers generated from these files |
 
@@ -39,7 +39,7 @@ Local notes: `apps/web/README.md`, `apps/discord/docs/`, `apps/api/README.md`.
 2. Edit the matching `graphql/*.graphql` slice and/or `openapi.yaml`.
 3. Update `field-routing.md` in the same change.
 4. Run `scripts/merge-graphql-schema` (or `bun run export-schema`) and keep `schema.graphql` committed.
-5. Regenerate client/API artifacts (`bun run --filter @pi/contracts build` and the Go generate path).
+5. Regenerate client/API artifacts (`bun run --filter contracts build` and the Go generate path).
 
 Version lives in the URL path (`/v1/...`), not in type or field name suffixes — see [patterns.md](patterns.md).
 

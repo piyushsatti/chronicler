@@ -4,7 +4,7 @@ from tokenizers.models import WordPiece
 from tokenizers.pre_tokenizers import Whitespace
 from tokenizers.processors import TemplateProcessing
 
-from pi.chronicler.archive.chunking import TokenChunker
+from chronicler.archive.chunking import TokenChunker
 
 
 @pytest.fixture

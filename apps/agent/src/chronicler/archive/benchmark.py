@@ -26,12 +26,12 @@ from typing import cast
 import httpx
 from tokenizers import Tokenizer
 
-from pi.chronicler.archive.chunking import TokenChunker
-from pi.chronicler.archive.index import LanceStore, Passage
-from pi.chronicler.archive.settings import embedding_contract
-from pi.chronicler.qa.contracts import PublicDocument
-from pi.chronicler.qa.retrieval import canonical_route_for
-from pi.chronicler.qa.source import projection_digest
+from chronicler.archive.chunking import TokenChunker
+from chronicler.archive.index import LanceStore, Passage
+from chronicler.archive.settings import embedding_contract
+from chronicler.qa.contracts import PublicDocument
+from chronicler.qa.retrieval import canonical_route_for
+from chronicler.qa.source import projection_digest
 
 CORPUS_SHA256 = "0fdd42d437cdb2c1ffd083430b0c7e2549cba94a092d124b966fa3fa203e5449"
 HELDOUT_GOLD_SHA256 = "724946fcb11addb8285f15e2502dd1ba33916a017e3ade0782eb9743e644c9ed"

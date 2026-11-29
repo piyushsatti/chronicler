@@ -5,7 +5,7 @@ from typing import cast
 
 import httpx
 
-from pi.chronicler.archive.chunking import TokenChunker
+from chronicler.archive.chunking import TokenChunker
 
 BGE_EN_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 

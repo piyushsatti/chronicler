@@ -13,4 +13,4 @@
 | `store/`      | Redux (toasts)                              |
 | `styles/`     | Tokens and base CSS                         |
 
-Contracts: `@pi/contracts`. Rules: [`docs/architecture.md`](../docs/architecture.md).
+Contracts: `contracts`. Rules: [`docs/architecture.md`](../docs/architecture.md).

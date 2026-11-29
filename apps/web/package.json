@@ -1,5 +1,5 @@
 {
-  "name": "@pi/web",
+  "name": "web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
   "dependencies": {
     "@base-ui/react": "1.9.0",
     "@js-temporal/polyfill": "0.5.1",
-    "@pi/contracts": "workspace:*",
+    "contracts": "workspace:*",
     "@pi/react-imposition": "github:piyushsatti/imposition#v0.1.0",
     "@reduxjs/toolkit": "^2.12.0",
     "@tanstack/react-query": "^5.60.0",

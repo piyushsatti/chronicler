@@ -5,8 +5,8 @@ import json
 import httpx
 import pytest
 
-from pi.chronicler.qa import remote_source
-from pi.chronicler.qa.remote_source import (
+from chronicler.qa import remote_source
+from chronicler.qa.remote_source import (
     AnonymousGraphqlSource,
     PublicSourceError,
 )

@@ -53,7 +53,7 @@ Commands run from the repository root unless stated otherwise.
 - **Go API:** from `apps/api`, `go test -count=1 ./...` and `go vet ./...`.
 - **Schema and code generation:** from `apps/api`, `env -u DATABASE_URL bash scripts/verify-loop.sh`, plus the gqlgen drift check in [API CI](/.github/workflows/api.yml). It regenerates outputs and runs integration packages against a disposable PostgreSQL, so it needs Docker.
 - **Database and persistence:** from `apps/api`, `env -u DATABASE_URL go test -tags=integration -count=1 ./...`. Tests start their own testcontainers; do not point them at a shared database.
-- **Web and Discord end to end** (CI does not run these): `VITE_API_MODE=mock bun run --filter @pi/web test:e2e` and `bun run --filter @pi/discord test:e2e`. The web journeys use a mock API on port 4173 and do not prove full-stack behavior. If something already listens on 4173, Playwright reuses it unless `CI=1` is set.
+- **Web and Discord end to end** (CI does not run these): `VITE_API_MODE=mock bun run --filter web test:e2e` and `bun run --filter discord test:e2e`. The web journeys use a mock API on port 4173 and do not prove full-stack behavior. If something already listens on 4173, Playwright reuses it unless `CI=1` is set.
 
 ### Tooling reference
 

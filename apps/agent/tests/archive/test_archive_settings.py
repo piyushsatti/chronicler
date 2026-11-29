@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from pi.chronicler.archive.settings import ArchiveSettings
+from chronicler.archive.settings import ArchiveSettings
 
 
 def _settings() -> ArchiveSettings:

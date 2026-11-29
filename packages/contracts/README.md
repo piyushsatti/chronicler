@@ -15,13 +15,13 @@ Design rationale and wire patterns: [`docs/`](docs/) — start at [`docs/README.
 | `field-routing.md` | Old field → GraphQL / REST / DROP map                                              |
 | `codegen.ts`       | GraphQL codegen for TypeScript clients                                             |
 | `src/generated/`   | Generated client types                                                             |
-| `package.json`     | Workspace package `@pi/contracts`                                                  |
+| `package.json`     | Workspace package `contracts`                                                  |
 
 ## Commands
 
 ```bash
 scripts/merge-graphql-schema   # refresh schema.graphql from graphql/
-bun run --filter @pi/contracts build
+bun run --filter contracts build
 ```
 
 The Go API is generated from these files. It is not the source of the contract.

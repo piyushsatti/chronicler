@@ -1,6 +1,6 @@
 import pytest
 
-from pi.chronicler.agent.admission import admit_question
+from chronicler.agent.admission import admit_question
 
 
 @pytest.mark.parametrize(

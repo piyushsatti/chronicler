@@ -66,8 +66,8 @@ function importTarget(specifier, file) {
 }
 function moduleKind(target) {
   if (
-    target === '@pi/contracts' ||
-    target.startsWith('@pi/contracts/') ||
+    target === 'contracts' ||
+    target.startsWith('contracts/') ||
     /(?:^|\/)(?:generated|__generated__)(?:\/|$)/.test(target) ||
     /(?:^|\/)(?:openapi(?:\.gen)?|graphql\.gen|[^/]+\.generated|[^/]+\.gen)(?:\.|$)/.test(
       target,

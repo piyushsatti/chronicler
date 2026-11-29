@@ -1,5 +1,5 @@
 {
-  "name": "@pi/contracts",
+  "name": "contracts",
   "version": "0.1.0",
   "description": "Shared GraphQL schema, generated TypeScript types, and region config for Chronicler clients.",
   "license": "UNLICENSED",

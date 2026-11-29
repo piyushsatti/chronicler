@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
-from pi.chronicler.qa.contracts import DocumentChunk, PublicDocument
+from chronicler.qa.contracts import DocumentChunk, PublicDocument
 
 DEFAULT_MAX_CHARS: Final = 1_800
 DEFAULT_OVERLAP_CHARS: Final = 200

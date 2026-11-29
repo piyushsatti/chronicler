@@ -1,4 +1,4 @@
-# `pi.chronicler.qa`
+# `chronicler.qa`
 
 Shared public-document contracts and helpers used by Archive.
 
@@ -8,4 +8,4 @@ Shared public-document contracts and helpers used by Archive.
 - `source.py` computes the projection digest.
 - `remote_source.py` revalidates bounded document IDs through anonymous GraphQL.
 
-Answering lives in `pi.chronicler.agent`.
+Answering lives in `chronicler.agent`.

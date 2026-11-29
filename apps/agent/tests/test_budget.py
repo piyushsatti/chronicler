@@ -7,7 +7,7 @@ from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import Whitespace
 from transformers import PreTrainedTokenizerFast
 
-from pi.chronicler.agent.budget import ChatTokenizer, ContextBudget, ContextLimitError
+from chronicler.agent.budget import ChatTokenizer, ContextBudget, ContextLimitError
 
 TEMPLATE = """{% for message in messages %}{{ message.role }} {{ message.content or '' }} {% for call in message.tool_calls or [] %}{{ call.function.name }} {{ call.function.arguments.query }} {% endfor %}{% endfor %}{% if tools %} tools {{ tools | tojson }} {% endif %}{% if add_generation_prompt %} assistant {% endif %}"""
 

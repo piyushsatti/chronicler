@@ -86,8 +86,8 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: ['@pi/contracts', '@pi/contracts/**'],
-              message: 'only adapters may import @pi/contracts wire types',
+              group: ['contracts', 'contracts/**'],
+              message: 'only adapters may import contracts wire types',
             },
             {
               group: ['msw', 'msw/**'],
@@ -113,7 +113,7 @@ export default tseslint.config(
       'apps/web/src/mocks/**',
       'apps/web/src/**/*.mocks.ts',
       'apps/web/src/components/**',
-      // Features (non-adapters) keep their own block so @pi/contracts stays banned;
+      // Features (non-adapters) keep their own block so contracts stays banned;
       // adapters must still get the msw/fixtures ban from this block.
       'apps/web/src/features/**',
       '!apps/web/src/features/**/adapters/**',

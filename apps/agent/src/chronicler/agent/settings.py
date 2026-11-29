@@ -5,7 +5,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from pi.chronicler.agent.budget import ChatTokenizer, ContextBudget
+from chronicler.agent.budget import ChatTokenizer, ContextBudget
 
 
 def _required(name: str) -> str:

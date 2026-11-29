@@ -19,7 +19,7 @@ Domains: `member/`, `document/`, `quest/`, `spatial/`, `character/`, `site/`, `n
 
 1. Change the domain `types.graphql` and/or `operations.graphql` (or shared flat files above).
 2. Run `bash scripts/merge-graphql-schema` from the repo root.
-3. Run `bun run --filter @pi/contracts build` (codegen + TypeScript check).
+3. Run `bun run --filter contracts build` (codegen + TypeScript check).
 4. Regenerate Go gqlgen when API resolvers are in scope (`apps/api`).
 
 Do not reintroduce duplicate flat copies such as `member.graphql` at this directory root.

@@ -4,7 +4,7 @@ import hashlib
 import os
 from dataclasses import dataclass
 
-from pi.chronicler.archive.chunking import (
+from chronicler.archive.chunking import (
     DEFAULT_CHUNK_TOKENS,
     DEFAULT_MAX_INPUT_TOKENS,
     DEFAULT_OVERLAP_TOKENS,

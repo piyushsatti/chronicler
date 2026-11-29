@@ -14,8 +14,8 @@ from sqlalchemy import Uuid, bindparam, text
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from sqlalchemy.sql.base import Executable
 
-from pi.chronicler.qa.contracts import PublicDocument
-from pi.chronicler.qa.retrieval import is_eligible_public_document
+from chronicler.qa.contracts import PublicDocument
+from chronicler.qa.retrieval import is_eligible_public_document
 
 PROJECTION_NAME = "public.archive_documents_v1"
 # Keep Archive revalidation on the public adapter's bounded full-document page size.

@@ -14,8 +14,8 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from pi.chronicler.qa.contracts import PublicDocument
-from pi.chronicler.qa.retrieval import is_eligible_public_document
+from chronicler.qa.contracts import PublicDocument
+from chronicler.qa.retrieval import is_eligible_public_document
 
 _FIELDS = """
 id slug kind category status visibility title updatedAt frontmatter effectiveBody

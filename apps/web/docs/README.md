@@ -6,7 +6,7 @@ As-built and design notes for the React SPA.
 
 | Interface                                            | Role                          |
 | ---------------------------------------------------- | ----------------------------- |
-| [graphql-schema](/docs/interfaces/graphql-schema.md) | Consumes `@pi/contracts`      |
+| [graphql-schema](/docs/interfaces/graphql-schema.md) | Consumes `contracts`      |
 | [live-authority](/docs/interfaces/live-authority.md) | Sends JWT identity only       |
 | [scoped-body](/docs/interfaces/scoped-body.md)       | Renders already-scoped bodies |
 | [media-linked](/docs/interfaces/media-linked.md)     | Authoring links, not uploads  |

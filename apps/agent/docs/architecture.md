@@ -11,10 +11,10 @@
 
 | Component           | Package / binary                  | Role                                              |
 | ------------------- | --------------------------------- | ------------------------------------------------- |
-| Answer harness      | `pi.chronicler.agent`             | Admit question, research loop, validate citations |
+| Answer harness      | `chronicler.agent`             | Admit question, research loop, validate citations |
 | Worker process      | `chronicler-agent`                | Claim jobs from API, run harness, POST result     |
-| Archive MCP         | `pi.chronicler.archive` (Phase C) | Index public docs; serve search/read tools        |
-| Shared QA contracts | `pi.chronicler.qa` (Phase C)      | Public document eligibility, chunking helpers     |
+| Archive MCP         | `chronicler.archive` (Phase C) | Index public docs; serve search/read tools        |
+| Shared QA contracts | `chronicler.qa` (Phase C)      | Public document eligibility, chunking helpers     |
 | Inference gateway   | LiteLLM (external)                | Chat + embeddings                                 |
 | Job store           | `apps/api` `internal/agent`       | Persist queued / terminal question rows           |
 
@@ -60,9 +60,9 @@ The answer harness defaults to two research rounds. That cap is a cost control: 
 
 | Path                         | Status                                      |
 | ---------------------------- | ------------------------------------------- |
-| `src/pi/chronicler/agent/`   | Harness + HTTP claim/complete worker        |
-| `src/pi/chronicler/archive/` | MCP server + LanceDB indexer                |
-| `src/pi/chronicler/qa/`      | Contracts, chunking, GraphQL source helpers |
+| `src/chronicler/agent/`   | Harness + HTTP claim/complete worker        |
+| `src/chronicler/archive/` | MCP server + LanceDB indexer                |
+| `src/chronicler/qa/`      | Contracts, chunking, GraphQL source helpers |
 
 ## Related
 

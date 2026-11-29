@@ -7,9 +7,9 @@ import httpx
 import pytest
 import yaml
 
-from pi.chronicler.agent.settings import AgentSettings
-from pi.chronicler.archive.settings import ArchiveSettings
-from pi.chronicler.qa.remote_source import AnonymousGraphqlSource
+from chronicler.agent.settings import AgentSettings
+from chronicler.archive.settings import ArchiveSettings
+from chronicler.qa.remote_source import AnonymousGraphqlSource
 
 
 @pytest.mark.asyncio

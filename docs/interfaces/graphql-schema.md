@@ -32,7 +32,7 @@ The [API contract](/apps/api/docs/graphql-contract.md) explains source/config pu
 
 ## Consumers
 
-Clients use @pi/contracts after controlled regeneration. [Breaking changes](/packages/contracts/docs/product-cutover.md) identify the unsupported old product REST adapters, retired selections and changed scalar/nullability/cursor contracts. Frontend migration remains separate.
+Clients use contracts after controlled regeneration. [Breaking changes](/packages/contracts/docs/product-cutover.md) identify the unsupported old product REST adapters, retired selections and changed scalar/nullability/cursor contracts. Frontend migration remains separate.
 
 ## Related decisions
 
