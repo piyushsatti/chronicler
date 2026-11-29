@@ -6,7 +6,7 @@ These pages describe the approved deployment plan and distinguish it from the wo
 
 ## Owns
 
-- Release admission and execution: staging deploys from a `staging-YYYY.MM.DD.N` tag on the user's self-hosted runner (there is no staging branch); production deploys from a CalVer tag on `main` to one VM behind Cloudflare Tunnel, with DigitalOcean Managed PostgreSQL, and to Vercel ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). Both call one reusable workflow and neither has been verified end to end. The image publication workflow does not deploy or roll back ([release-authority](/docs/systems/operations/release-authority.md), [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)).
+- Release admission and execution: production deploys from a CalVer tag on `main` to one VM behind Cloudflare Tunnel, with DigitalOcean Managed PostgreSQL, and to Vercel ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). It calls one reusable workflow and has not been verified end to end. There is no staging environment. The image publication workflow does not deploy or roll back ([release-authority](/docs/systems/operations/release-authority.md), [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)).
 - Backups and recovery: [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md) requires nightly and pre-deployment pull backups of the production PostgreSQL database to the user's workstation. The production workflow dumps the managed database on the VM before migrations; the workstation copy, the evidence handoff and the restore path are not implemented or verified, and the off-machine copy is not yet decided ([database-backups](/docs/systems/operations/database-backups.md)).
 - The Compose stacks, the production VM and its runner, and secret boundaries ([production-vm](/docs/systems/operations/production-vm.md), [secrets-overview](/docs/systems/operations/secrets-overview.md)).
 
@@ -25,8 +25,8 @@ None. Releases are driven from the repo's own workflows, and no other system cal
 
 ## Depends on
 
-- GitHub Actions, with a self-hosted runner on the staging host and on the production VM.
-- Docker Compose: the local, staging and production stacks.
+- GitHub Actions, with a self-hosted runner on the production VM.
+- Docker Compose: the local and production stacks.
 - Cloudflare Tunnel: the only path to the API; the VM exposes no inbound ports.
 - DigitalOcean: the production droplet and Managed PostgreSQL.
 - Vercel: frontend hosting and API rewrites ([vercel-frontend](/docs/systems/operations/vercel-frontend.md)).
@@ -107,18 +107,18 @@ sequenceDiagram
   end
 ```
 
-The staging site is `chronicler.piyushsatti.com`, with API `chronicler-api.piyushsatti.com` through Cloudflare Tunnel. Production uses `chronicler.smokebombstudios.com` and API `chronicler-prod-api.piyushsatti.com`. The production API, worker and bot are targeted for one VM, published through a `cloudflared` container, with DigitalOcean Managed PostgreSQL ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). Both release workflows exist; neither has been verified end to end.
+Production uses `chronicler.smokebombstudios.com` and API `chronicler-prod-api.piyushsatti.com`. The production API, worker and bot are targeted for one VM, published through a `cloudflared` container, with DigitalOcean Managed PostgreSQL ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). The release workflow exists and has not been verified end to end.
 
 ## Pages
 
 - [release-authority](/docs/systems/operations/release-authority.md): the rules for production releases through GitHub Actions and how far the workflows meet them.
-- [deploy-runbook](/docs/systems/operations/deploy-runbook.md): branch flow, staging and production releases, setup, gaps.
+- [deploy-runbook](/docs/systems/operations/deploy-runbook.md): branch flow, production releases, setup, gaps.
 - [dev-stack](/docs/systems/operations/dev-stack.md): start the local Docker Compose stack and read its receipts.
 - [fresh-db-bootstrap](/docs/systems/operations/fresh-db-bootstrap.md): start the local database and apply migrations and seed data.
 - [production-vm](/docs/systems/operations/production-vm.md): production backend target, host requirements, setup gaps.
 - [vm-disk-hygiene](/docs/systems/operations/vm-disk-hygiene.md): read-only disk diagnostics and maintenance boundaries.
 - [database-backups](/docs/systems/operations/database-backups.md): operations/001 backup policy and the pre-deployment dump.
-- [vercel-frontend](/docs/systems/operations/vercel-frontend.md): production and staging frontend routing.
+- [vercel-frontend](/docs/systems/operations/vercel-frontend.md): production frontend routing.
 - [vercel-promotion](/docs/systems/operations/vercel-promotion.md): Actions-owned production frontend deployment and its gaps.
 - [secrets-overview](/docs/systems/operations/secrets-overview.md): secret boundaries and the user's access configuration.
 - [discord-repair](/docs/systems/operations/discord-repair.md): Discord projection repair.

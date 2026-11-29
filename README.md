@@ -1,62 +1,101 @@
 # Chronicler
 
-Campaign-management software for a West Marches Dungeons & Dragons community: authoritative records on the web, identity and activity from Discord, imported character snapshots from external sheet tools.
+_Campaign records for a West Marches Dungeons & Dragons community._
 
-**Chronicler** is volunteer-maintained and licensed under the [GNU GPL version 2](/LICENSE), the same license as the Linux kernel. JavaScript workspaces are `web`, `discord` and `contracts`; the agent service is the Python package `chronicler.agent`.
+A West Marches game has many players, many game masters and no fixed table, so what happened last week is easy to lose. Chronicler keeps that record. Members sign in with Discord, keep their characters, sign up for quests and write down what happened. The website holds the record; Discord carries the notifications and the chatter.
 
-[**Start here**](/docs/README.md) · [**Systems**](/docs/README.md) · [**Docs index**](/docs/README.md) · [**Contributing**](/CONTRIBUTING.md) · [**Changelog**](/CHANGELOG.md) · [**License**](/LICENSE)
+## Highlights
 
-## Status
+- One Go API holds the record in PostgreSQL and decides who may see and change what, reading roles live on every request.
+- A React web app is where everything gets written.
+- A Discord bot watches the community server and reports activity. Nothing it sees counts as the record.
+- An agent answers questions from the campaign's published documents, and cites them.
+- Character snapshots are imported from D&D Beyond.
+- Production releases run only through GitHub Actions, from a tag on `main`.
 
-This tree is an application **monorepo re-scaffold** (`apps/*`, shared contracts). Not every app has a full local run path yet. What CI and `scripts/verify` enforce today is the best signal for “implemented”; see each `apps/*/README.md`.
+## Installation
 
-## Develop
-
-**Prerequisites:** [Bun](https://bun.sh) 1.3.14 (see `packageManager` in `package.json`), [Go](https://go.dev) 1.26+, and [uv](https://docs.astral.sh/uv/) for the agent service.
-
-```bash
-scripts/setup    # once: JS workspaces + Python dev tools
-scripts/verify   # lint, format, typecheck, tests, pre-commit
-cd apps/api && go test ./...
-```
-
-Equivalent: `bun run verify` after setup. Tooling and hooks: [CONTRIBUTING.md](/CONTRIBUTING.md).
-
-### Monorepo layout
-
-| Path                 | Role                                                                    |
-| -------------------- | ----------------------------------------------------------------------- |
-| `apps/api`           | Go GraphQL + REST API and worker                                        |
-| `apps/web`           | React SPA (`web`)                                                       |
-| `apps/discord`       | discord.js sensor and mention agent (`discord`)                         |
-| `apps/agent`         | Server-side agent (`chronicler.agent`) for Discord and future callers   |
-| `packages/contracts` | GraphQL SDL (`graphql/`), OpenAPI, field routing (`contracts`)          |
-| `scripts/`           | `setup`, `verify`, automation                                           |
-| `docs/`              | Product intent + as-built documentation ([start here](/docs/README.md)) |
-
-### Contracts
-
-Source SDL is `packages/contracts/graphql/*.graphql`. `schema.graphql` is the merged file for web codegen. REST lives in `openapi.yaml`.
+You need [Bun](https://bun.sh) 1.3.14, [Go](https://go.dev) 1.26 or newer, [uv](https://docs.astral.sh/uv/) for the agent, and Docker for the local database.
 
 ```bash
-bun run export-schema   # merge graphql/ → schema.graphql
-bun run check-schema    # fail if merged schema drifted
+scripts/setup
+scripts/verify
 ```
 
-## Run the product (local)
+`scripts/setup` installs the JavaScript workspaces and the Python tools once. `scripts/verify` runs lint, formatting, type checks, tests and the pre-commit hooks; `bun run verify` does the same.
 
-End-to-end run commands will live in `scripts/` and app READMEs as each surface is wired. Until then, use per-app dev entrypoints documented under `apps/discord` (the first app covered by root `bun run test`).
+Run the API against a local database:
 
-## Get help
+```bash
+docker compose -f deploy/compose.yaml up -d postgres
+cd apps/api && go run ./cmd/api
+```
 
-- **Bugs and features:** [GitHub Issues](https://github.com/piyushsatti/chronicler/issues)
-- **Architecture:** [Systems map](/docs/README.md)
-- **Automated agents:** [AGENTS.md](/AGENTS.md)
+## Documentation
+
+- [docs/README.md](/docs/README.md): how the docs are laid out, and one page per system.
+- The [wiki](https://github.com/piyushsatti/chronicler/wiki): an overview with architecture diagrams. The repository's docs win when the two disagree.
+
+The repository is a monorepo:
+
+| Path                 | What it is                                               |
+| -------------------- | -------------------------------------------------------- |
+| `apps/api`           | Go GraphQL and REST API, with the background worker      |
+| `apps/web`           | React web app (`web`)                                    |
+| `apps/discord`       | discord.js bot (`discord`)                               |
+| `apps/agent`         | Python question-answering agent (`chronicler.agent`)     |
+| `packages/contracts` | GraphQL schema, OpenAPI and field routing (`contracts`)  |
+| `deploy/`            | Compose stacks and runner hooks for releases             |
+| `scripts/`           | `setup`, `verify`, `dev-stack` and other tooling         |
+| `docs/`              | Requirements, decisions, interfaces and the system pages |
+
+## Features
+
+### One GraphQL schema, checked for drift
+
+The schema is written in `packages/contracts/graphql/*.graphql` and merged into `schema.graphql`, which the web app generates its types from. CI fails if the merged file is stale; `check-schema` also checks the schema conventions.
+
+```console
+$ bun run check-schema
+wrote packages/contracts/schema.graphql from 18 validated SDL sources
+check-schema-conventions OK — stringClosedSetFields=45 nonListResultPagedFields=38
+```
+
+See [contracts](/docs/systems/api/contracts/README.md).
+
+### Docs that check themselves
+
+Every repository link in the docs must reach a real page, and decisions and requirements must follow their templates.
+
+```console
+$ python3 scripts/docs-lint.py
+docs-lint: ok
+```
+
+See [CONTRIBUTING.md](/CONTRIBUTING.md).
 
 ## Contributing
 
-We welcome changes that match current scaffold scope. Read [CONTRIBUTING.md](/CONTRIBUTING.md) before opening a pull request.
+Read [CONTRIBUTING.md](/CONTRIBUTING.md) before opening a pull request. Bugs and feature requests go to [GitHub Issues](https://github.com/piyushsatti/chronicler/issues). Automated agents also read [AGENTS.md](/AGENTS.md).
+
+## FAQ
+
+### Why is Discord not the source of truth?
+
+Authoring happens on the website so there is one place to correct a record. The bot only observes, and the API sends its own announcements to Discord.
+
+### Does the bot or the agent touch the database?
+
+No. The bot posts to the API's ingest routes. The agent claims questions over HTTP, and its Archive reads only a narrow view of public document ids.
+
+### Where are the design decisions?
+
+In [docs/decisions](/docs/decisions/README.md), one file per decision.
+
+## Acknowledgements
+
+Chronicler is built on [gqlgen](https://gqlgen.com), [pgx](https://github.com/jackc/pgx), [goose](https://github.com/pressly/goose), [sqlc](https://sqlc.dev), [React](https://react.dev), [Vite](https://vite.dev), [TanStack Query](https://tanstack.com/query), [discord.js](https://discord.js.org), [LanceDB](https://lancedb.com) and [LiteLLM](https://www.litellm.ai).
 
 ## License
 
-Chronicler is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License version 2](/LICENSE). Copyright (C) 2026 PI.
+Chronicler is volunteer-maintained free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License version 2](/LICENSE). Copyright (C) 2026 PI.

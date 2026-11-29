@@ -14,7 +14,7 @@ Traffic reaches the API only through Cloudflare. `chronicler-cloudflared` dials 
 - Outbound access to GitHub, Docker Hub (the `cloudflared` and PostgreSQL client images), the managed database, and Cloudflare on port 7844 over TCP and UDP ([tunnel firewall guide](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-with-firewall/)).
 - Disk for locally built images and for the pre-deployment dumps in `~/backups/chronicler-production`. Nothing prunes either; see [VM disk maintenance](/docs/systems/operations/vm-disk-hygiene.md).
 
-Live VM identity, size, operating system, runner registration, tunnel, DNS, and installed services have not been verified. Establish them through the approved operational process before the first release, and do not infer them from old notes. Deploy workflows build both images on the VM as staging does; whether 2 GB is enough for those builds is unmeasured.
+Live VM identity, size, operating system, runner registration, tunnel, DNS, and installed services have not been verified. Establish them through the approved operational process before the first release, and do not infer them from old notes. The deploy workflow builds both images on the VM; whether 2 GB is enough for those builds is unmeasured.
 
 Production credentials reach only the protected Actions job that performs the change. `PLATFORM_OWNER_DISCORD_ID` is a GitHub secret. Keep its value out of repository files and logs. Do not deploy by copying files, transferring images, or running release commands over workstation SSH.
 

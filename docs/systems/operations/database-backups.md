@@ -14,7 +14,7 @@ This is one copy on the same VM that runs the application. It does not meet oper
 
 Do not treat a non-empty dump, old transcript, or scheduled job as proof of a usable backup. The workflow admits only the dump it just took; it does not yet check current off-machine provenance. Before it can satisfy R3 of the release contract, it must receive current backup provenance and restore-point evidence and stop if that evidence is missing or stale.
 
-Staging keeps a Compose-managed PostgreSQL. Its dump uses the same script without `-u` and writes `~/backups/chronicler-staging`.
+A local rehearsal with the `local-db` profile dumps with the same script without `-u`.
 
 ## Backup and restore evidence
 

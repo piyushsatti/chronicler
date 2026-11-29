@@ -7,7 +7,7 @@ The React single-page app members use in the browser. It is a static Vite build 
 - Fetching, caching and rendering in the browser: the validation ladder from transport to adapter to hook to page, and the error taxonomy ([architecture](/docs/systems/web/architecture.md)).
 - The design system and UI conventions ([design-system](/docs/systems/web/design-system.md), [ui-conventions](/docs/systems/web/ui-conventions.md)).
 - Map authoring in the browser ([map-authoring](/docs/systems/web/map-authoring.md)).
-- Frontend API routing: [`apps/web/vercel.json`](/apps/web/vercel.json) holds production routing to `chronicler-prod-api.piyushsatti.com` (a Cloudflare Tunnel hostname) and [`apps/web/vercel.staging.json`](/apps/web/vercel.staging.json) holds staging routing to `chronicler-api.piyushsatti.com`. Each release workflow selects its own file and fails if the build contains the other environment's origin; do not reuse production routing unchanged for staging. The release path itself is in [vercel-frontend](/docs/systems/operations/vercel-frontend.md).
+- Frontend API routing: [`apps/web/vercel.json`](/apps/web/vercel.json) holds production routing to `chronicler-prod-api.piyushsatti.com` (a Cloudflare Tunnel hostname). The release workflow fails if the build output lacks that origin. The release path itself is in [vercel-frontend](/docs/systems/operations/vercel-frontend.md).
 
 ## Carries
 

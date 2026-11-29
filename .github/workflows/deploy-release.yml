@@ -1,10 +1,9 @@
 name: deploy-release
 
-# Reusable release pipeline behind deploy-staging.yml and deploy-production.yml
-# (decision operations/002: releases run only through GitHub Actions; decision operations/003: one pipeline, two
-# environments). Callers own what differs: trigger, tag rule, runner, constants
-# and which optional Compose pieces run. This file owns the steps, so staging
-# and production cannot drift apart.
+# Reusable release pipeline behind deploy-production.yml (decision operations/002:
+# releases run only through GitHub Actions; decision operations/003: one VM behind
+# Cloudflare Tunnel). The caller owns the trigger, tag rule, runner, constants
+# and which optional Compose pieces run; this file owns the steps.
 #
 # Jobs: admit (tag rule; production also needs the tag on main), backend
 # (Docker Compose on the environment's self-hosted runner), frontend (Vercel).
@@ -43,7 +42,7 @@ on:
   workflow_call:
     inputs:
       environment:
-        description: GitHub environment holding the secrets (staging or production)
+        description: GitHub environment holding the secrets
         type: string
         required: true
       runner_labels:
@@ -72,10 +71,6 @@ on:
         required: true
       api_domain:
         description: Public API hostname the health check and the Vercel build must use
-        type: string
-        required: true
-      other_api_domain:
-        description: The other environment's API hostname; the Vercel build must not contain it
         type: string
         required: true
       cors_origins:
@@ -384,7 +379,6 @@ jobs:
     env:
       ENVIRONMENT: ${{ inputs.environment }}
       API_DOMAIN: ${{ inputs.api_domain }}
-      OTHER_API_DOMAIN: ${{ inputs.other_api_domain }}
       VERCEL_CONFIG: ${{ inputs.vercel_config }}
     steps:
       - name: Validate credentials
@@ -425,10 +419,6 @@ jobs:
           set -euo pipefail
           if ! grep -rqF "$API_DOMAIN" .vercel/output/config.json; then
             echo "$ENVIRONMENT API origin missing from build output" >&2
-            exit 1
-          fi
-          if grep -rqF "$OTHER_API_DOMAIN" .vercel/output/config.json; then
-            echo "Other environment's API origin found in $ENVIRONMENT build output" >&2
             exit 1
           fi
       - name: Deploy

@@ -8,4 +8,4 @@ Not implemented: the workflow does not verify the deployed revision or API behav
 
 Provider project settings and automatic production-domain assignment have not been checked. Do not infer a successful promotion from a Vercel build or a `Ready` status. Stop when release admission, identity checks, or provider access fail.
 
-Staging promotes to `chronicler.piyushsatti.com` from its own tag through the same shared job, using staging API routing to `chronicler-api.piyushsatti.com`. See [frontend routing](/docs/systems/operations/vercel-frontend.md), the [release interface](/docs/systems/operations/release-authority.md), and the [deployment runbook](/docs/systems/operations/deploy-runbook.md).
+See [frontend routing](/docs/systems/operations/vercel-frontend.md), the [release interface](/docs/systems/operations/release-authority.md), and the [deployment runbook](/docs/systems/operations/deploy-runbook.md).

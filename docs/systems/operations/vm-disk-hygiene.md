@@ -1,6 +1,6 @@
 # VM disk maintenance
 
-This page describes read-only diagnostics for the planned production VM and for the staging host's release directories. No host measurements or maintenance settings were verified during this documentation update.
+This page describes read-only diagnostics for the planned production VM. No host measurements or maintenance settings were verified during this documentation update.
 
 With separately authorized read access, inspect disk use and Docker state:
 
@@ -17,6 +17,6 @@ After public health succeeds, `deploy-release` removes old `chronicler-api` and 
 
 One `pg_dump` file per deployment still accumulates in `~/backups/chronicler-production`. The workflow leaves dumps untouched until the off-machine copy decision in [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md) is implemented.
 
-Never use `docker system prune --volumes` or remove database directories as routine cleanup. Production has no database volume, but staging does.
+Never use `docker system prune --volumes` or remove database directories as routine cleanup. Production has no database volume, but a local rehearsal with the `local-db` profile does.
 
 Production release and rollback remain GitHub Actions operations. Host maintenance that restarts services needs a separate reviewed scope and must not become a deployment fallback. See the [VM target](/docs/systems/operations/production-vm.md) and [release runbook](/docs/systems/operations/deploy-runbook.md).

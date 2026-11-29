@@ -28,11 +28,11 @@ Product areas (quests, characters, documents, maps, identity and the rest) are m
 
 ## Shape of the product
 
-- **Authoring is website-first.** Discord is a notification surface and activity sensor. Nothing the bot observes is authoritative.
-- **One API, one web app, one bot, one scheduler, one database.** No service mesh; no queue broker by default.
-- **Agent Q&A is HTTP-first.** Discord submits and polls the API; `apps/agent` claims and completes jobs. Archive + LiteLLM sit beside the API — still no RabbitMQ on this path.
-- **Access control is the hardest product problem**, not the infrastructure.
-- **Boundaries live in [interfaces](/docs/interfaces/README.md).**
+- Authoring happens on the website. Discord is a notification surface and an activity sensor, and nothing the bot observes is authoritative.
+- There is one API, one web app, one bot, one scheduler and one database. There is no service mesh and, by default, no queue broker.
+- Agent questions go over HTTP. Discord submits and polls the API, and `apps/agent` claims and completes the jobs. The Archive and LiteLLM sit beside the API; this path has no RabbitMQ either.
+- Access control is the hardest product problem; the infrastructure is simple by comparison.
+- The rules at each system boundary are in [interfaces](/docs/interfaces/README.md).
 
 ## Dependency direction
 

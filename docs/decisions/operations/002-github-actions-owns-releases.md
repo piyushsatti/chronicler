@@ -32,7 +32,7 @@ One control plane means one release authority, with admission and provenance app
 ## Consequences
 
 - Historical workstation release instructions are superseded. A workflow's existence or successful image publication does not establish release conformance. Runbooks must distinguish implemented controls from target obligations; missing controls block release admission.
-- Enforced by: not fully enforced. `deploy-staging` and `deploy-production` call `deploy-release` for releases. Protection, restore-point, coordinated verification, credential and receipt gaps are recorded in [actions-releases](/docs/systems/operations/release-authority.md).
+- Enforced by: not fully enforced. `deploy-production` calls `deploy-release` for releases. Protection, restore-point, coordinated verification, credential and receipt gaps are recorded in [actions-releases](/docs/systems/operations/release-authority.md).
 - Reopen if: Actions cannot provide an auditable protected control plane at acceptable cost and a named replacement is proposed.
 - Reopen if: a provider or regulatory constraint prevents access to a required production surface; the replacement must preserve one release authority.
 - Reopen if: a native platform reconciler becomes the sole deployment authority, with Actions submitting desired state.

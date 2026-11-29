@@ -10,7 +10,8 @@ Checks:
   a non-empty Basis
 - Need files: NED-NNN.md, title, sections
 - Interface required sections
-- No file:line evidence; no wiki / epic working-file cites
+- No file:line evidence; no epic working-file cites; wiki URLs only in
+  AGENTS.md and README.md
 
 Exit 0 if clean, 1 if findings.
 """
@@ -59,6 +60,8 @@ FORBIDDEN = [
     (re.compile(r"\bepic-\d+[A-Za-z0-9_-]*\.md\b"), "epic working file"),
 ]
 CONTRIBUTING_SKIP = {"wiki URL", "epic working file"}
+# The root pages may point readers at the wiki overview; docs/ may not.
+WIKI_ALLOWED = {"AGENTS.md", "README.md"}
 
 INTERFACE_REQUIRED = [
     "## What passes",
@@ -243,6 +246,8 @@ def check_links_and_patterns(findings: list[str]) -> None:
         for rx, label in FORBIDDEN:
             if rx.search(text):
                 if path.name == "CONTRIBUTING.md" and label in CONTRIBUTING_SKIP:
+                    continue
+                if label == "wiki URL" and str(rel) in WIKI_ALLOWED:
                     continue
                 findings.append(f"{rel}: forbidden pattern ({label})")
 
