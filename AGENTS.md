@@ -12,7 +12,7 @@ Campaign-management monorepo: Go GraphQL/REST API (`apps/api`), React web, disco
 
 ## Architecture authority
 
-We do **not** use GitHub’s wiki feature. Product architecture and accepted decisions live **in this repository**:
+The [GitHub wiki](https://github.com/piyushsatti/chronicler/wiki) is a reader's overview with architecture diagrams copied from the system pages; it is not authority. When a system page's diagrams change, update the matching wiki page in a separate wiki push. Product architecture and accepted decisions live **in this repository**:
 
 - **Intent:** [docs/README.md](/docs/README.md), [docs/interfaces/](/docs/interfaces/README.md), [docs/decisions/](/docs/decisions/README.md), [docs/ontology/](/docs/ontology/nouns-and-verbs.md), [docs/requirements/](/docs/requirements/README.md).
 - **As-implemented:** [docs/systems/](/docs/README.md#systems-and-their-code) (one folder per system), `packages/contracts/`.

@@ -98,7 +98,7 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 3. **Interfaces** live at `docs/interfaces/<from>--<to>.md`, one per link between two systems that exists. Required sections: What passes, Rules both sides follow, Transport, Carries. Each rule says what enforces it, or says it is **not enforced**.
 4. **Decisions are short.** Target ≤60 lines, hard cap 100. One file per decision at `docs/decisions/<shared|system>/NNN-<slug>.md`, on the [decision template](/docs/templates/decision.md): front matter `first-taken` and `last-updated`, then Context, Decision, Reasoning, Options turned down, Consequences. A changed decision is rewritten in place; its number and `first-taken` date never change, and a deleted number is never reused. No DDL, inventories, tutorials, or requirement tables inside a decision.
 5. **Evidence uses durable anchors.** Symbol names, test names, schema fields, CI job names. No `file:line`, no commit hashes in living docs.
-6. **Doc links stay inside this git root.** No wiki URLs or `epic-*.md` working files as authority. (Host paths in runbooks like `/opt/…` are fine in prose; they are not doc links.)
+6. **Doc links stay inside this git root.** No wiki URLs or `epic-*.md` working files as authority; only `AGENTS.md` and `README.md` may link the wiki overview. (Host paths in runbooks like `/opt/…` are fine in prose; they are not doc links.)
 7. **One canonical page per topic.**
 
 ### Stages (architecture and epics)
@@ -119,7 +119,7 @@ Templates (frozen): [docs/templates/](/docs/templates/README.md). Index: [docs/R
 
 ## Releases and changelog
 
-`main` is the trunk. Open a pull request for every change; it lands as a squash merge after the `go`, `web`, `discord`, `agent`, and `tooling` checks pass. Staging releases use `staging-YYYY.MM.DD.N` tags and production releases use `YYYY.MM.DD[.N]` tags on `main` ([deploy runbook](/docs/systems/operations/deploy-runbook.md)).
+`main` is the trunk. Open a pull request for every change; it lands as a squash merge after the `go`, `web`, `discord`, `agent`, and `tooling` checks pass. Production releases use `YYYY.MM.DD[.N]` tags on `main` ([deploy runbook](/docs/systems/operations/deploy-runbook.md)).
 
 User-visible changes belong in [CHANGELOG.md](/CHANGELOG.md) under `[Unreleased]` until a version is cut. Release tagging and production promotion follow GitHub Actions only ([operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)).
 

@@ -1,13 +1,13 @@
 ---
 first-taken: 2026-10-31
-last-updated: 2026-10-31
+last-updated: 2026-11-29
 ---
 
 # 003: Production runs on one VM behind Cloudflare Tunnel with DigitalOcean Managed PostgreSQL
 
 ## Context
 
-The documented production target was one DigitalOcean droplet running the whole stack behind Caddy, with its own PostgreSQL and open ports 80 and 443. The user chose a smaller footprint: one VM (2 vCPU, 2 GB) with no inbound ports and a hosted database. Staging already runs on the user's machine behind a host-level tunnel, and two release stacks would drift. Interface: [actions-releases](/docs/systems/operations/release-authority.md).
+The documented production target was one DigitalOcean droplet running the whole stack behind Caddy, with its own PostgreSQL and open ports 80 and 443. The user chose a smaller footprint: one VM (2 vCPU, 2 GB) with no inbound ports and a hosted database. Interface: [actions-releases](/docs/systems/operations/release-authority.md).
 
 ## Decision
 
@@ -15,16 +15,14 @@ Patterns: **Gateway Offloading** (TLS and request filtering move to Cloudflare's
 
 - **Production runs on one VM,** deployed only by GitHub Actions on a self-hosted runner. This supersedes the DigitalOcean droplet target.
 - **Request path:** browser, `chronicler.smokebombstudios.com` (Vercel), Vercel rewrite, `chronicler-prod-api.piyushsatti.com`, Cloudflare Tunnel, a `cloudflared` container in the same Compose stack, `chronicler-api:8080`. The VM has no inbound ports; Cloudflare provides HTTPS.
-- **Production database is DigitalOcean Managed PostgreSQL,** reached through one `DATABASE_URL` secret (TLS). Staging and development keep the Compose PostgreSQL. (On 2026-11-21 production moved to a DigitalOcean droplet and DigitalOcean Managed PostgreSQL; the tunnel and Vercel are unchanged.)
-- **One Compose file, one release workflow.** `deploy/compose.production.yaml` serves staging and production: PostgreSQL is the `local-db` profile (staging) and `cloudflared` is the `tunnel` profile (production). `deploy-release.yml` holds the release steps; `deploy-staging.yml` and `deploy-production.yml` supply their own trigger, tag rule, runner, environment and constants. This moves toward one surface.
+- **Production database is DigitalOcean Managed PostgreSQL,** reached through one `DATABASE_URL` secret (TLS). Local rehearsals keep the Compose PostgreSQL. (On 2026-11-21 production moved to a DigitalOcean droplet and DigitalOcean Managed PostgreSQL; the tunnel and Vercel are unchanged.)
+- **One Compose file, one release workflow.** `deploy/compose.production.yaml` is the release stack: PostgreSQL is the `local-db` profile (local rehearsal) and `cloudflared` is the `tunnel` profile (production). `deploy-release.yml` holds the release steps; `deploy-production.yml` supplies the trigger, tag rule, runner, environment and constants. There is no staging environment. This moves toward one surface.
 - **Caddy is retired.** The public block on `/v1/ingest/*` becomes a Cloudflare WAF custom rule on the API hostname, configured outside the repository. Only the Discord bot calls ingest, over the container network, with the ingest secret.
 - **Restore point:** before `migrate`, the workflow runs `pg_dump -Fc` of the hosted database's `public` schema (all Chronicler objects; the provider's own schemas excluded, the user's decision of 2026-10-31) in a pinned PostgreSQL 17 client container and writes it on the VM ([operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md)). The off-machine copy that decision requires is **still an open decision for the user.**
 
-**Divergence, justified:** staging keeps its host-level `cloudflared` and leaves the `tunnel` profile off. The user set up that tunnel, and moving it into Compose needs a new token held by the user. Both reach `chronicler-api:8080`; only the connector's owner differs.
-
 ## Reasoning
 
-The user chose the VM, the tunnel and the hosted database as a smaller footprint. The droplet option opens ports 80 and 443 and adds database operations. One Compose file and one workflow keep staging and production from drifting.
+The user chose the VM, the tunnel and the hosted database as a smaller footprint. The droplet option opens ports 80 and 443 and adds database operations. One Compose file and one workflow keep a single release path.
 
 ## Options turned down
 

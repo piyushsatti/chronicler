@@ -29,7 +29,7 @@ Every production deployment, promotion and rollback uses one admitted GitHub Act
 
 ## Workflows
 
-Releases run from tags: `deploy-staging` and `deploy-production` call the reusable `deploy-release` workflow, which builds the images on the target runner. There is no promote or rollback dispatch to recommend yet. Third-party actions in the release workflows are pinned to commit SHAs. Production credential exchange remains enforcement work.
+Releases run from tags: `deploy-production` calls the reusable `deploy-release` workflow, which builds the images on the target runner. There is no promote or rollback dispatch to recommend yet. Third-party actions in the release workflows are pinned to commit SHAs. Production credential exchange remains enforcement work.
 
 The release Compose file declares the API with its worker, the bot, and optional PostgreSQL and `cloudflared` services chosen by profile ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)); the agent is not part of it. Declarations do not prove deployed identity. Operational preparation and open controls: [deploy-runbook](/docs/systems/operations/deploy-runbook.md).
 

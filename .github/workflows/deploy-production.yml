@@ -3,7 +3,7 @@ name: deploy-production
 # Production release: push a CalVer tag such as `2026.10.31` or `2026.10.31.2`
 # on a commit that is on `main` (decision operations/002: releases run only through GitHub Actions;
 # decision operations/003: one VM, Cloudflare Tunnel, DigitalOcean Managed PostgreSQL). The steps live in
-# deploy-release.yml, shared with staging. The backend deploys to the
+# deploy-release.yml. The backend deploys to the
 # production VM's self-hosted runner with Docker Compose, using the hosted
 # database in DATABASE_URL and the Cloudflare Tunnel container; the frontend
 # deploys to the Vercel production project. Required environment values: see
@@ -38,7 +38,6 @@ jobs:
       project: chronicler-production
       api_port: '8080'
       api_domain: chronicler-prod-api.piyushsatti.com
-      other_api_domain: chronicler-api.piyushsatti.com
       cors_origins: https://chronicler.smokebombstudios.com
       discord_redirect_uri: https://chronicler.smokebombstudios.com/auth/callback
       local_database: false

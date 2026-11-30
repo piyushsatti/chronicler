@@ -27,6 +27,6 @@ Goose is SQL-first and matches the "migrations are the schema" rule with less ce
 
 ## Consequences
 
-- Compose runs `api` and `worker`. Staging and production run both. Agent routes enqueue work for `apps/agent` over HTTP claim/complete ([api/014](/docs/decisions/api/014-agent-worker-http-claim.md)); there is no RabbitMQ.
+- Compose runs `api` and `worker`. Production runs both. Agent routes enqueue work for `apps/agent` over HTTP claim/complete ([api/014](/docs/decisions/api/014-agent-worker-http-claim.md)); there is no RabbitMQ.
 - Enforced by: Compose and CI must start both binaries; migrations apply in CI before tests.
 - Reopen if: a second job store is introduced, or agent answering moves into the API process.

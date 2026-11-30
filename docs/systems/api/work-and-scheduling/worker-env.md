@@ -29,7 +29,7 @@ Local stack: [deploy/compose.yaml](/deploy/compose.yaml).
 | `worker`  | `DISCORD_BOT_TOKEN` | Discord REST announce (or dry-run)                                                                                                                               |
 | `discord` | `BOT_DISCORD_TOKEN` | Gateway sensor; opt-in agent replies; posts to `/v1/ingest/*`. Does not announce quests ([shared/001](/docs/decisions/shared/001-discord-announce-ownership.md)) |
 
-Staging E2E against a live channel needs a real worker token + channel id and `DISCORD_DELIVERY_DRY_RUN` unset/false. No live Discord test runs in CI (httptest mocks).
+An end-to-end run against a live channel needs a real worker token + channel id and `DISCORD_DELIVERY_DRY_RUN` unset/false. No live Discord test runs in CI (httptest mocks).
 
 ## Integration tests
 
