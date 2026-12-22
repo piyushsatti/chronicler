@@ -375,7 +375,8 @@ jobs:
           echo "PREV_DISCORD_IMAGE=$prev_bot" >> "$GITHUB_ENV"
           echo "Rollback target: api=${prev_api:-none} discord=${prev_bot:-none}"
       # `rehearse` fails here before anything is stopped. `switch` runs once: when Supabase
-      # is already live, this step does nothing. If it cannot tell, it fails here too.
+      # is already live, this step does nothing. If it cannot tell, or the app still runs on
+      # the old database, it fails here too.
       - name: Copy the database to Supabase
         if: ${{ inputs.database_move != 'none' }}
         env:
@@ -384,7 +385,16 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$DATABASE_MOVE" == switch ]]; then
-            state="$(scripts/move-db state)"
+            # Which database the app runs on decides whether the mark can be believed.
+            api="$(docker ps -aq --filter "label=com.docker.compose.project=$PROJECT" \
+              --filter label=com.docker.compose.service=chronicler-api \
+              --filter label=com.docker.compose.oneoff=False | head -n1)"
+            running=""
+            if [[ -n "$api" ]]; then
+              running="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$api" |
+                sed -n 's/^DATABASE_URL=//p')"
+            fi
+            state="$(RUNNING_DATABASE_URL="$running" scripts/move-db state)"
             if [[ "$state" == live ]]; then
               echo "Supabase is already the live database; nothing to copy."
               exit 0
@@ -487,7 +497,7 @@ jobs:
           if [[ "${MOVE_STARTED:-}" == 1 ]]; then
             # The old database was not changed, so the previous stack goes back to it.
             overrides+=("DATABASE_URL=$CURRENT_DATABASE_URL")
-            scripts/move-db undo || echo "Could not unmark Supabase; the next switch will refuse to copy." >&2
+            scripts/move-db undo || echo "Could not unmark Supabase; the next switch will stop until that is done." >&2
           fi
           if [[ -n "${PREV_API_IMAGE:-}" ]]; then
             services+=(chronicler-api)

@@ -1,6 +1,6 @@
 # Moving the production database to Supabase
 
-A temporary page. It is deleted, with `scripts/move-db` and the `database_move` input, once production has run on Supabase for a while.
+A temporary page. It is deleted, with `scripts/move-db` and the `database_move` input, once production runs on Supabase and the old database is gone.
 
 The move is a release like any other: GitHub Actions does it, from a tag ([operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)). The `database_move` input of [`deploy-release.yml`](/.github/workflows/deploy-release.yml) says how far it goes, and [`scripts/move-db`](/scripts/move-db) does the copying.
 
@@ -31,10 +31,14 @@ Set up the [nightly pull](/docs/systems/operations/database-backups.md#nightly-p
 
 Set `database_move: switch` in [`deploy-production.yml`](/.github/workflows/deploy-production.yml) and release. The site is down from the stop until the new containers are healthy. The release then takes its usual restore point, from Supabase.
 
-If anything fails before the end of `backend`, the rollback step starts the previous images on `DATABASE_URL` again and removes the mark. The old database was only read, so nothing is lost.
+If anything fails before the end of `backend`, the rollback step starts the previous images on `DATABASE_URL` again and removes the mark. The old database was only read. Anything written on Supabase in the moments between the start and the failed check stays behind there, so keep people off the site until the release is done.
 
 A release that cannot reach Supabase stops before it stops the app. It never takes an unreachable live database for one that still needs a copy.
 
-## Going back later
+If the rollback could not remove the mark, the next `switch` or `rehearse` stops with "marked live" and changes nothing. The app is on the old database and Supabase holds an older copy. Check that nothing on Supabase is needed, then remove the mark in Supabase's SQL editor with `COMMENT ON SCHEMA public IS NULL;` and release again.
 
-Set `database_move` back to `none` and release: production runs on `DATABASE_URL` again. **Anything written since the switch stays in Supabase only.** To keep it, dump Supabase and restore it into the old database first. A later switch refuses to copy over the marked database until someone removes the mark with `scripts/move-db undo`.
+## The old database
+
+Take the backup that is kept once the switch is healthy: run `scripts/backup-nightly` against the old database, with a folder of its own, because the nightly folder keeps only the newest 14. Nothing writes to the old database by then. When that backup has restored and its totals match, the old database can be deleted; there is no going back to it afterwards. Later releases do not connect to it, but the secret `DATABASE_URL` must stay until this page is removed.
+
+Until it is deleted, setting `database_move` to `none` and releasing puts production back on `DATABASE_URL`. **Anything written since the switch stays in Supabase only.** A later `switch` then stops at the mark, as above, so it never picks one of the two by itself.

@@ -184,6 +184,26 @@ class DatabaseScriptsTest(unittest.TestCase):
             assert self.move("undo").returncode == 0
             assert self.move("rehearse", folder).returncode == 0
 
+    def test_a_leftover_live_mark_is_not_taken_for_a_finished_move(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            assert self.move("switch", folder).returncode == 0
+        # The app went back to the current database, but the mark could not be removed.
+        leftover = self.move("state", RUNNING_DATABASE_URL=self.source.url)
+        assert leftover.returncode != 0, leftover.stdout
+        assert "still runs on the current database" in leftover.stderr
+        assert ENCODED not in leftover.stderr
+        # The app runs on the next database: done, also after a password change.
+        for url in (self.target.url, self.target.url.replace(ENCODED, "older")):
+            done = self.move("state", RUNNING_DATABASE_URL=url)
+            assert done.stdout.strip() == "live", done.stderr
+
+    def test_never_copies_a_database_onto_itself(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            same = self.move("rehearse", folder, NEXT_DATABASE_URL=self.source.url)
+            assert same.returncode != 0
+            assert "same database" in same.stderr
+        assert self.source.sql("SELECT count(*) FROM members") == "40"
+
 
 if __name__ == "__main__":
     unittest.main()
