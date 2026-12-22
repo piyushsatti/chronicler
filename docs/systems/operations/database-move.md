@@ -23,6 +23,10 @@ Release as usual. The step "Copy the database to Supabase" prints the number of 
 
 The copy is private: `restore-db` recreates the `public` schema, so `anon` and `authenticated` can read nothing in it.
 
+## Nightly backup
+
+Set up the [nightly pull](/docs/systems/operations/database-backups.md#nightly-pull) against Supabase after the first rehearsal, and run it once by hand. The read-only role is created in Supabase, because a dump does not carry roles. Its user name at the pooler is `chronicler_backup.<project>`. Until the switch it pulls the rehearsal copy, which proves the path; from the switch on, the same timer pulls production with nothing to change.
+
 ## Switch
 
 Set `database_move: switch` in [`deploy-production.yml`](/.github/workflows/deploy-production.yml) and release. The site is down from the stop until the new containers are healthy. The release then takes its usual restore point, from Supabase.
