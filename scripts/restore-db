@@ -5,9 +5,9 @@
 #          schema must be empty
 #   DUMP   a custom-format dump of the `public` schema
 # Everything runs in one transaction, and every table's row count must match the dump, so
-# the target is either complete or unchanged. A target marked live (scripts/move-db) is
-# always refused. The `public` schema is recreated, which also drops the access that
-# Supabase gives its Data API roles to every new table there.
+# the target is either complete or unchanged. A `public` schema with the comment
+# `chronicler: live` (production) is always refused. The schema is recreated, which also
+# drops the access that Supabase gives its Data API roles to every new table there.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -18,7 +18,7 @@ replace=0
 while getopts ':rh' opt; do
   case "$opt" in
     r) replace=1 ;;
-    h) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    h) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "usage: scripts/restore-db [-r] DUMP" >&2; exit 2 ;;
   esac
 done

@@ -9,7 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Every release copies the production database into Supabase as a rehearsal (`database_move: rehearse`, `scripts/move-db`); production keeps running on `DATABASE_URL`. `switch` moves it over with an automatic way back. See [database-move](docs/systems/operations/database-move.md).
 - `scripts/backup-nightly` and a systemd timer pull a nightly dump off the provider, restore it as proof and keep the newest 14. Decision: [operations/001](docs/decisions/operations/001-backup-location-and-cadence.md).
 - `scripts/restore-db` loads a `scripts/backup-db` dump into another PostgreSQL in one transaction, checks every table's row count, and leaves no access for Supabase's Data API roles. The pinned client moves to PostgreSQL 17.12, so dumps load on servers that lack the newest minor release.
 - Last Game Played quests reshuffle live ([#213](https://github.com/piyushsatti/chronicler/issues/213)). After the DM fills by last played, a later signup takes an open seat, or the fill seat with the most recent last game when they played longer ago. DM picks and manual adds stay. Seat notices wait for the first player-list publish, or for Mark played. The quest page tells DMs and players while seats can still change.
@@ -24,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Production moves from DigitalOcean Managed PostgreSQL to Supabase PostgreSQL: the first release with `database_move: switch` stops the app, copies the database, checks it and runs on it. Decision: [operations/004](docs/decisions/operations/004-production-database-is-supabase.md).
+- Production moves from DigitalOcean Managed PostgreSQL to Supabase PostgreSQL, connected through the session pooler in `SUPABASE_DATABASE_URL`. Decision: [operations/004](docs/decisions/operations/004-production-database-is-supabase.md).
 - Releases build the API and bot images on a GitHub-hosted runner and push them to GitHub Container Registry; the production VM pulls them by digest and no longer builds. Decision: [operations/003](docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md).
 - Staging and production share one reusable workflow, `deploy-release.yml`. `deploy/compose.production.yaml` serves both: PostgreSQL moves behind the `local-db` profile and the Cloudflare connector behind the `tunnel` profile. Production API rewrites in `apps/web/vercel.json` now target `chronicler-prod-api.piyushsatti.com`, replacing `achronicler.smokebombstudios.com`.
 - Retire Caddy and the DigitalOcean droplet target ([D51](docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). The `/v1/ingest/*` public block moves from the Caddyfile to a Cloudflare WAF custom rule that is configured outside the repository and not enforced by it. The Caddyfile and `caddy_ingest_test.go` are removed.

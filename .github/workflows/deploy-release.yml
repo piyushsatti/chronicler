@@ -32,10 +32,8 @@ name: deploy-release
 #            VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
 #   local_database: POSTGRES_PASSWORD (URL-safe); optional variables
 #            POSTGRES_USER, POSTGRES_DB (default `chronicler`)
-#   hosted database (local_database false): DATABASE_URL, the
-#            PostgreSQL connection URI with sslmode=require (pool_max_conns optional)
-#   database_move `rehearse` or `switch`: also SUPABASE_DATABASE_URL, the session
-#            pooler URI (port 5432) with sslmode=require. DATABASE_URL stays set.
+#   hosted database (local_database false): SUPABASE_DATABASE_URL, the session
+#            pooler URI (port 5432) with sslmode=require (pool_max_conns optional)
 #   tunnel: CLOUDFLARE_TUNNEL_TOKEN
 #   Optional secret: PLATFORM_OWNER_DISCORD_ID (set only after the owner has
 #            signed in once; see docs/systems/operations/deploy-runbook.md)
@@ -88,12 +86,6 @@ on:
         description: Run the Compose-managed PostgreSQL (profile local-db); otherwise DATABASE_URL is used
         type: boolean
         required: true
-      database_move:
-        description: >-
-          Moving the hosted database to SUPABASE_DATABASE_URL: `none`, `rehearse` (copy it there
-          and keep using DATABASE_URL) or `switch` (stop the writers, copy, and use it from then on)
-        type: string
-        default: none
       tunnel:
         description: Run the Cloudflare Tunnel connector container (profile tunnel)
         type: boolean
@@ -206,10 +198,7 @@ jobs:
       TUNNEL: ${{ inputs.tunnel }}
       # Compose prefers the shell over the env file, so a DATABASE_URL in the
       # runner's environment would win. Pin it: empty selects the local-db URL.
-      # The database this release runs on: the next one once `switch` is set. An unset
-      # secret stays empty here and fails the check below; it never falls back.
-      DATABASE_URL: ${{ !inputs.local_database && secrets[inputs.database_move == 'switch' && 'SUPABASE_DATABASE_URL' || 'DATABASE_URL'] || '' }}
-      DATABASE_MOVE: ${{ inputs.database_move }}
+      DATABASE_URL: ${{ !inputs.local_database && secrets.SUPABASE_DATABASE_URL || '' }}
       SNIFFER_ENABLED: ${{ vars.SNIFFER_ENABLED }}
       BOT_HEARTBEAT_ENABLED: ${{ vars.BOT_HEARTBEAT_ENABLED }}
     steps:
@@ -220,8 +209,6 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
           ENVIRONMENT: ${{ inputs.environment }}
-          CURRENT_DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          SUPABASE_DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
           POSTGRES_USER: ${{ vars.POSTGRES_USER || 'chronicler' }}
           POSTGRES_DB: ${{ vars.POSTGRES_DB || 'chronicler' }}
           POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
@@ -296,19 +283,6 @@ jobs:
             fi
             write "$name"
           done
-          case "$DATABASE_MOVE" in
-            none) ;;
-            rehearse | switch)
-              if [[ "$LOCAL_DATABASE" == true ]]; then
-                echo "database_move needs a hosted database" >&2
-                exit 1
-              fi
-              # The copy needs both ends, whichever one this release runs on.
-              if [[ -z "$CURRENT_DATABASE_URL" ]]; then missing+=(DATABASE_URL); fi
-              if [[ -z "$SUPABASE_DATABASE_URL" ]]; then missing+=(SUPABASE_DATABASE_URL); fi
-              ;;
-            *) echo "database_move must be none, rehearse or switch" >&2; exit 1 ;;
-          esac
           if (( ${#missing[@]} )); then
             rm -f "$tmp"
             echo "Missing required $ENVIRONMENT values: ${missing[*]}" >&2
@@ -320,7 +294,7 @@ jobs:
           fi
           # Port 6543 is Supabase's transaction pooler. It can hand each statement to another
           # server connection, so the worker's session-level advisory lock would not hold.
-          if [[ "$DATABASE_URL" =~ ^[^/]+//[^/]*:6543(/|$) || "$SUPABASE_DATABASE_URL" =~ ^[^/]+//[^/]*:6543(/|$) ]]; then
+          if [[ "$DATABASE_URL" =~ ^[^/]+//[^/]*:6543(/|$) ]]; then
             echo "The database URL must use the session pooler (port 5432), not the transaction pooler (6543)" >&2
             exit 1
           fi
@@ -374,39 +348,6 @@ jobs:
           echo "PREV_API_IMAGE=$prev_api" >> "$GITHUB_ENV"
           echo "PREV_DISCORD_IMAGE=$prev_bot" >> "$GITHUB_ENV"
           echo "Rollback target: api=${prev_api:-none} discord=${prev_bot:-none}"
-      # `rehearse` fails here before anything is stopped. `switch` runs once: when Supabase
-      # is already live, this step does nothing. If it cannot tell, or the app still runs on
-      # the old database, it fails here too.
-      - name: Copy the database to Supabase
-        if: ${{ inputs.database_move != 'none' }}
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          NEXT_DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
-        run: |
-          set -euo pipefail
-          if [[ "$DATABASE_MOVE" == switch ]]; then
-            # Which database the app runs on decides whether the mark can be believed.
-            api="$(docker ps -aq --filter "label=com.docker.compose.project=$PROJECT" \
-              --filter label=com.docker.compose.service=chronicler-api \
-              --filter label=com.docker.compose.oneoff=False | head -n1)"
-            running=""
-            if [[ -n "$api" ]]; then
-              running="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$api" |
-                sed -n 's/^DATABASE_URL=//p')"
-            fi
-            state="$(RUNNING_DATABASE_URL="$running" scripts/move-db state)"
-            if [[ "$state" == live ]]; then
-              echo "Supabase is already the live database; nothing to copy."
-              exit 0
-            fi
-            # From here a failure must bring the previous stack back on the old database.
-            echo "DEPLOY_STARTED=1" >> "$GITHUB_ENV"
-            echo "MOVE_STARTED=1" >> "$GITHUB_ENV"
-            # The API and the bot are the only writers. Stopped, the old database cannot
-            # gain a row after its dump.
-            docker compose -f deploy/compose.production.yaml stop chronicler-discord-bot chronicler-api
-          fi
-          scripts/move-db "$DATABASE_MOVE" "$HOME/backups/$PROJECT"
       - name: Back up database
         if: ${{ inputs.local_database }}
         run: |
@@ -487,18 +428,10 @@ jobs:
       # Compose file, and the database is never restored here.
       - name: Roll back to previous images
         if: ${{ (failure() || cancelled()) && env.DEPLOY_STARTED == '1' }}
-        env:
-          CURRENT_DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          NEXT_DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
         run: |
           set -euo pipefail
           services=()
           overrides=()
-          if [[ "${MOVE_STARTED:-}" == 1 ]]; then
-            # The old database was not changed, so the previous stack goes back to it.
-            overrides+=("DATABASE_URL=$CURRENT_DATABASE_URL")
-            scripts/move-db undo || echo "Could not unmark Supabase; the next switch will stop until that is done." >&2
-          fi
           if [[ -n "${PREV_API_IMAGE:-}" ]]; then
             services+=(chronicler-api)
             overrides+=("API_IMAGE=$PREV_API_IMAGE")
