@@ -2,10 +2,10 @@ name: deploy-production
 
 # Production release: push a CalVer tag such as `2026.10.31` or `2026.10.31.2`
 # on a commit that is on `main` (decision operations/002: releases run only through GitHub Actions;
-# decision operations/003: one VM, Cloudflare Tunnel, DigitalOcean Managed PostgreSQL). The steps live in
+# decisions operations/003 and 004: one VM, Cloudflare Tunnel, Supabase PostgreSQL). The steps live in
 # deploy-release.yml. The images are built on a GitHub-hosted runner; the backend
 # deploys them on the production VM's self-hosted runner with Docker Compose, using the hosted
-# database in DATABASE_URL and the Cloudflare Tunnel container; the frontend
+# Supabase database and the Cloudflare Tunnel container; the frontend
 # deploys to the Vercel production project. Required environment values: see
 # deploy-release.yml.
 
@@ -45,8 +45,9 @@ jobs:
       cors_origins: https://chronicler.smokebombstudios.com
       discord_redirect_uri: https://chronicler.smokebombstudios.com/auth/callback
       local_database: false
-      # Every release copies production into Supabase and keeps running on DATABASE_URL.
-      database_move: rehearse
+      # The first release with this moves production to Supabase; later ones see that it is
+      # done and only run on it (docs/systems/operations/database-move.md).
+      database_move: switch
       tunnel: true
       vercel_config: apps/web/vercel.json
     secrets: inherit

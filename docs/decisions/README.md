@@ -48,6 +48,7 @@ One file is one ruling: what was decided, why, the options turned down and what 
 | [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md)     | operations | The user's workstation is the durable backup store, with nightly and pre-deployment dumps                   |
 | [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)    | operations | GitHub Actions owns every production deployment, promotion and rollback                                     |
 | [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md) | operations | Production runs on one VM behind Cloudflare Tunnel with DigitalOcean Managed PostgreSQL                     |
+| [operations/004](/docs/decisions/operations/004-production-database-is-supabase.md) | operations | The production database is Supabase PostgreSQL, and the VM shrinks to fit the containers                    |
 | [web/001](/docs/decisions/web/001-one-editor-pluggable-body-field.md)               | web        | One editor shell with a pluggable body field                                                                |
 | [web/002](/docs/decisions/web/002-six-primary-destinations.md)                      | web        | Home, Quests, Chronicles, Codex, Rules and Community are the six primary destinations                       |
 | [web/003](/docs/decisions/web/003-idempotency-keys-per-member.md)                   | web        | Stored idempotency keys belong to one member                                                                |

@@ -41,4 +41,5 @@ Operators prepare an exact candidate and reviewable evidence, then dispatch/appr
 
 - [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md) — one production release authority.
 - [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md) — off-provider, off-VM nightly and pre-deployment pull backups.
-- [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md) — production target: one VM, Cloudflare Tunnel, DigitalOcean Managed PostgreSQL.
+- [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md) — production target: one VM, Cloudflare Tunnel, hosted PostgreSQL.
+- [operations/004](/docs/decisions/operations/004-production-database-is-supabase.md) — the production database is Supabase PostgreSQL.

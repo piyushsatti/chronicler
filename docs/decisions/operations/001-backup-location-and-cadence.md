@@ -11,7 +11,7 @@ Production lost provider-side backups and CI backup minutes. A durable, operator
 
 ## Decision
 
-The **user's workstation** is the durable backup store for the production PostgreSQL database. Dumps run **nightly** and **before every deployment**. The database has since moved from the DigitalOcean droplet to Supabase PostgreSQL (see [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)) and then, on 2026-11-21, to DigitalOcean Managed PostgreSQL. The store and cadence are unchanged.
+The **user's workstation** is the durable backup store for the production PostgreSQL database. Dumps run **nightly** and **before every deployment**. The database has since moved from the DigitalOcean droplet to Supabase PostgreSQL (see [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)) and then, on 2026-11-21, to DigitalOcean Managed PostgreSQL, and returns to Supabase under [operations/004](/docs/decisions/operations/004-production-database-is-supabase.md). The store and cadence are unchanged.
 
 - **Where backups durably live:** the user's workstation, pulling the production PostgreSQL database, off the database host and off the VM. An always-on machine at the user's home counts, and is preferred over a laptop that sleeps.
 - **Primary mechanism:** the workstation pull is primary. A GitHub Actions backup is a redundant second copy when minutes return, not load-bearing.
