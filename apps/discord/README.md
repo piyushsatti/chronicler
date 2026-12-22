@@ -6,17 +6,17 @@ Run one bot process per bot token: a second copy double-counts reactions and voi
 
 ## Layout
 
-| Path                                    | Purpose                                               |
-| --------------------------------------- | ----------------------------------------------------- |
-| `src/session.ts`                        | Log in, mount activity and agent, shut down           |
-| `src/activity/`                         | Guild events posted to the API                        |
-| `src/agent/`                            | Mentions posted to the API, replies posted in Discord |
+| Path                                    | Purpose                                                     |
+| --------------------------------------- | ----------------------------------------------------------- |
+| `src/session.ts`                        | Log in, mount activity and agent, shut down                 |
+| `src/activity/`                         | Guild events posted to the API                              |
+| `src/agent/`                            | Mentions posted to the API, replies posted in Discord       |
 | `src/health.ts`                         | Shard state logs, heartbeat and the not-ready exit watchdog |
-| `tests/unit/`                           | One module at a time, dependencies mocked             |
-| `tests/integration/`                    | Real client code against a local HTTP fixture         |
-| `tests/integration/live-ingest.test.ts` | Opt-in POSTs to a running Go `/v1/ingest/*`           |
-| `tests/e2e/`                            | `start()` with a scripted Discord client              |
-| `tests/fixtures/`                       | Shared payloads                                       |
+| `tests/unit/`                           | One module at a time, dependencies mocked                   |
+| `tests/integration/`                    | Real client code against a local HTTP fixture               |
+| `tests/integration/live-ingest.test.ts` | Opt-in POSTs to a running Go `/v1/ingest/*`                 |
+| `tests/e2e/`                            | `start()` with a scripted Discord client                    |
+| `tests/fixtures/`                       | Shared payloads                                             |
 
 App-local docs: [docs/README.md](/docs/systems/discord/README.md). Interfaces: [discord-sensor](/docs/interfaces/discord--api.md), [discord-ingest](/docs/interfaces/discord--api.md).
 

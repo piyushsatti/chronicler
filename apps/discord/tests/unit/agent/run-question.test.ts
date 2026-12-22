@@ -1,7 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AgentPort } from '@discord/agent/api.js';
 import { runQuestion, WAIT_MS } from '@discord/agent/broker.js';
-import { completedQuestion, jobId, publicOrigin, questionRequest } from '../../fixtures/api.js';
+import {
+  completedQuestion,
+  jobId,
+  publicOrigin,
+  questionRequest,
+} from '../../fixtures/api.js';
 
 describe('runQuestion', () => {
   it('answers after submit ok, poll retryable, poll 202, then poll 200', async () => {

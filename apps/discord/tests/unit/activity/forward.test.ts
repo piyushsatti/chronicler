@@ -1,8 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  ActivityForwarder,
-  postDiscordEvent,
-} from '@discord/activity/forward.js';
+import { ActivityForwarder, postDiscordEvent } from '@discord/activity/forward.js';
 import type { ApiResponse } from '@discord/api/http.js';
 import type { FetchFn } from '@discord/api/http.js';
 import type { IngestPort } from '@discord/api/ingest.js';
@@ -25,9 +22,7 @@ function fakeEvent(overrides: Partial<SniffedEvent> = {}): SniffedEvent {
   };
 }
 
-function fakeIngest(
-  handler: (event: unknown) => Promise<ApiResponse>,
-): IngestPort {
+function fakeIngest(handler: (event: unknown) => Promise<ApiResponse>): IngestPort {
   return {
     postEvent: vi.fn(handler),
     postHeartbeat: vi.fn(),
@@ -213,7 +208,6 @@ describe('ActivityForwarder', () => {
     await vi.advanceTimersByTimeAsync(500);
     expect(retryIds).toEqual(['A', 'B']);
   });
-
 
   it('drops a returning in-flight event when the buffer is full', async () => {
     vi.useFakeTimers();
@@ -621,5 +615,3 @@ describe('ActivityForwarder', () => {
     );
   });
 });
-
-
