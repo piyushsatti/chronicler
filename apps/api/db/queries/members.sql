@@ -20,17 +20,3 @@ SET discord_id = members.discord_id
 RETURNING public_id AS id, discord_id, handle, display_name, avatar_url, roles, status;
 -- name: CountMembers :one
 SELECT count(*)::bigint FROM members;
--- name: CountMembersFiltered :one
-SELECT count(*)::bigint FROM members
-WHERE ($1::text = '' OR status = $1);
--- name: ListMembers :many
-SELECT public_id AS id, discord_id, handle, display_name, avatar_url, roles, status
-FROM members
-WHERE ($1::text = '' OR status = $1)
-ORDER BY joined_at DESC
-LIMIT $2 OFFSET $3;
--- name: ListMemberAvailability :many
-SELECT weekday, start_minute, end_minute
-FROM member_availability
-WHERE member_id = (SELECT members.id FROM members WHERE members.public_id = $1)
-ORDER BY weekday, start_minute;

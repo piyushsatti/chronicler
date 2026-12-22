@@ -19,19 +19,3 @@ func (q *Queries) CountMembersSite(ctx context.Context) (int32, error) {
 	err := row.Scan(&column_1)
 	return column_1, err
 }
-
-const getSiteSetting = `-- name: GetSiteSetting :one
-SELECT key, payload FROM site_settings WHERE key = $1
-`
-
-type GetSiteSettingRow struct {
-	Key     string `json:"key"`
-	Payload []byte `json:"payload"`
-}
-
-func (q *Queries) GetSiteSetting(ctx context.Context, key string) (GetSiteSettingRow, error) {
-	row := q.db.QueryRow(ctx, getSiteSetting, key)
-	var i GetSiteSettingRow
-	err := row.Scan(&i.Key, &i.Payload)
-	return i, err
-}

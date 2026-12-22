@@ -78,19 +78,6 @@ func (q *Queries) CharacterInternalIDForOwner(ctx context.Context, arg Character
 	return id, err
 }
 
-const countQuestParticipants = `-- name: CountQuestParticipants :one
-SELECT count(*)::int
-FROM quest_participants
-WHERE quest_id = $1
-`
-
-func (q *Queries) CountQuestParticipants(ctx context.Context, questID int64) (int32, error) {
-	row := q.db.QueryRow(ctx, countQuestParticipants, questID)
-	var column_1 int32
-	err := row.Scan(&column_1)
-	return column_1, err
-}
-
 const deliverySettingPayload = `-- name: DeliverySettingPayload :one
 SELECT payload FROM site_settings WHERE key = $1::text
 `

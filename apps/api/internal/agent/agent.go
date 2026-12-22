@@ -1,7 +1,6 @@
 package agent
 
 import (
-	"context"
 	"encoding/json"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/apierr"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/db"
@@ -423,7 +422,4 @@ func (s *Service) retry(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.WriteHeader(204)
-}
-func (s *Service) Complete(ctx context.Context, c QuestionCompletion) error {
-	return s.store.Complete(ctx, c)
 }
