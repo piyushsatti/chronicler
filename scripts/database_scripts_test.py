@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""backup-db and restore-db against real PostgreSQL containers. Needs Docker."""
+"""The database scripts against real PostgreSQL containers. Needs Docker."""
 
 from __future__ import annotations
 
@@ -138,6 +138,22 @@ class DatabaseScriptsTest(unittest.TestCase):
             cut.flush()
             assert self.restore("-r", cut.name).returncode != 0
         assert self.target.sql("SELECT id FROM keep") == "7"
+
+    def test_nightly_pulls_with_a_read_only_role_and_keeps_the_newest(self) -> None:
+        self.source.sql(f"""
+            CREATE ROLE chronicler_backup LOGIN PASSWORD '{PASSWORD}';
+            GRANT pg_read_all_data TO chronicler_backup;
+        """)
+        url = self.source.url.replace("//postgres:", "//chronicler_backup:")
+        with tempfile.TemporaryDirectory() as folder:
+            for day in ("01", "02", "03"):
+                Path(folder, f"chronicler-202601{day}T000000Z.dump").write_text("old")
+            result = self.script("backup-nightly", folder, DATABASE_URL=url, KEEP="2")
+            assert result.returncode == 0, result.stderr
+            assert "restored 2 tables, 42 rows" in result.stdout
+            left = sorted(path.name for path in Path(folder).iterdir())
+            assert len(left) == 2, left
+            assert left[0] == "chronicler-20260103T000000Z.dump"
 
 
 if __name__ == "__main__":

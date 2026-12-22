@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Pull one dump of the production database to this machine and prove that it restores.
+# Usage: scripts/backup-nightly [DIR]
+#   DIR   where dumps are kept (default: ~/backups/chronicler-nightly)
+# DATABASE_URL names the hosted database; a read-only role is enough. The newest $KEEP
+# dumps are kept (default 14). Older ones are removed only after the new dump has been
+# restored into a throwaway PostgreSQL container, so a bad night never costs a good dump.
+set -euo pipefail
+umask 077
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=scripts/pg-client.sh
+source "$root/scripts/pg-client.sh"
+dir="${1:-$HOME/backups/chronicler-nightly}"
+keep="${KEEP:-14}"
+if [[ ! "$keep" =~ ^[1-9][0-9]*$ ]]; then
+  echo "backup-nightly: KEEP must be a whole number above 0" >&2
+  exit 2
+fi
+
+dump="$("$root/scripts/backup-db" -u "$dir")"
+
+POSTGRES_PASSWORD="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+export POSTGRES_PASSWORD
+drill="$(docker run -d -e POSTGRES_PASSWORD "$pg_client_image")"
+trap 'docker rm -fv "$drill" >/dev/null' EXIT
+# Over TCP: the image's first, temporary server listens only on its socket.
+for _ in $(seq 60); do
+  if docker exec "$drill" pg_isready -q -h 127.0.0.1; then break; fi
+  sleep 1
+done
+host="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$drill")"
+TARGET_DATABASE_URL="postgres://postgres:$POSTGRES_PASSWORD@$host:5432/postgres?sslmode=disable" \
+  "$root/scripts/restore-db" "$dump"
+
+# The names are UTC timestamps, so name order is age order.
+find "$dir" -maxdepth 1 -name 'chronicler-*.dump' | sort -r | tail -n "+$((keep + 1))" |
+  while read -r old; do rm -- "$old"; done
+echo "kept $dump"
