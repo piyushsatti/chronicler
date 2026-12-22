@@ -8,16 +8,10 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
-	"time"
-
-	"github.com/jackc/pgx/v5"
 
 	"github.com/piyushsatti/chronicler/apps/api/internal/delivery"
-	"github.com/piyushsatti/chronicler/apps/api/internal/platform/auth"
-	"github.com/piyushsatti/chronicler/apps/api/internal/platform/db"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/dbgen"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/jobs"
-	"github.com/piyushsatti/chronicler/apps/api/internal/quest"
 )
 
 func TestReconcileAfterRunningBurst(t *testing.T) {
@@ -25,13 +19,7 @@ func TestReconcileAfterRunningBurst(t *testing.T) {
 	ctx := context.Background()
 	publicID, key := insertOpenQuest(t, pool)
 
-	cmd := quest.NewCommands(db.NewRunner(pool, func(tx pgx.Tx) quest.Repository {
-		return quest.NewPostgresRepository(dbgen.New(tx))
-	}), time.Now)
-	actor := auth.Claims{MemberID: seedDM}
-	if err := cmd.SyncDiscord(ctx, actor, publicID); err != nil {
-		t.Fatal(err)
-	}
+	requestDiscordSync(t, dbgen.New(pool.Pool), publicID)
 
 	store := jobs.NewPostgresStore(pool.Pool)
 	claimed, err := store.ClaimOne(ctx, delivery.LaneDiscord)
@@ -43,9 +31,7 @@ func TestReconcileAfterRunningBurst(t *testing.T) {
 	}
 
 	// Burst while the first job is running — coalesce must not overwrite.
-	if err := cmd.SyncDiscord(ctx, actor, publicID); err != nil {
-		t.Fatal(err)
-	}
+	requestDiscordSync(t, dbgen.New(pool.Pool), publicID)
 	var state string
 	var desired int
 	if err := pool.QueryRow(ctx, `

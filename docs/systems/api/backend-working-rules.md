@@ -11,7 +11,7 @@ Retained HTTP (auth, health, Discord ingest/heartbeat, agent Q&A) → protocol h
 
 - Follow [api/016](/docs/decisions/api/016-graphql-versus-rest.md): **product** reads and business commands use GraphQL only; retained HTTP covers authentication, health, Discord observation ingest/heartbeat, and agent question protocols — not a second product command surface. Routing authority is [field-routing.md](/packages/contracts/field-routing.md) (converging toward api/016), with wire shapes in [OpenAPI](/packages/contracts/openapi.yaml) and the contract SDL.
 - GraphQL resolvers and HTTP protocol handlers decode and validate input, establish caller authority, call a command/query, and map its result. Domain rules and transaction orchestration belong in the owning slice.
-- New API code belongs under `apps/api/internal/`. The [quest commands](/apps/api/internal/quest/command.go) and [repository interface](/apps/api/internal/quest/repository.go) demonstrate the transaction boundary; their presence does not certify every quest behavior as complete.
+- New API code belongs under `apps/api/internal/`. The [quest commands](/apps/api/internal/quest/product_commands.go) and their [repository interfaces](/apps/api/internal/quest/product_repository.go) demonstrate the transaction boundary; their presence does not certify every quest behavior as complete.
 
 ## Commands own one transaction
 
