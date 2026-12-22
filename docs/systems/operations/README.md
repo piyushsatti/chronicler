@@ -6,7 +6,7 @@ These pages describe the approved deployment plan and distinguish it from the wo
 
 ## Owns
 
-- Release admission and execution: production deploys from a CalVer tag on `main` to one VM behind Cloudflare Tunnel, with DigitalOcean Managed PostgreSQL, and to Vercel ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). It calls one reusable workflow and has not been verified end to end. There is no staging environment. The image publication workflow does not deploy or roll back ([release-authority](/docs/systems/operations/release-authority.md), [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)).
+- Release admission and execution: production deploys from a CalVer tag on `main` to one VM behind Cloudflare Tunnel, with DigitalOcean Managed PostgreSQL, and to Vercel ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). It calls one reusable workflow and has not been verified end to end. There is no staging environment. Its `images` job only publishes; it does not deploy or roll back ([release-authority](/docs/systems/operations/release-authority.md), [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)).
 - Backups and recovery: [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md) requires nightly and pre-deployment pull backups of the production PostgreSQL database to the user's workstation. The production workflow dumps the managed database on the VM before migrations; the workstation copy, the evidence handoff and the restore path are not implemented or verified, and the off-machine copy is not yet decided ([database-backups](/docs/systems/operations/database-backups.md)).
 - The Compose stacks, the production VM and its runner, and secret boundaries ([production-vm](/docs/systems/operations/production-vm.md), [secrets-overview](/docs/systems/operations/secrets-overview.md)).
 
@@ -53,6 +53,7 @@ C4Container
   Person(member, "Member", "Browser")
   System_Ext(discordgw, "Discord", "Gateway and REST")
   System_Ext(actions, "GitHub Actions", "deploy-production.yml calls deploy-release.yml")
+  System_Ext(ghcr, "GitHub Container Registry", "Release images")
   Container(vercel, "Web frontend", "Vercel", "Static build of apps/web; rewrites /v1, /auth/discord and /health to the API")
   System_Boundary(vm, "Production VM") {
     Container(runner, "Self-hosted runner", "GitHub Actions runner", "Label chronicler-production")
@@ -69,17 +70,21 @@ C4Container
   Rel(bot, discordgw, "Gateway")
   Rel(bot, api, "Observations, heartbeats, questions")
   Rel(api, pg, "SQL")
+  Rel(actions, ghcr, "images job: build and push")
+  Rel(runner, ghcr, "Pulls images by digest")
   Rel(actions, runner, "backend job")
   Rel(actions, vercel, "frontend job: vercel deploy --prebuilt")
 ```
 
-One production release, as `deploy-release.yml` runs it after a CalVer tag push. A failure or cancellation after deploy starts rolls back to the image IDs recorded before the build.
+One production release, as `deploy-release.yml` runs it after a CalVer tag push. A failure or cancellation after deploy starts rolls back to the image IDs recorded before the start.
 
 ```mermaid
 sequenceDiagram
   actor User as The user
   participant GH as GitHub Actions
   participant Admit as admit job
+  participant Images as images job (GitHub-hosted runner)
+  participant GHCR as GitHub Container Registry
   participant Backend as backend job (self-hosted runner)
   participant DB as Managed PostgreSQL
   participant Frontend as frontend job
@@ -88,9 +93,11 @@ sequenceDiagram
   GH->>Admit: deploy-production.yml calls deploy-release.yml
   Admit->>Admit: Validate tag pattern
   Admit->>Admit: Require tagged commit on main
+  GH->>Images: After admit, no environment
+  Images->>GHCR: Build and push both images
   GH->>Backend: production environment
   Backend->>Backend: Write environment file
-  Backend->>Backend: Build images (chronicler-api, chronicler-discord-bot)
+  Backend->>GHCR: Pull both images by digest
   Backend->>Backend: Record rollback target (current image IDs)
   Backend->>DB: Back up hosted database (scripts/backup-db)
   Backend->>DB: Migrate (chronicler-api migrate)

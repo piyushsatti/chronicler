@@ -19,9 +19,10 @@
 #   docker compose -f deploy/compose.production.yaml run --rm chronicler-api migrate
 #   docker compose -f deploy/compose.production.yaml run --rm chronicler-api migrate status
 #
-# Images come from ${API_IMAGE} / ${DISCORD_IMAGE} (GHCR). For a local run
-# without GHCR, leave them unset and add `--build`: the build contexts below
-# point at this repository.
+# Images come from ${API_IMAGE} / ${DISCORD_IMAGE}: the release workflow builds
+# them on a GitHub-hosted runner, pushes them to GHCR and pulls them by digest on
+# the VM. For a local run without GHCR, leave them unset and add `--build`: the
+# build contexts below point at this repository.
 name: chronicler-production
 
 services:
