@@ -5,8 +5,9 @@ name: deploy-release
 # Cloudflare Tunnel). The caller owns the trigger, tag rule, runner, constants
 # and which optional Compose pieces run; this file owns the steps.
 #
-# Jobs: admit (tag rule; production also needs the tag on main), backend
-# (Docker Compose on the environment's self-hosted runner), frontend (Vercel).
+# Jobs: admit (tag rule; production also needs the tag on main), images (builds
+# both images on a GitHub-hosted runner and pushes them to GHCR), backend (Docker
+# Compose on the environment's self-hosted runner), frontend (Vercel).
 #
 # GitHub behaviour this relies on (reuse-workflows docs):
 #   https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
@@ -20,6 +21,8 @@ name: deploy-release
 #   inputs. `runs-on` and `environment` may read `inputs`.
 # - Concurrency is set by the callers (one group per environment). A group
 #   shared by caller and called workflow cancels the run, so none is set here.
+# - A called job cannot raise the calling job's GITHUB_TOKEN permissions, so the
+#   caller must grant `packages: write`, which the images job needs.
 #
 # Required in the GitHub environment named by `environment`:
 #   Secrets, both environments: JWT_SECRET, INGEST_SECRET, AGENT_WORKER_SECRET, DISCORD_CLIENT_ID,
@@ -135,11 +138,54 @@ jobs:
             exit 1
           fi
 
-  backend:
+  # The deploy host never builds: a cold API build needs more memory than a small
+  # VM has. The host pulls by digest, so it runs exactly what this job pushed.
+  images:
     needs: admit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      api: ${{ steps.push.outputs.api }}
+      discord: ${{ steps.push.outputs.discord }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to GHCR
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<<"$GHCR_TOKEN"
+      - name: Build and push images
+        id: push
+        env:
+          TAG: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          registry="ghcr.io/${REPOSITORY,,}"
+          publish() {
+            local name="$1" metadata digest
+            shift
+            metadata="$(mktemp)"
+            docker buildx build --push --metadata-file "$metadata" --tag "$registry/$name:$TAG" "$@"
+            digest="$(jq -er '."containerimage.digest"' "$metadata")"
+            echo "$name=$registry/$name@$digest" >> "$GITHUB_OUTPUT"
+            echo "- \`$registry/$name@$digest\`" >> "$GITHUB_STEP_SUMMARY"
+          }
+          publish api apps/api
+          publish discord --file apps/discord/Dockerfile --build-arg "BOT_BUILD_ID=$TAG" .
+
+  backend:
+    needs: images
     runs-on: ${{ fromJSON(inputs.runner_labels) }}
     timeout-minutes: 30
     environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      packages: read
     env:
       PROJECT: ${{ inputs.project }}
       API_PORT: ${{ inputs.api_port }}
@@ -258,14 +304,29 @@ jobs:
             echo "API_IMAGE=chronicler-api:$TAG"
             echo "DISCORD_IMAGE=chronicler-discord:$TAG"
           } >> "$GITHUB_ENV"
-      - name: Build images
+      - name: Pull images
         env:
-          BOT_BUILD_ID: ${{ github.ref_name }}
+          GHCR_TOKEN: ${{ github.token }}
+          API_REF: ${{ needs.images.outputs.api }}
+          DISCORD_REF: ${{ needs.images.outputs.discord }}
         run: |
           set -euo pipefail
-          # One at a time: Compose builds in parallel, and the production VM has 2 GiB.
-          docker compose -f deploy/compose.production.yaml build chronicler-api
-          docker compose -f deploy/compose.production.yaml build chronicler-discord-bot
+          # A throwaway Docker config: the registry token must not stay on the host.
+          DOCKER_CONFIG="$(mktemp -d)"
+          export DOCKER_CONFIG
+          trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<<"$GHCR_TOKEN"
+          # Each image gets the local release tag that the later steps use. Dropping
+          # the registry reference leaves that tag as the only name, so removing an
+          # old tag frees the image.
+          pull() {
+            local ref="$1" image="$2"
+            docker pull --quiet "$ref"
+            docker tag "$ref" "$image"
+            docker rmi "$ref"
+          }
+          pull "$API_REF" "$API_IMAGE"
+          pull "$DISCORD_REF" "$DISCORD_IMAGE"
       - name: Record rollback target
         run: |
           set -euo pipefail
