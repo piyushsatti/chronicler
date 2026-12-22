@@ -3,9 +3,6 @@ package app
 import (
 	"context"
 	"log/slog"
-	"time"
-
-	"github.com/jackc/pgx/v5"
 
 	"github.com/piyushsatti/chronicler/apps/api/internal/agent"
 	"github.com/piyushsatti/chronicler/apps/api/internal/character"
@@ -16,9 +13,7 @@ import (
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/auth"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/config"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/db"
-	"github.com/piyushsatti/chronicler/apps/api/internal/platform/dbgen"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/jobs"
-	"github.com/piyushsatti/chronicler/apps/api/internal/quest"
 )
 
 type WireOption func(*wireOptions)
@@ -34,7 +29,6 @@ func WithDdbClient(client character.DdbClient) WireOption {
 type API struct {
 	Authority auth.AuthorityResolver
 	Pool      *db.Pool
-	QuestCmd  quest.Commands
 	Resolver  *graph.Resolver
 	Ingest    ingest.Store
 	Agent     *agent.Service
@@ -48,12 +42,11 @@ func Wire(ctx context.Context, cfg config.Config, opts ...WireOption) API {
 		opt(&options)
 	}
 	mem := API{
-		QuestCmd: quest.NewCommands(quest.MemoryRunner(), time.Now),
 		Ingest:   &ingest.MemoryStore{},
 		Agent:    agent.New(cfg.IngestSecret, cfg.AgentWorkerSecret, nil, cfg.Agent.InlineComplete),
 		JobStore: &delivery.MemoryStore{},
 	}
-	mem.Resolver = &graph.Resolver{Services: emptyServices(mem.QuestCmd)}
+	mem.Resolver = &graph.Resolver{}
 
 	pool, err := db.Connect(ctx, cfg.DatabaseURL, db.ConnectOptions(string(cfg.Env))...)
 	if err != nil {
@@ -71,18 +64,9 @@ func Wire(ctx context.Context, cfg config.Config, opts ...WireOption) API {
 	return wirePostgres(ctx, cfg, pool, mem, options.ddbClient)
 }
 
-func emptyServices(_ quest.Commands) graph.Services {
-	return graph.Services{}
-}
-
 func wirePostgres(ctx context.Context, cfg config.Config, pool *db.Pool, base API, ddbClient character.DdbClient) API {
 	pgxPool := pool.Pool
 	jobStore := jobs.NewPostgresStore(pgxPool)
-
-	questRunner := db.NewRunner(pool, func(tx pgx.Tx) quest.Repository {
-		return quest.NewPostgresRepository(dbgen.New(tx))
-	})
-	questCmd := quest.NewCommands(questRunner, time.Now)
 
 	ownerLookup, err := member.NewFromDBTX(pgxPool, "")
 	var ownerID string
@@ -115,7 +99,6 @@ func wirePostgres(ctx context.Context, cfg config.Config, pool *db.Pool, base AP
 	}
 
 	base.Pool = pool
-	base.QuestCmd = questCmd
 	base.Resolver = resolver
 	base.Ingest = ingest.NewPostgresStore(pgxPool)
 	base.Agent = agent.New(cfg.IngestSecret, cfg.AgentWorkerSecret, agent.NewPostgresStore(pgxPool), cfg.Agent.InlineComplete)

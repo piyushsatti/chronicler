@@ -8,7 +8,6 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
-	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
@@ -19,42 +18,11 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/piyushsatti/chronicler/apps/api/internal/app"
-	"github.com/piyushsatti/chronicler/apps/api/internal/document"
 	"github.com/piyushsatti/chronicler/apps/api/internal/graph"
-	"github.com/piyushsatti/chronicler/apps/api/internal/platform/auth"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/config"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/db"
-	"github.com/piyushsatti/chronicler/apps/api/internal/platform/dbgen"
 	gqlserver "github.com/piyushsatti/chronicler/apps/api/internal/platform/graphql"
-	"github.com/piyushsatti/chronicler/apps/api/internal/quest"
 )
-
-func questProductQueries(t *testing.T, pool *db.Pool) *quest.ProductQueries {
-	t.Helper()
-	policy, err := auth.NewPoolPolicy(pool)
-	if err != nil {
-		t.Fatal(err)
-	}
-	observer, err := auth.NewSafeOverrideObserver(slog.Default())
-	if err != nil {
-		t.Fatal(err)
-	}
-	questPG, err := quest.NewProductPostgres(pool)
-	if err != nil {
-		t.Fatal(err)
-	}
-	docPG, err := document.NewProductPostgres(pool)
-	if err != nil {
-		t.Fatal(err)
-	}
-	queries, err := quest.NewProductQueries(quest.ProductReadRepos{
-		Quest: questPG, Arc: questPG, Batch: questPG, DocumentAudience: docPG, RewardCoverage: questPG,
-	}, policy, time.Now, observer)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return queries
-}
 
 type questReadCase struct {
 	status, display string
@@ -106,7 +74,6 @@ func newQuestReadFixture(t *testing.T, pool *db.Pool, now time.Time, cases []que
 	t.Logf("fixture clock=%s document=%s publicIDs=%v codes=%v cases=%+v (cleanup removes only these rows)", now.Format(time.RFC3339Nano), f.doc, f.ids, f.codes, cases)
 	return f
 }
-func questReadString(s string) *string { return &s }
 func questReadIDs(f *questReadFixture, indices ...int) []string {
 	out := make([]string, 0, len(indices))
 	for _, i := range indices {
@@ -123,7 +90,7 @@ func questReadSnapshot(t *testing.T, pool *db.Pool) string {
 	}
 	return out
 }
-func TestQuestReadsNativeProjection(t *testing.T) {
+func TestQuestDisplayStatusProjection(t *testing.T) {
 	pool := integrationPool(t)
 	ctx := context.Background()
 	tx, err := pool.BeginTx(ctx, pgx.TxOptions{AccessMode: pgx.ReadOnly})
@@ -148,85 +115,14 @@ func TestQuestReadsNativeProjection(t *testing.T) {
 	f := newQuestReadFixture(t, pool, now, cases)
 	before := questReadSnapshot(t, pool)
 	t.Logf("persistent state before reads sha256=%x", sha256.Sum256([]byte(before)))
-	read := quest.NewReadModel(dbgen.New(tx))
-	from, to := now.Add(-24*time.Hour), now.Add(24*time.Hour)
-	base := quest.ListFilter{ScheduledFrom: &from, ScheduledTo: &to, Limit: 100}
-	all := []int{4, 5, 9, 8, 10, 11, 12, 3, 7, 6, 1, 2, 13}
-	tests := []struct {
-		name   string
-		change func(*quest.ListFilter)
-		want   []int
-		total  int64
-	}{
-		{"all stable UUID order", func(*quest.ListFilter) {}, all, 13},
-		{"machine open includes live", func(f *quest.ListFilter) { f.Status = questReadString("OPEN") }, []int{4, 5, 3, 1, 2}, 5},
-		{"machine full", func(f *quest.ListFilter) { f.Status = questReadString("full") }, []int{9, 8, 7, 6}, 4},
-		{"machine played", func(f *quest.ListFilter) { f.Status = questReadString("played") }, []int{10}, 1},
-		{"machine closed", func(f *quest.ListFilter) { f.Status = questReadString("closed") }, []int{11, 13}, 2},
-		{"machine cancelled", func(f *quest.ListFilter) { f.Status = questReadString("cancelled") }, []int{12}, 1},
-		{"live both machine states", func(f *quest.ListFilter) { f.DisplayStatus = questReadString("LIVE") }, []int{8, 3, 7}, 3},
-		{"display overrides machine", func(f *quest.ListFilter) {
-			f.Status = questReadString("closed")
-			f.DisplayStatus = questReadString("live")
-		}, []int{8, 3, 7}, 3},
-		{"scheduled", func(f *quest.ListFilter) { f.DisplayStatus = questReadString("scheduled") }, []int{6}, 1},
-		{"filling", func(f *quest.ListFilter) { f.DisplayStatus = questReadString("filling") }, []int{4, 2}, 2},
-		{"display open", func(f *quest.ListFilter) { f.DisplayStatus = questReadString("open") }, []int{5, 1}, 2},
-		{"invalid machine before live", func(f *quest.ListFilter) {
-			f.Status = questReadString("unknown")
-			f.DisplayStatus = questReadString("live")
-		}, nil, 0},
-		{"empty machine before live", func(f *quest.ListFilter) { f.Status = questReadString(""); f.DisplayStatus = questReadString("live") }, nil, 0},
-		{"empty display", func(f *quest.ListFilter) { f.DisplayStatus = questReadString("") }, nil, 0},
-		{"unknown display", func(f *quest.ListFilter) { f.DisplayStatus = questReadString("future-label") }, nil, 0},
-		{"no whitespace trim", func(f *quest.ListFilter) { f.Status = questReadString(" open ") }, nil, 0},
-		{"inclusive and timezone equivalent", func(f *quest.ListFilter) {
-			low := now.In(time.FixedZone("offset", -4*3600))
-			high := now.Add(time.Hour)
-			f.ScheduledFrom = &low
-			f.ScheduledTo = &high
-		}, []int{3, 7, 6, 1, 2}, 5},
-		{"lower only", func(f *quest.ListFilter) { f.ScheduledFrom = &now; f.ScheduledTo = nil }, []int{3, 7, 6, 1, 2, 13}, 6},
-		{"upper only", func(f *quest.ListFilter) { f.ScheduledFrom = nil; f.ScheduledTo = &now }, []int{4, 5, 9, 8, 10, 11, 12, 3, 7}, 9},
-		{"absent bounds", func(f *quest.ListFilter) { f.ScheduledFrom = nil; f.ScheduledTo = nil }, all, 13},
-		{"reversed bounds", func(f *quest.ListFilter) { f.ScheduledFrom = &to; f.ScheduledTo = &from }, nil, 0},
-		{"display composes window", func(f *quest.ListFilter) { f.DisplayStatus = questReadString("live"); f.ScheduledFrom = &now }, []int{3, 7}, 2},
-		{"machine composes window", func(f *quest.ListFilter) { f.Status = questReadString("open"); f.ScheduledFrom = &now }, []int{3, 1, 2}, 3},
-		{"page", func(f *quest.ListFilter) { f.Limit = 3; f.Offset = 2 }, []int{9, 8, 10}, 13},
-		{"zero page keeps total", func(f *quest.ListFilter) { f.Limit = 0 }, nil, 13},
-		{"past end keeps total", func(f *quest.ListFilter) { f.Offset = 99 }, nil, 13},
-		{"newest internal mode", func(f *quest.ListFilter) { f.Order = quest.NewestFirst; f.Limit = 4 }, []int{13, 2, 1, 6}, 13},
-	}
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			filter := base
-			tc.change(&filter)
-			rows, total, err := read.List(ctx, filter)
-			if err != nil {
-				t.Fatal(err)
-			}
-			ids := make([]string, 0, len(rows))
-			for _, row := range rows {
-				ids = append(ids, row.ID)
-			}
-			want := questReadIDs(f, tc.want...)
-			if rows == nil || total != tc.total || !reflect.DeepEqual(ids, want) {
-				t.Fatalf("ids=%v total=%d want=%v total=%d", ids, total, want, tc.total)
-			}
-		})
-	}
 	for i, c := range cases {
-		t.Run(fmt.Sprintf("detail projection %d", i+1), func(t *testing.T) {
-			a, err := read.ByID(ctx, f.ids[i])
-			if err != nil {
+		t.Run(fmt.Sprintf("display status %d", i+1), func(t *testing.T) {
+			var got string
+			if err := tx.QueryRow(ctx, `SELECT v.display_status FROM quests q JOIN quest_display_status v ON v.id = q.id WHERE q.public_id = $1`, f.ids[i]).Scan(&got); err != nil {
 				t.Fatal(err)
 			}
-			b, err := read.ByShortCode(ctx, f.codes[i])
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !reflect.DeepEqual(a, b) || a.DisplayStatus != c.display || a.DurationHours != c.duration || string(a.Status) != c.status || a.DocumentID != f.doc || a.DiscordDesiredRevision != 8 || a.DiscordAppliedRevision != 3 {
-				t.Fatalf("id=%+v code=%+v expected=%+v", a, b, c)
+			if got != c.display {
+				t.Fatalf("status %s at %s with %d seats filled: display=%s want=%s", c.status, c.delta, c.filled, got, c.display)
 			}
 		})
 	}

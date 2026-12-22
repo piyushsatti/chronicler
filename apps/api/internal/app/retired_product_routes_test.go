@@ -1,32 +1,20 @@
 package app_test
 
 import (
-	"context"
-	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/piyushsatti/chronicler/apps/api/internal/app"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/auth"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/config"
-	"github.com/piyushsatti/chronicler/apps/api/internal/quest"
 )
 
-type retiredRouteRunner struct{ calls int }
-
-func (r *retiredRouteRunner) Do(context.Context, func(quest.Repository) error) error {
-	r.calls++
-	return errors.New("retired route reached a write transaction")
-}
-
 func TestRetiredQuestCharacterMemberAndNotificationRoutesReturnNotFound(t *testing.T) {
-	runner := &retiredRouteRunner{}
 	mux := http.NewServeMux()
-	app.MountFromAPI(mux, app.API{QuestCmd: quest.NewCommands(runner, time.Now)}, config.Config{})
+	app.MountFromAPI(mux, app.API{}, config.Config{})
 	actor, err := auth.NewAuthority("member", []auth.Role{auth.Player}, "active", "")
 	if err != nil {
 		t.Fatal(err)
@@ -63,8 +51,5 @@ func TestRetiredQuestCharacterMemberAndNotificationRoutesReturnNotFound(t *testi
 				}
 			})
 		}
-	}
-	if runner.calls != 0 {
-		t.Errorf("retired routes began %d write transactions", runner.calls)
 	}
 }

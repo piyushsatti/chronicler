@@ -13,19 +13,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/piyushsatti/chronicler/apps/api/internal/delivery"
 	"github.com/piyushsatti/chronicler/apps/api/internal/ingest"
-	"github.com/piyushsatti/chronicler/apps/api/internal/platform/auth"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/db"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/dbgen"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/dbtest"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/jobs"
-	"github.com/piyushsatti/chronicler/apps/api/internal/quest"
 )
 
-func TestQuestCommandJobAndMockDiscord(t *testing.T) {
+func TestQuestJobAndMockDiscord(t *testing.T) {
 	pool := integrationPool(t)
 	ctx := context.Background()
 	publicID, key := insertOpenQuest(t, pool)
@@ -34,11 +32,7 @@ func TestQuestCommandJobAndMockDiscord(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	repo := quest.NewPostgresRepository(dbgen.New(tx))
-	if err := repo.RecordDesiredRevision(ctx, publicID); err != nil {
-		_ = tx.Rollback(ctx)
-		t.Fatal(err)
-	}
+	requestDiscordSync(t, dbgen.New(tx), publicID)
 	if err := tx.Rollback(ctx); err != nil {
 		t.Fatal(err)
 	}
@@ -54,15 +48,11 @@ func TestQuestCommandJobAndMockDiscord(t *testing.T) {
 		t.Fatalf("rollback left desired=%d jobs=%d", desired, jobsN)
 	}
 
-	cmd := quest.NewCommands(db.NewRunner(pool, func(tx pgx.Tx) quest.Repository {
-		return quest.NewPostgresRepository(dbgen.New(tx))
-	}), time.Now)
-	actor := auth.Claims{MemberID: seedDM}
-	if _, err := cmd.TransitionStatus(ctx, actor, publicID, quest.Played); err != nil {
+	if _, err := pool.Exec(ctx, `UPDATE quests SET status = 'played' WHERE public_id = $1`, publicID); err != nil {
 		t.Fatal(err)
 	}
-	if err := cmd.SyncDiscord(ctx, actor, publicID); err != nil {
-		t.Fatal(err)
+	for range 2 {
+		requestDiscordSync(t, dbgen.New(pool.Pool), publicID)
 	}
 
 	var payload []byte
@@ -229,6 +219,28 @@ func TestQuestCommandJobAndMockDiscord(t *testing.T) {
 	t.Cleanup(func() {
 		_, _ = pool.Exec(context.Background(), `DELETE FROM discord_activity_events WHERE event_id = $1`, eventID)
 	})
+}
+
+// requestDiscordSync bumps the desired revision and enqueues its job with the
+// SQL that the product quest commands run.
+func requestDiscordSync(t *testing.T, q *dbgen.Queries, publicID string) {
+	t.Helper()
+	ctx := context.Background()
+	id, err := db.ParseUUID(publicID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	row, err := q.ProductQuestBumpDiscordDesired(ctx, dbgen.ProductQuestBumpDiscordDesiredParams{
+		At: pgtype.Timestamptz{Time: time.Now(), Valid: true}, QuestID: id,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := jobs.NewEnqueuer(jobs.NewFromQueries(q)).EnqueueQuestDiscord(ctx, jobs.QuestDiscordPayload{
+		ID: row.ID, PublicID: publicID, DesiredRevision: int(row.DiscordDesiredRevision),
+	}); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func insertOpenQuest(t *testing.T, pool *db.Pool) (string, string) {
