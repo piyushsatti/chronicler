@@ -17,6 +17,7 @@ This replaces only the database choice in operations/003. The VM, the tunnel, th
 - **The API connects through the session pooler** (port 5432, TLS). The worker holds an advisory lock for as long as its session, which the transaction pooler (6543) cannot keep. The direct connection is IPv6 only.
 - **Backups are ours.** The free plan makes none, so the nightly pull of [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md) must be running before the switch.
 - **The switch is a release** ([operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)), with `database_move: switch`: the writers stop, the database is copied and checked table by table, and a failed release returns to the old database. See [database-move](/docs/systems/operations/database-move.md).
+- **The old database is not kept after the move.** The switch runs in a maintenance window. Once a last backup of the old database has been restored somewhere else and its totals match, the user deletes the old database the same day (the user, 2026-12-22). The backup is what remains.
 
 ## Reasoning
 
