@@ -408,6 +408,16 @@ jobs:
             done <<<"$images"
           done
           docker system df
+      # The numbers that size the VM. A failure here must not roll back a healthy deploy.
+      - name: Report host capacity
+        if: ${{ success() }}
+        continue-on-error: true
+        run: |
+          free -m
+          swapon --show
+          df -h /
+          docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}'
+          du -h "$HOME/backups/$PROJECT"/*.dump | tail -n 3
       # Only the API and bot roll back: the tunnel connector is pinned in the
       # Compose file, and the database is never restored here.
       - name: Roll back to previous images
