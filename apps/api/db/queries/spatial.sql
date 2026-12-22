@@ -16,8 +16,6 @@ WHERE ($1::text IS NULL OR kind = $1)
 ORDER BY name;
 -- name: GetGameCalendar :one
 SELECT definition FROM game_calendar WHERE id = 1;
--- name: GetGameDayForRealDate :one
-SELECT game_day FROM game_time_map WHERE real_date = $1;
 -- name: UpsertGameTimeMapDay :exec
 INSERT INTO game_time_map (real_date, game_day)
 VALUES ($1, $2)

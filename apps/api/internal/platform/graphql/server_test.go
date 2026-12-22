@@ -363,7 +363,9 @@ func TestLiveAuthorityInterceptorFailures(t *testing.T) {
 	}{
 		{"anonymous authority", func(context.Context, string) (auth.Authority, error) { return auth.Authority{}, nil }, "FORBIDDEN", ""},
 		{"mismatched member", func(context.Context, string) (auth.Authority, error) { return other, nil }, "FORBIDDEN", ""},
-		{"plain error", func(context.Context, string) (auth.Authority, error) { return auth.Authority{}, errors.New("database boom") }, "INTERNAL", "database boom"},
+		{"plain error", func(context.Context, string) (auth.Authority, error) {
+			return auth.Authority{}, errors.New("database boom")
+		}, "INTERNAL", "database boom"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			logs.Reset()

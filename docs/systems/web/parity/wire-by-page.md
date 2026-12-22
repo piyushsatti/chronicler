@@ -4,12 +4,12 @@ Derived from legacy `app/api/queries/*` and `app/hooks/*`. Rows marked **TBD** u
 
 ## Core and quests
 
-| Route                   | Reads                                         | Writes                    | Invalidations | Owner task      |
-| ----------------------- | --------------------------------------------- | ------------------------- | ------------- | --------------- |
-| `/`                     | `HomeBuckets`, `HomeWarRoom`, `GET /v1/stats` | —                         | —             | T310-feat-home  |
-| `/quests`               | `QuestBoard`                                  | —                         | —             | T311-feat-quest |
-| `/quests/:code`         | `Quest`, participations, discord delivery     | signup, transition, close | quest, board  | T311-feat-quest |
-| `/quests/:code/summary` | `QuestSummaryPage`                            | —                         | —             | T311-feat-quest |
+| Route                   | Reads                                     | Writes                    | Invalidations | Owner task      |
+| ----------------------- | ----------------------------------------- | ------------------------- | ------------- | --------------- |
+| `/`                     | `HomeBuckets`, `HomeWarRoom`              | —                         | —             | T310-feat-home  |
+| `/quests`               | `QuestBoard`                              | —                         | —             | T311-feat-quest |
+| `/quests/:code`         | `Quest`, participations, discord delivery | signup, transition, close | quest, board  | T311-feat-quest |
+| `/quests/:code/summary` | `QuestSummaryPage`                        | —                         | —             | T311-feat-quest |
 
 ## Characters and community
 

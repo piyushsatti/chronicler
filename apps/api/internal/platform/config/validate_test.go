@@ -8,14 +8,14 @@ import (
 
 func validProd() Config {
 	return Config{
-		Env:             EnvProduction,
-		DiscordSecret:   "s",
-		DiscordClientID: "c",
-		JWTSecret:       strings.Repeat("j", 32),
+		Env:               EnvProduction,
+		DiscordSecret:     "s",
+		DiscordClientID:   "c",
+		JWTSecret:         strings.Repeat("j", 32),
 		IngestSecret:      strings.Repeat("i", 32),
 		AgentWorkerSecret: strings.Repeat("w", 32),
 		DiscordRedirect:   "https://app.example.com/auth/discord/callback",
-		CORSOrigins:     []string{"https://app.example.com"},
+		CORSOrigins:       []string{"https://app.example.com"},
 		Discord: DiscordConfig{
 			BotToken: "bot-token",
 			GuildID:  "guild-id",

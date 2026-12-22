@@ -10,18 +10,15 @@ import (
 	"github.com/piyushsatti/chronicler/apps/api/internal/agent"
 	"github.com/piyushsatti/chronicler/apps/api/internal/character"
 	"github.com/piyushsatti/chronicler/apps/api/internal/delivery"
-	"github.com/piyushsatti/chronicler/apps/api/internal/document"
 	"github.com/piyushsatti/chronicler/apps/api/internal/graph"
 	"github.com/piyushsatti/chronicler/apps/api/internal/ingest"
 	"github.com/piyushsatti/chronicler/apps/api/internal/member"
-	"github.com/piyushsatti/chronicler/apps/api/internal/notification"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/auth"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/config"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/db"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/dbgen"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/jobs"
 	"github.com/piyushsatti/chronicler/apps/api/internal/quest"
-	"github.com/piyushsatti/chronicler/apps/api/internal/site"
 )
 
 type WireOption func(*wireOptions)
@@ -35,18 +32,14 @@ func WithDdbClient(client character.DdbClient) WireOption {
 }
 
 type API struct {
-	Authority     auth.AuthorityResolver
-	Pool          *db.Pool
-	QuestCmd      quest.Commands
-	Resolver      *graph.Resolver
-	Ingest        ingest.Store
-	Agent         *agent.Service
-	JobStore      jobs.Store
-	Members       *member.PostgresStore
-	Notifications notification.Queries
-	Documents     document.Queries
-	SiteStats     func(context.Context) (site.Stats, error)
-	MemberMe      func(string) (member.Member, error)
+	Authority auth.AuthorityResolver
+	Pool      *db.Pool
+	QuestCmd  quest.Commands
+	Resolver  *graph.Resolver
+	Ingest    ingest.Store
+	Agent     *agent.Service
+	JobStore  jobs.Store
+	Members   *member.PostgresStore
 }
 
 func Wire(ctx context.Context, cfg config.Config, opts ...WireOption) API {
@@ -56,12 +49,6 @@ func Wire(ctx context.Context, cfg config.Config, opts ...WireOption) API {
 	}
 	mem := API{
 		QuestCmd: quest.NewCommands(quest.MemoryRunner(), time.Now),
-		SiteStats: func(context.Context) (site.Stats, error) {
-			return site.Stats{}, nil
-		},
-		MemberMe: func(id string) (member.Member, error) {
-			return member.Member{ID: id, Handle: "me", DisplayName: "Me", Status: member.StatusActive}, nil
-		},
 		Ingest:   &ingest.MemoryStore{},
 		Agent:    agent.New(cfg.IngestSecret, cfg.AgentWorkerSecret, nil, cfg.Agent.InlineComplete),
 		JobStore: &delivery.MemoryStore{},
@@ -90,7 +77,6 @@ func emptyServices(_ quest.Commands) graph.Services {
 
 func wirePostgres(ctx context.Context, cfg config.Config, pool *db.Pool, base API, ddbClient character.DdbClient) API {
 	pgxPool := pool.Pool
-	q := dbgen.New(pgxPool)
 	jobStore := jobs.NewPostgresStore(pgxPool)
 
 	questRunner := db.NewRunner(pool, func(tx pgx.Tx) quest.Repository {
@@ -116,13 +102,6 @@ func wirePostgres(ctx context.Context, cfg config.Config, pool *db.Pool, base AP
 		panic("member authority wiring: " + err.Error())
 	}
 	base.Authority = memStore.ResolveAuthority
-	docRepo := document.NewPostgresReadRepo(pgxPool)
-	docQ := document.Queries{
-		Repo:      docRepo,
-		Revisions: docRepo.ListRevisions,
-		Trash:     docRepo.ListTrash,
-	}
-	sitePG := site.NewPostgresStats(pgxPool)
 
 	services, err := wireProductServices(pgxPool, pool, memStore, []byte(cfg.JWTSecret), graph.Services{}, ddbClient)
 	if err != nil {
@@ -138,15 +117,9 @@ func wirePostgres(ctx context.Context, cfg config.Config, pool *db.Pool, base AP
 	base.Pool = pool
 	base.QuestCmd = questCmd
 	base.Resolver = resolver
-	base.Documents = docQ
-	base.Notifications = notification.Queries{Repo: notification.NewPostgresRepository(q)}
 	base.Ingest = ingest.NewPostgresStore(pgxPool)
 	base.Agent = agent.New(cfg.IngestSecret, cfg.AgentWorkerSecret, agent.NewPostgresStore(pgxPool), cfg.Agent.InlineComplete)
 	base.JobStore = jobStore
 	base.Members = memStore
-	base.SiteStats = sitePG.Stats
-	base.MemberMe = func(id string) (member.Member, error) {
-		return memStore.GetByID(context.Background(), id)
-	}
 	return base
 }

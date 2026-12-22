@@ -48,13 +48,12 @@ function dispatchFeatureGraphql(body: GraphqlRequestBody) {
   });
 }
 
-/** Dual-mock account loads: REST /v1/members/me (HEAD) + GraphQL MemberMe (Wave A). */
+/** Mock the account load: GraphQL MemberMe. */
 export function mockMemberMe(
   respond: () => Response | Promise<Response>,
   graphqlData?: () => unknown | Promise<unknown>,
 ) {
   server.use(
-    http.get('/v1/members/me', async () => respond()),
     http.post(GRAPHQL_PATH, async ({ request }) => {
       const body = (await request.json()) as GraphqlRequestBody;
       if (graphqlOperationName(body.query) === 'MemberMe') {
@@ -110,7 +109,6 @@ export function mockGraphqlOps(
 ) {
   const account = me ?? { ...goodMe, roles: ['admin'] };
   server.use(
-    http.get('/v1/members/me', () => HttpResponse.json(account)),
     http.post(GRAPHQL_PATH, async ({ request }) => {
       const body = (await request.json()) as GraphqlRequestBody;
       const name = graphqlOperationName(body.query);
@@ -146,7 +144,6 @@ export function trackPrivilegedRequests() {
   const requested: string[] = [];
   const record = async ({ request }: { request: Request }) => {
     const pathname = new URL(request.url).pathname;
-    if (pathname === '/v1/members/me') return;
     if (pathname === GRAPHQL_PATH) {
       try {
         const clone = request.clone();

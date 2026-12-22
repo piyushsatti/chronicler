@@ -5,13 +5,6 @@ import (
 	"log/slog"
 )
 
-// Queries retains the mounted revision and trash protocols.
-type Queries struct {
-	Repo      ReadRepository
-	Revisions func(ctx context.Context, documentID string, limit, offset int) ([]Revision, error)
-	Trash     func(ctx context.Context, limit, offset int) ([]TrashItem, error)
-}
-
 // projectDocument is the sole returned-body boundary for direct, enumerated and
 // batch reads. Repository bodies stay raw; returned values are request-scoped.
 func projectDocument(ctx context.Context, d Document, scope ViewerScope) (Document, error) {

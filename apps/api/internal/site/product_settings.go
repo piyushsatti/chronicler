@@ -6,11 +6,11 @@ import (
 )
 
 const (
-	settingHomeBanner              = "home_banner"
-	settingQuestAnnouncementRole   = "quest_announcement_role"
-	settingDiscordDeliveryMode     = "discord_delivery_mode"
-	settingPublicOrigin            = "public_origin"
-	defaultDiscordDeliveryMode     = "disabled"
+	settingHomeBanner            = "home_banner"
+	settingQuestAnnouncementRole = "quest_announcement_role"
+	settingDiscordDeliveryMode   = "discord_delivery_mode"
+	settingPublicOrigin          = "public_origin"
+	defaultDiscordDeliveryMode   = "disabled"
 )
 
 func defaultHomeBannerPayload() []byte {

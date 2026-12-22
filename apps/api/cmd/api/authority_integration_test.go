@@ -175,6 +175,49 @@ func assertAuthorityDBCORS(t *testing.T, w *httptest.ResponseRecorder) {
 	}
 }
 
+// authorityGraphResult runs one GraphQL operation through the production chain
+// and returns its data and the code of its first error, if any.
+func authorityGraphResult(t *testing.T, handler http.Handler, token, query string, vars map[string]any) (map[string]json.RawMessage, string, []byte) {
+	t.Helper()
+	body, err := json.Marshal(map[string]any{"query": query, "variables": vars})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := authorityDBRequest(handler, http.MethodPost, "/v1/graphql", token, body)
+	assertAuthorityDBCORS(t, w)
+	if w.Code != http.StatusOK {
+		t.Fatalf("GraphQL status=%d body=%s", w.Code, w.Body)
+	}
+	var result struct {
+		Data   map[string]json.RawMessage `json:"data"`
+		Errors []struct {
+			Extensions struct {
+				Code string `json:"code"`
+			} `json:"extensions"`
+		} `json:"errors"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &result); err != nil {
+		t.Fatalf("GraphQL result=%s err=%v", w.Body, err)
+	}
+	if len(result.Errors) == 0 {
+		return result.Data, "", w.Body.Bytes()
+	}
+	return result.Data, result.Errors[0].Extensions.Code, w.Body.Bytes()
+}
+
+func assertAuthorityGraphCode(t *testing.T, handler http.Handler, token, query, want string) {
+	t.Helper()
+	if _, code, raw := authorityGraphResult(t, handler, token, query, nil); code != want {
+		t.Fatalf("GraphQL code=%q want=%q body=%s", code, want, raw)
+	}
+}
+
+const (
+	memberMeQuery       = `{ memberMe { id handle displayName roles } }`
+	documentsTrashQuery = `{ documentsTrash { total } }`
+	unreadCountQuery    = `{ myUnreadNotificationCount }`
+)
+
 func assertAuthorityDBProblem(t *testing.T, w *httptest.ResponseRecorder, status int, code string) {
 	t.Helper()
 	assertAuthorityDBCORS(t, w)
@@ -242,23 +285,17 @@ func TestProductionChainPostgresRolesReplaceSignedTokenRoles(t *testing.T) {
 	m := f.member(t, auth.Player)
 	token := f.token(t, m.publicID, auth.Admin, auth.DM)
 	for _, step := range []struct {
-		name   string
-		roles  []string
-		status int
+		name  string
+		roles []string
+		code  string
 	}{
-		{"forged admin denied", []string{"player"}, http.StatusForbidden},
-		{"current admin allowed despite unchanged token", []string{"admin", "player"}, http.StatusOK},
-		{"admin removal invalidates stale token", []string{"player"}, http.StatusForbidden},
+		{"forged admin denied", []string{"player"}, "FORBIDDEN"},
+		{"current admin allowed despite unchanged token", []string{"admin", "player"}, ""},
+		{"admin removal invalidates stale token", []string{"player"}, "FORBIDDEN"},
 	} {
 		t.Run(step.name, func(t *testing.T) {
 			f.exec(t, "UPDATE members SET roles = $2 WHERE id = $1", m.rowID, step.roles)
-			w := authorityDBRequest(f.handler, http.MethodGet, "/v1/documents/trash", token, nil)
-			if step.status == http.StatusForbidden {
-				assertAuthorityDBProblem(t, w, step.status, "FORBIDDEN")
-			} else if w.Code != step.status {
-				t.Fatalf("current admin status=%d body=%s", w.Code, w.Body)
-			}
-			assertAuthorityDBCORS(t, w)
+			assertAuthorityGraphCode(t, f.handler, token, documentsTrashQuery, step.code)
 			a, err := f.runtime.Authority(context.Background(), m.publicID)
 			want := make([]auth.Role, len(step.roles))
 			for i, role := range step.roles {
@@ -347,8 +384,7 @@ func TestProductionChainPostgresDraftOwnershipAndActiveStatus(t *testing.T) {
 	for _, status := range []string{"inactive", "banned"} {
 		t.Run(status+" author rejected before document lookup", func(t *testing.T) {
 			f.exec(t, "UPDATE members SET status = $2 WHERE id = $1", author.rowID, status)
-			w := authorityDBRequest(f.handler, http.MethodGet, "/v1/members/me", token, nil)
-			assertAuthorityDBProblem(t, w, http.StatusForbidden, "FORBIDDEN")
+			assertAuthorityGraphCode(t, f.handler, token, memberMeQuery, "FORBIDDEN")
 			body, err := json.Marshal(map[string]any{
 				"query":     `query($id: ID!) { documentById(id: $id) { id effectiveBody } }`,
 				"variables": map[string]string{"id": owned.publicID},
@@ -356,7 +392,7 @@ func TestProductionChainPostgresDraftOwnershipAndActiveStatus(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			w = authorityDBRequest(f.handler, http.MethodPost, "/v1/graphql", token, body)
+			w := authorityDBRequest(f.handler, http.MethodPost, "/v1/graphql", token, body)
 			assertAuthorityDBCORS(t, w)
 			if w.Code != http.StatusOK {
 				t.Fatalf("GraphQL status=%d body=%s", w.Code, w.Body)
@@ -391,18 +427,19 @@ func TestProductionChainPostgresMissingAuthorityAndLookupFailureKeepCORS(t *test
 		{"malformed member ID", "malformed-member-uuid"},
 	} {
 		t.Run(identity.name, func(t *testing.T) {
-			w := authorityDBRequest(f.handler, http.MethodGet, "/v1/members/me", f.token(t, identity.id, auth.Admin), nil)
-			assertAuthorityDBProblem(t, w, http.StatusForbidden, "FORBIDDEN")
+			assertAuthorityGraphCode(t, f.handler, f.token(t, identity.id, auth.Admin), memberMeQuery, "FORBIDDEN")
 		})
 	}
 	token := f.token(t, m.publicID, auth.Admin)
-	w := authorityDBRequest(apiHandler(f.mux, f.cfg, nil), http.MethodGet, "/v1/members/me", token, nil)
+	// Every path except GraphQL resolves authority in the middleware, before routing.
+	w := authorityDBRequest(apiHandler(f.mux, f.cfg, nil), http.MethodGet, "/health", token, nil)
 	assertAuthorityDBProblem(t, w, http.StatusInternalServerError, "INTERNAL")
 	// This closes only Wire's test pool, leaving the fixture's separate pool
 	// connected for cleanup. A genuine repository failure must fail closed.
 	f.runtime.Pool.Close()
-	w = authorityDBRequest(f.handler, http.MethodGet, "/v1/members/me", token, nil)
+	w = authorityDBRequest(f.handler, http.MethodGet, "/health", token, nil)
 	assertAuthorityDBProblem(t, w, http.StatusInternalServerError, "INTERNAL")
+	assertAuthorityGraphCode(t, f.handler, token, memberMeQuery, "INTERNAL")
 }
 
 func TestProductionChainPostgresRevocationWhileEarlierRequestInFlight(t *testing.T) {
@@ -437,8 +474,7 @@ func TestProductionChainPostgresRevocationWhileEarlierRequestInFlight(t *testing
 		t.Fatal("request did not reach handler after SQL authority resolution")
 	}
 	f.exec(t, "UPDATE members SET roles = ARRAY['player'] WHERE id = $1", m.rowID)
-	w := authorityDBRequest(f.handler, http.MethodGet, "/v1/documents/trash", token, nil)
-	assertAuthorityDBProblem(t, w, http.StatusForbidden, "FORBIDDEN")
+	assertAuthorityGraphCode(t, f.handler, token, documentsTrashQuery, "FORBIDDEN")
 	close(release)
 	select {
 	case first := <-completed:

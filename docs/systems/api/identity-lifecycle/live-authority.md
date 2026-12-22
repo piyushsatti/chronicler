@@ -1,6 +1,6 @@
 # Live authority
 
-How the API decides who a caller is and what that caller may do. What crosses to web (the JWT, `GET /v1/members/me`) is in [web--api](/docs/interfaces/web--api.md); this page holds the rules inside the API.
+How the API decides who a caller is and what that caller may do. What crosses to web (the JWT, `Query.memberMe`) is in [web--api](/docs/interfaces/web--api.md); this page holds the rules inside the API.
 
 ## Rules
 
@@ -19,11 +19,11 @@ The per-row read-audience family is documents, revisions and links; public quest
 | Mechanism                          | Location                                                                                                                                                                | Status                                                                                                                                                        |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Verified request Authority         | `apiHandler` → `auth.LiveMiddleware` on every route except `POST /v1/graphql` (identity middleware, then post-validation GraphQL authority) → Postgres member authority | Implemented; GraphQL authority failures are GraphQL errors; REST keeps problem+json; isolated native request tests cover role changes and fail-closed lookups |
-| Account identity and role response | `GET /v1/members/me`                                                                                                                                                    | Exactly four fields; roles use that same verified Authority                                                                                                   |
+| Account identity and role response | `Query.memberMe`                                                                                                                                                        | Roles use that same verified Authority                                                                                                                        |
 
 ### Remaining enforcement boundaries
 
-- Document audience/admin bypass and protected override logging are implemented in `Specification.Allows`, `ScopeFromAuthority` and `projectBody`; `TestPrivilegedCallbacksAreGatedBeforeDelegation` and `TestAdminBlockOverrideAuditOmitsProtectedBytes` cover those boundaries.
+- Document audience/admin bypass and protected override logging are implemented in `Specification.Allows`, `ScopeFromAuthority` and `projectBody`; `TestProductionChainRevisionsAndTrashUsePrivilegedQueryBoundary` and `TestAdminBlockOverrideAuditOmitsProtectedBytes` cover those boundaries.
 - Character reads exist, but owner-only mutation, sync and staff assessment commands are absent from the current Go character API. Their authorization requirements are **not enforced as implemented operations**.
 - Platform-owner fixed-account representation, complete declaration coverage across aggregates, and a common audit distinction for all privileged overrides are **not enforced** by the current provider. Existing quest admin branches are not proof of shared shared/017 conformance.
 - The full lifecycle matrix is **not enforced**. Document reads filter tombstones; quest/character/region soft-delete columns and commands are absent. Current aggregate cascades can remove retained ledgers/revisions on physical deletion.
@@ -52,4 +52,4 @@ Web and Discord send identity credentials. Web may cache a validated member resp
 
 ## Route cutover
 
-The planned product cutover replaces GET /v1/members/me with Query.memberMe under the [web--api](/docs/interfaces/web--api.md) transport rules. Existing HTTP behavior above remains an as-built boundary until the scheduled route removal. Same-request authority/cache invalidation is specified in the [API contract](/docs/systems/api/contracts/graphql-contract.md), not inferred from old HTTP test success.
+Product reads and commands use GraphQL only, under the [web--api](/docs/interfaces/web--api.md) transport rules. Same-request authority/cache invalidation is specified in the [API contract](/docs/systems/api/contracts/graphql-contract.md), not inferred from old HTTP test success.
