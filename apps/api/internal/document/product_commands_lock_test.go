@@ -116,11 +116,11 @@ func (r lockRunner) Do(_ context.Context, fn func(ProductCommandRepos) error) er
 
 type lockWriteRepo struct {
 	DocumentWriteRepository
-	publish       PublishDocumentState
-	publishErr    error
-	publishStore  error
-	publishCalls  int
-	unpublishErr  error
+	publish      PublishDocumentState
+	publishErr   error
+	publishStore error
+	publishCalls int
+	unpublishErr error
 }
 
 func (r *lockWriteRepo) LockPublishDocument(context.Context, PublishDocumentSpec) (PublishDocumentState, error) {

@@ -22,17 +22,6 @@ func (q *Queries) GetGameCalendar(ctx context.Context) ([]byte, error) {
 	return definition, err
 }
 
-const getGameDayForRealDate = `-- name: GetGameDayForRealDate :one
-SELECT game_day FROM game_time_map WHERE real_date = $1
-`
-
-func (q *Queries) GetGameDayForRealDate(ctx context.Context, realDate pgtype.Date) (int32, error) {
-	row := q.db.QueryRow(ctx, getGameDayForRealDate, realDate)
-	var game_day int32
-	err := row.Scan(&game_day)
-	return game_day, err
-}
-
 const getMapByAtlasCode = `-- name: GetMapByAtlasCode :one
 SELECT m.public_id AS id, m.name, m.atlas_code, m.map_kind AS family, r.public_id AS region_id
 FROM maps m

@@ -93,7 +93,7 @@ type fakeDiscord struct {
 	failHeader    http.Header
 	failBody      string
 	eventResponse string
-	events []map[string]any
+	events        []map[string]any
 	// loseEventCreates drops that many create responses after recording the event.
 	loseEventCreates int
 	dropResponse     bool

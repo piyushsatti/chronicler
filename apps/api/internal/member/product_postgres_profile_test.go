@@ -83,9 +83,9 @@ func (r *profileScriptRows) Scan(dest ...any) error {
 	}
 	return row.scan(dest...)
 }
-func (r *profileScriptRows) Values() ([]any, error)     { return nil, nil }
-func (r *profileScriptRows) RawValues() [][]byte        { return nil }
-func (r *profileScriptRows) Conn() *pgx.Conn            { return nil }
+func (r *profileScriptRows) Values() ([]any, error) { return nil, nil }
+func (r *profileScriptRows) RawValues() [][]byte    { return nil }
+func (r *profileScriptRows) Conn() *pgx.Conn        { return nil }
 
 func profileSQLKey(sql string) string {
 	switch {

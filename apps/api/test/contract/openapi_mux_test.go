@@ -1,9 +1,9 @@
 package contract_test
 
 import (
-	"context"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"testing"
@@ -13,30 +13,17 @@ import (
 	"github.com/piyushsatti/chronicler/apps/api/internal/graph"
 	"github.com/piyushsatti/chronicler/apps/api/internal/ingest"
 	"github.com/piyushsatti/chronicler/apps/api/internal/login"
-	"github.com/piyushsatti/chronicler/apps/api/internal/member"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/httpserver"
-	"github.com/piyushsatti/chronicler/apps/api/internal/site"
-	"github.com/piyushsatti/chronicler/apps/api/internal/spatial"
 	"gopkg.in/yaml.v3"
 )
 
 // HTTP methods we care about on the public surface.
 var httpMethods = []string{"get", "post", "put", "patch", "delete"}
 
-// muxOnlyAllowlist: product REST routes still mounted on the mux while
-// openapi.yaml is GraphQL-first (product REST removed in 9daaef2). Ingest,
-// agent, and auth paths remain real OpenAPI entries and must NOT appear here.
-// Shrink this list as REST handlers are deleted.
+// muxOnlyAllowlist: /v1 routes mounted without an openapi.yaml entry. Product
+// reads and commands go through GraphQL, so a new REST route fails this test.
 var muxOnlyAllowlist = map[string]struct{}{
-	"POST /v1/graphql":                                 {}, // described in openapi info; not a REST path entry
-	"GET /v1/documents/{id}/revisions":      {},
-	"GET /v1/documents/trash":               {},
-	"GET /v1/me/notifications/unread-count": {},
-	"GET /v1/members/me":                    {},
-	"GET /v1/search/kinds":                  {},
-	"GET /v1/stats":                         {},
-	"GET /v1/time/game-date":                {},
-	"GET /v1/time/real-dates":               {},
+	"POST /v1/graphql": {}, // described in openapi info; not a REST path entry
 }
 
 func TestOpenAPIMatchesMux(t *testing.T) {
@@ -95,40 +82,40 @@ func TestMuxOnlyAllowlistStillRegistered(t *testing.T) {
 	}
 }
 
-func TestMemberMeCanonicalGraphQLAndMount(t *testing.T) {
-	// Product identity is GraphQL Query.memberMe; REST /v1/members/me remains
-	// mounted during transition and is allowlisted out of OpenAPI.
+// The eight product reads that used to have REST twins keep their GraphQL
+// query and their row in the routing record, and no longer mount a route.
+func TestRemovedProductRoutesKeepGraphQLDestination(t *testing.T) {
 	routing, err := os.ReadFile(filepath.Join(contractsDir(t), "field-routing.md"))
 	if err != nil {
 		t.Fatal(err)
-	}
-	if !strings.Contains(string(routing), "`GET /v1/members/me`") || !strings.Contains(string(routing), "Query.memberMe") {
-		t.Fatal("memberMe lost canonical field-routing")
 	}
 	schema, err := os.ReadFile(filepath.Join(contractsDir(t), "schema.graphql"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	doc := string(schema)
-	if !strings.Contains(doc, "memberMe:") || !strings.Contains(doc, "type MemberType") {
-		t.Fatal("memberMe GraphQL surface missing")
+	mounted := map[string]bool{}
+	for _, op := range mountMuxOperations(t) {
+		mounted[op] = true
 	}
-	for _, field := range []string{"id: ID!", "handle: String!", "displayName: String!", "roles: [String!]!"} {
-		if !strings.Contains(doc, field) {
-			t.Fatalf("MemberType missing %s", field)
+	for route, query := range map[string]string{
+		"GET /v1/documents/{id}/revisions":      "documentRevisions",
+		"GET /v1/documents/trash":               "documentsTrash",
+		"GET /v1/me/notifications/unread-count": "myUnreadNotificationCount",
+		"GET /v1/members/me":                    "memberMe",
+		"GET /v1/search/kinds":                  "searchableKinds",
+		"GET /v1/stats":                         "siteStats",
+		"GET /v1/time/game-date":                "gameDate",
+		"GET /v1/time/real-dates":               "realDates",
+	} {
+		if mounted[route] {
+			t.Errorf("%s is mounted again", route)
 		}
-	}
-	registrations := 0
-	for _, got := range mountMuxOperations(t) {
-		if got == "GET /v1/members/me" {
-			registrations++
+		if !regexp.MustCompile(`(?m)^  ` + query + `[(:]`).Match(schema) {
+			t.Errorf("GraphQL query %s missing", query)
 		}
-	}
-	if registrations != 1 {
-		t.Fatalf("members/me registrations=%d want=1", registrations)
-	}
-	if _, ok := muxOnlyAllowlist["GET /v1/members/me"]; !ok {
-		t.Fatal("transitional REST members/me must stay on muxOnlyAllowlist until deleted")
+		if !regexp.MustCompile("(?m)^.*`" + regexp.QuoteMeta(route) + "`.*Query\\." + query + `\b`).Match(routing) {
+			t.Errorf("field-routing.md lost %s -> %s", route, query)
+		}
 	}
 }
 
@@ -136,20 +123,15 @@ func mountMuxOperations(t *testing.T) []string {
 	t.Helper()
 	mux := httpserver.NewRecordingMux()
 	app.Mount(mux, app.HTTPDeps{
-		Resolver:  &graph.Resolver{},
-		SiteStats: func(context.Context) (site.Stats, error) { return site.Stats{}, nil },
-		MemberMe: func(id string) (member.Member, error) {
-			return member.Member{ID: id, Handle: "me", DisplayName: "Me", Status: member.StatusActive}, nil
-		},
+		Resolver: &graph.Resolver{},
 		Login: login.New(login.Config{
 			ClientID:     "test",
 			ClientSecret: "dev",
 			RedirectURI:  "http://localhost/auth/discord/callback",
 			JWTSecret:    "test-secret",
 		}, login.StaticMemberStore{}),
-		Ingest:      ingest.New("test-ingest", &ingest.MemoryStore{}),
-		Agent:       agent.New("test-ingest", "test-worker", nil, false),
-		SpatialTime: spatial.EmptyTimeMap{},
+		Ingest: ingest.New("test-ingest", &ingest.MemoryStore{}),
+		Agent:  agent.New("test-ingest", "test-worker", nil, false),
 	})
 	out := append([]string(nil), mux.Patterns...)
 	sort.Strings(out)

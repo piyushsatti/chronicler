@@ -34,9 +34,17 @@ func readNativeBody(ids ...string) []byte {
 	body, _ := json.Marshal(map[string]any{"query": `mutation($ids:[ID!]!,$key:String!){markNotificationsRead(ids:$ids,meta:{idempotencyKey:$key}){affectedCount replayed}}`, "variables": map[string]any{"ids": ids, "key": uuid.NewString()}})
 	return body
 }
+func assertCredentialedCORS(t *testing.T, w *httptest.ResponseRecorder) {
+	t.Helper()
+	assertAuthorityDBCORS(t, w)
+	if w.Header().Get("Access-Control-Allow-Credentials") != "true" || w.Header().Get("Vary") != "Origin" {
+		t.Fatalf("CORS headers=%v", w.Header())
+	}
+}
+
 func assertNativeReadSuccess(t *testing.T, w *httptest.ResponseRecorder) {
 	t.Helper()
-	assertUnreadNativeCORS(t, w)
+	assertCredentialedCORS(t, w)
 	var result struct {
 		Data struct {
 			Receipt *struct {
@@ -325,9 +333,9 @@ func TestNotificationsMarkReadGraphQLUnknownCommitOutcomeSafeRetry(t *testing.T)
 
 func assertGraphReadFailure(t *testing.T, w *httptest.ResponseRecorder, status int, code string) {
 	t.Helper()
-	assertUnreadNativeCORS(t, w)
+	assertCredentialedCORS(t, w)
 	if w.Code != http.StatusOK {
-		assertNativeUnreadProblem(t, w, status, code)
+		assertAuthorityDBProblem(t, w, status, code)
 		return
 	}
 	var result struct {

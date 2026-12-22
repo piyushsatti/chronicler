@@ -372,58 +372,38 @@ func TestProductionChainRevisionsAndTrashUsePrivilegedQueryBoundary(t *testing.T
 	admin := f.member(t, auth.Admin)
 	d := f.doc(t, "", &author, document.StatusPublished, document.VisibilityPublic)
 	f.exec(t, `INSERT INTO document_revisions(document_id,rev,reason,title,body) VALUES($1,1,'private-reason','private-revision-title','private-revision-body')`, d.rowID)
-	for _, tc := range []struct {
-		name, token string
-		status      int
-	}{
-		{"anonymous", "", 401}, {"unrelated player", f.token(t, other.publicID, auth.Admin), 403},
-		{"unrelated DM", f.token(t, dm.publicID, auth.Admin), 403}, {"unrelated verifier", f.token(t, verifier.publicID, auth.Admin), 403},
-		{"author", f.token(t, author.publicID), 200}, {"admin", f.token(t, admin.publicID), 200},
+	const revisionsQuery = `query($id:ID!){documentRevisions(documentId:$id){items{title}}}`
+	vars := map[string]any{"id": d.publicID}
+	assertRevisions := func(t *testing.T, token, want string) {
+		t.Helper()
+		_, code, raw := authorityGraphResult(t, f.handler, token, revisionsQuery, vars)
+		if code != want {
+			t.Fatalf("revisions code=%q want=%q body=%s", code, want, raw)
+		}
+		if shown := bytes.Contains(raw, []byte("private-revision-title")); shown != (want == "") {
+			t.Fatalf("revision title shown=%v body=%s", shown, raw)
+		}
+	}
+	for _, tc := range []struct{ name, token, revisions, trash string }{
+		{"anonymous", "", "FORBIDDEN", "FORBIDDEN"},
+		{"unrelated player", f.token(t, other.publicID, auth.Admin), "FORBIDDEN", "FORBIDDEN"},
+		{"unrelated DM", f.token(t, dm.publicID, auth.Admin), "FORBIDDEN", "FORBIDDEN"},
+		{"unrelated verifier", f.token(t, verifier.publicID, auth.Admin), "FORBIDDEN", "FORBIDDEN"},
+		{"author", f.token(t, author.publicID), "", "FORBIDDEN"},
+		{"admin", f.token(t, admin.publicID), "", ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			w := authorityDBRequest(f.handler, http.MethodGet, "/v1/documents/"+d.publicID+"/revisions", tc.token, nil)
-			assertAuthorityDBCORS(t, w)
-			if tc.status == 200 {
-				if w.Code != 200 || !bytes.Contains(w.Body.Bytes(), []byte("private-revision-title")) {
-					t.Fatalf("revision response=%d %s", w.Code, w.Body)
-				}
-			} else {
-				code := "FORBIDDEN"
-				if tc.status == 401 {
-					code = "UNAUTHENTICATED"
-				}
-				assertAuthorityDBProblem(t, w, tc.status, code)
-				if bytes.Contains(w.Body.Bytes(), []byte("private-revision")) {
-					t.Fatal("revision title leaked")
-				}
-			}
-			w = authorityDBRequest(f.handler, http.MethodGet, "/v1/documents/trash", tc.token, nil)
-			if tc.name == "admin" {
-				if w.Code != 200 {
-					t.Fatalf("admin trash status=%d %s", w.Code, w.Body)
-				}
-			} else {
-				status, code := 403, "FORBIDDEN"
-				if tc.token == "" {
-					status, code = 401, "UNAUTHENTICATED"
-				}
-				assertAuthorityDBProblem(t, w, status, code)
-			}
+			assertRevisions(t, tc.token, tc.revisions)
+			assertAuthorityGraphCode(t, f.handler, tc.token, documentsTrashQuery, tc.trash)
 		})
 	}
 	// Soft deletion must preserve the former author/admin revision recovery
 	// behavior; the privilege gate loads only the revision target's author.
 	f.exec(t, `UPDATE documents SET deleted_at=now() WHERE id=$1`, d.rowID)
 	for _, m := range []authorityDBMember{author, admin} {
-		w := authorityDBRequest(f.handler, http.MethodGet, "/v1/documents/"+d.publicID+"/revisions", f.token(t, m.publicID), nil)
-		assertAuthorityDBCORS(t, w)
-		if w.Code != 200 || !bytes.Contains(w.Body.Bytes(), []byte("private-revision-title")) {
-			t.Fatalf("trashed revision recovery failed: %d %s", w.Code, w.Body)
-		}
+		assertRevisions(t, f.token(t, m.publicID), "")
 	}
-	w := authorityDBRequest(f.handler, http.MethodGet, "/v1/documents/"+d.publicID+"/revisions", f.token(t, other.publicID, auth.Admin), nil)
-	assertAuthorityDBProblem(t, w, 403, "FORBIDDEN")
-
+	assertRevisions(t, f.token(t, other.publicID, auth.Admin), "FORBIDDEN")
 }
 
 func assertAudienceBacklinkCount(t *testing.T, f *authorityDBFixture, member authorityDBMember, slug string, want int64) {

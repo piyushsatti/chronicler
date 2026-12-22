@@ -1,7 +1,6 @@
 import type { FeatureRoute } from '../../chrome/featureModule.js';
 import { lazyElement } from '../../chrome/lazyElement.js';
 
-const membersMe = '/v1/members/me';
 const updateMySettings = '/v1/me/settings';
 const authDiscord = '/auth/discord';
 const authCallback = '/auth/discord/callback';
@@ -11,7 +10,6 @@ const mePage = lazyElement(() =>
 );
 
 export const endpoints = {
-  membersMe,
   updateMySettings,
   authDiscord,
   authCallback,

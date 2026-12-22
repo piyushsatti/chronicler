@@ -19,9 +19,9 @@ type LogEntry struct {
 }
 
 type VerificationEntry struct {
-	ID          string
-	Decision    string
-	DecidedBy   string
-	Note        string
-	CreatedAt   time.Time
+	ID        string
+	Decision  string
+	DecidedBy string
+	Note      string
+	CreatedAt time.Time
 }

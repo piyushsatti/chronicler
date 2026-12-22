@@ -1,12 +1,12 @@
 # Product field routing
 
-Status: accepted breaking contract. Quest commands and character/member legacy reads now use GraphQL only. Other product REST routes remain mounted during the transition. [api/016](/docs/decisions/api/016-graphql-versus-rest.md) replaces the old fixed-read/command REST rule. All164 business roots are declared in split SDL.
+Status: accepted breaking contract. Every product read and command uses GraphQL only; no product REST route is mounted. [api/016](/docs/decisions/api/016-graphql-versus-rest.md) replaces the old fixed-read/command REST rule. All164 business roots are declared in split SDL.
 
 ## Original operation dispositions
 
 Every original identity remains accounted for. Retained HTTP protocol paths keep their existing authentication/error behavior. Product REST paths are removed only by their scheduled implementation owners.
 
-The original `mounted-http-013` through `mounted-http-017`, `mounted-http-025` through `mounted-http-027`, and `mounted-http-031` through `mounted-http-033` routes return 404. Their table identities remain historical; the GraphQL destinations are authoritative. `GET /v1/members/me` remains mounted.
+The original `mounted-http-013` through `mounted-http-017`, `mounted-http-025` through `mounted-http-027`, `mounted-http-031` through `mounted-http-034`, and `mounted-http-036` through `mounted-http-037`, plus `mounted-http-004`, `mounted-http-018` and `mounted-http-022` through `mounted-http-024`, routes return 404. Their table identities remain historical; the GraphQL destinations are authoritative.
 
 | Identity            | Original operation                                           | Accepted destination                                | Criterion |
 | ------------------- | ------------------------------------------------------------ | --------------------------------------------------- | --------- |

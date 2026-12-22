@@ -17,7 +17,7 @@ The configured redirect must reach the frontend callback on the initiating brows
 
 `login.Mint` emits an HS256 JWT containing `member_id`, `roles`, `archon_regions`, `lt_npcs`, and `exp`, with a default thirty-day lifetime (`Config.TokenTTL` can override it). Token role fields are not authorization authority. There is no refresh-token flow or server-side session-replay guarantee in this slice. Local development login remains a separate configured path.
 
-`GET /v1/members/me` returns exactly `id`, `handle`, `displayName`, and `roles`. `id` is the public member UUID. Roles come from the verified request Authority; an empty role set is `[]`. The canonical schema is [OpenAPI](/packages/contracts/openapi.yaml). Internal member fields and other profile endpoints keep their own contracts.
+`Query.memberMe` returns the signed-in member; the web selects `id`, `handle`, `displayName`, and `roles`. `id` is the public member UUID. Roles come from the verified request Authority; an empty role set is `[]`. The canonical schema is [schema.graphql](/packages/contracts/schema.graphql).
 
 ## Request authorization
 

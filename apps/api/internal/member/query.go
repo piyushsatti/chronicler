@@ -3,9 +3,9 @@ package member
 import "context"
 
 type Queries struct {
-	Lookup   func(ctx context.Context, id string) (Member, error)
-	ByHandle func(ctx context.Context, handle string) (Member, error)
-	ListFn   func(ctx context.Context, f ListFilter) ([]Member, int64, error)
+	Lookup         func(ctx context.Context, id string) (Member, error)
+	ByHandle       func(ctx context.Context, handle string) (Member, error)
+	ListFn         func(ctx context.Context, f ListFilter) ([]Member, int64, error)
 	AvailabilityFn func(ctx context.Context, memberID string) ([]AvailabilityWindow, error)
 }
 

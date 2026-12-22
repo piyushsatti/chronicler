@@ -138,25 +138,6 @@ func LiveMiddleware(parse Parser, resolve AuthorityResolver, next http.Handler) 
 	})
 }
 
-type Gate int
-
-const (
-	Public Gate = iota
-	Authenticated
-)
-
-// Require is the route's declared gate. It is the only place a route states
-// who may call it.
-func Require(gate Gate, next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if gate == Authenticated && FromContext(r.Context()).Anonymous() {
-			apierr.Write(w, r, apierr.New(apierr.Unauthenticated, "sign in required"))
-			return
-		}
-		next.ServeHTTP(w, r)
-	})
-}
-
 func NewAuthorityWithOwner(memberID string, roles []Role, status, dmStatus, handle, configuredOwnerID string) (Authority, error) {
 	if configuredOwnerID != "" {
 		parsed, err := uuid.Parse(configuredOwnerID)

@@ -11,20 +11,6 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-const getDocumentRevisionAuthor = `-- name: GetDocumentRevisionAuthor :one
-SELECT m.public_id AS author_id
-FROM documents d
-LEFT JOIN members m ON m.id = d.author_id
-WHERE d.public_id = $1
-`
-
-func (q *Queries) GetDocumentRevisionAuthor(ctx context.Context, documentID pgtype.UUID) (pgtype.UUID, error) {
-	row := q.db.QueryRow(ctx, getDocumentRevisionAuthor, documentID)
-	var author_id pgtype.UUID
-	err := row.Scan(&author_id)
-	return author_id, err
-}
-
 const listDocumentReaders = `-- name: ListDocumentReaders :many
 SELECT d.public_id
 FROM document_readers dr
@@ -45,112 +31,6 @@ func (q *Queries) ListDocumentReaders(ctx context.Context, memberID pgtype.UUID)
 			return nil, err
 		}
 		items = append(items, public_id)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
-const listDocumentRevisions = `-- name: ListDocumentRevisions :many
-SELECT r.public_id AS id, d.public_id AS document_id, r.reason, r.title, r.created_at
-FROM document_revisions r
-JOIN documents d ON d.id = r.document_id
-WHERE d.public_id = $1
-ORDER BY r.created_at DESC
-LIMIT $3 OFFSET $2
-`
-
-type ListDocumentRevisionsParams struct {
-	DocumentID pgtype.UUID `json:"document_id"`
-	RowOffset  int32       `json:"row_offset"`
-	RowLimit   int32       `json:"row_limit"`
-}
-
-type ListDocumentRevisionsRow struct {
-	ID         pgtype.UUID        `json:"id"`
-	DocumentID pgtype.UUID        `json:"document_id"`
-	Reason     string             `json:"reason"`
-	Title      string             `json:"title"`
-	CreatedAt  pgtype.Timestamptz `json:"created_at"`
-}
-
-func (q *Queries) ListDocumentRevisions(ctx context.Context, arg ListDocumentRevisionsParams) ([]ListDocumentRevisionsRow, error) {
-	rows, err := q.db.Query(ctx, listDocumentRevisions, arg.DocumentID, arg.RowOffset, arg.RowLimit)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []ListDocumentRevisionsRow{}
-	for rows.Next() {
-		var i ListDocumentRevisionsRow
-		if err := rows.Scan(
-			&i.ID,
-			&i.DocumentID,
-			&i.Reason,
-			&i.Title,
-			&i.CreatedAt,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
-const listDocumentsTrash = `-- name: ListDocumentsTrash :many
-SELECT d.public_id AS id, d.kind, d.slug, d.title, d.status, d.visibility, d.body,
-       m.public_id AS author_id, d.deleted_at
-FROM documents d
-LEFT JOIN members m ON m.id = d.author_id
-WHERE d.deleted_at IS NOT NULL
-ORDER BY d.deleted_at DESC
-LIMIT $1 OFFSET $2
-`
-
-type ListDocumentsTrashParams struct {
-	Limit  int32 `json:"limit"`
-	Offset int32 `json:"offset"`
-}
-
-type ListDocumentsTrashRow struct {
-	ID         pgtype.UUID        `json:"id"`
-	Kind       string             `json:"kind"`
-	Slug       string             `json:"slug"`
-	Title      string             `json:"title"`
-	Status     string             `json:"status"`
-	Visibility string             `json:"visibility"`
-	Body       string             `json:"body"`
-	AuthorID   pgtype.UUID        `json:"author_id"`
-	DeletedAt  pgtype.Timestamptz `json:"deleted_at"`
-}
-
-func (q *Queries) ListDocumentsTrash(ctx context.Context, arg ListDocumentsTrashParams) ([]ListDocumentsTrashRow, error) {
-	rows, err := q.db.Query(ctx, listDocumentsTrash, arg.Limit, arg.Offset)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []ListDocumentsTrashRow{}
-	for rows.Next() {
-		var i ListDocumentsTrashRow
-		if err := rows.Scan(
-			&i.ID,
-			&i.Kind,
-			&i.Slug,
-			&i.Title,
-			&i.Status,
-			&i.Visibility,
-			&i.Body,
-			&i.AuthorID,
-			&i.DeletedAt,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err

@@ -14,10 +14,10 @@ import (
 )
 
 const (
-	cursorVersion        = 1
-	cursorDomainMessage  = "chronicler:notification-cursor:v1"
-	maxCursorTokenBytes  = 1024
-	cursorTimeLayout     = "2006-01-02T15:04:05.000000Z"
+	cursorVersion       = 1
+	cursorDomainMessage = "chronicler:notification-cursor:v1"
+	maxCursorTokenBytes = 1024
+	cursorTimeLayout    = "2006-01-02T15:04:05.000000Z"
 )
 
 // Cursor is the decoded inbox pagination position (NOT05).
