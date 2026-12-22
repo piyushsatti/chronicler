@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parsePersonalization } from '../../../src/features/personalize/adapters/personalizationAdapter.js';
+import { parsePersonalization } from '../../../src/adapters/personalizationAdapter.js';
 import bad from '../../fixtures/wire/personalize/bad.json';
 import good from '../../fixtures/wire/personalize/good.json';
 

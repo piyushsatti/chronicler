@@ -3,7 +3,6 @@ import * as character from '../features/character/feature.mocks.js';
 import * as chronicle from '../features/chronicle/feature.mocks.js';
 import * as codex from '../features/codex/feature.mocks.js';
 import * as community from '../features/community/feature.mocks.js';
-import * as document from '../features/document/feature.mocks.js';
 import * as editor from '../features/editor/feature.mocks.js';
 import * as gallery from '../features/gallery/feature.mocks.js';
 import * as home from '../features/home/feature.mocks.js';
@@ -36,7 +35,6 @@ const MOCK_SLICES = [
   personalize,
   admin,
   gallery,
-  document,
 ] as const satisfies readonly FeatureMockSlice[];
 
 export const featureHandlers = MOCK_SLICES.flatMap((slice) => slice.handlers);

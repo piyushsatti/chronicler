@@ -214,16 +214,6 @@ export type ParticipationAttestationInput = {
   status: string;
 };
 
-export type PointcrawlEdgeInput = {
-  directed: boolean;
-  documentId?: string | null | undefined;
-  id?: string | null | undefined;
-  kind: string;
-  label?: string | null | undefined;
-  nodeA: string;
-  nodeB: string;
-};
-
 export type PointcrawlNodeInput = {
   id?: string | null | undefined;
   name: string;
@@ -1029,13 +1019,6 @@ export type CommunityRegionsQueryVariables = Exact<{
 
 export type CommunityRegionsQuery = { regions: Array<{ id: string, name: string }> };
 
-export type DocumentQueryVariables = Exact<{
-  slug: string;
-}>;
-
-
-export type DocumentQuery = { document: { id: string, slug: string, kind: string, category: string | null, status: string, visibility: string, title: string, effectiveBody: string | null, author: { handle: string } | null } | null };
-
 export type AuditBodyQueryVariables = Exact<{
   body: string;
 }>;
@@ -1460,15 +1443,6 @@ export type MapRegionCountsQueryVariables = Exact<{
 
 export type MapRegionCountsQuery = { regionCounts: { regionId: string, questCount: number, pointcrawlNodeCount: number } | null };
 
-export type MapSaveEdgeMutationVariables = Exact<{
-  mapId: string;
-  input: PointcrawlEdgeInput;
-  meta: CommandMeta;
-}>;
-
-
-export type MapSaveEdgeMutation = { setPointcrawlEdge: { id: string } };
-
 export type MapSaveNodeMutationVariables = Exact<{
   mapId: string;
   input: PointcrawlNodeInput;
@@ -1553,14 +1527,6 @@ export type MemberUpcomingQuestsQueryVariables = Exact<{
 
 
 export type MemberUpcomingQuestsQuery = { quests: { total: number, items: Array<{ id: string, shortCode: string, status: string, scheduledAt: string, briefDocument: { title: string } | null }> } };
-
-export type AcknowledgeSuppressedNotificationsMutationVariables = Exact<{
-  limit: number;
-  meta: CommandMeta;
-}>;
-
-
-export type AcknowledgeSuppressedNotificationsMutation = { acknowledgeSuppressedNotifications: { replayed: boolean, affectedCount: number } };
 
 export type MarkNotificationsReadMutationVariables = Exact<{
   ids: Array<string> | string;
@@ -1699,15 +1665,6 @@ export type QuestAddParticipantMutationVariables = Exact<{
 
 export type QuestAddParticipantMutation = { addQuestParticipant: { characterId: string, status: string } };
 
-export type QuestSetArcMutationVariables = Exact<{
-  id: string;
-  input: QuestEditInput;
-  meta: CommandMeta;
-}>;
-
-
-export type QuestSetArcMutation = { updateQuest: { id: string, updatedAt: string, arcId: string | null } };
-
 export type QuestAttestParticipationMutationVariables = Exact<{
   questId: string;
   entries: Array<ParticipationAttestationInput> | ParticipationAttestationInput;
@@ -1716,13 +1673,6 @@ export type QuestAttestParticipationMutationVariables = Exact<{
 
 
 export type QuestAttestParticipationMutation = { attestQuestParticipation: Array<{ characterId: string, status: string }> };
-
-export type QuestBoardQueryVariables = Exact<{
-  limit: number;
-}>;
-
-
-export type QuestBoardQuery = { questBoard: { total: number, items: Array<{ id: string, shortCode: string, status: string, scheduledAt: string, slotsMax: number, filledCount: number, displayStatus: string | null, tags: Array<string>, regions: Array<string>, dm: { handle: string, displayName: string, avatarUrl: string | null } | null, briefDocument: { id: string, slug: string, title: string, effectiveBody: string | null } | null, participants: Array<{ memberId: string, characterId: string, characterName: string, memberHandle: string, memberAvatarUrl: string | null, status: string }>, discordDelivery: { desiredRevision: number, appliedRevision: number, overallStatus: string, nextRetryAt: string | null, errorMessage: string | null } }> } };
 
 export type QuestBoardChromeQueryVariables = Exact<{
   offset?: number;
@@ -1757,28 +1707,6 @@ export type QuestListQueryVariables = Exact<{
 
 export type QuestListQuery = { quests: { total: number, items: Array<{ id: string, shortCode: string, status: string, scheduledAt: string, slotsMax: number, filledCount: number, displayStatus: string | null, tags: Array<string>, regions: Array<string>, dm: { handle: string, displayName: string, avatarUrl: string | null } | null, briefDocument: { id: string, slug: string, title: string, effectiveBody: string | null } | null, participants: Array<{ memberId: string, characterId: string, characterName: string, memberHandle: string, memberAvatarUrl: string | null, status: string }>, discordDelivery: { desiredRevision: number, appliedRevision: number, overallStatus: string, nextRetryAt: string | null, errorMessage: string | null } }> } };
 
-export type QuestMapOptionsQueryVariables = Exact<{
-  offset?: number;
-}>;
-
-
-export type QuestMapOptionsQuery = { maps: Array<{ id: string, atlasCode: string, name: string, canEdit: boolean }> };
-
-export type QuestNodeOptionsQueryVariables = Exact<{
-  atlasCode: string;
-  offset?: number;
-}>;
-
-
-export type QuestNodeOptionsQuery = { map: { id: string, atlasCode: string, name: string, canEdit: boolean, pointcrawlNodes: Array<{ id: string, name: string }> } | null };
-
-export type QuestArcOptionsQueryVariables = Exact<{
-  offset?: number;
-}>;
-
-
-export type QuestArcOptionsQuery = { questArcs: { total: number, items: Array<{ id: string, name: string }> } };
-
 export type QuestParticipantsQueryVariables = Exact<{
   questId: string;
   offset?: number;
@@ -1786,15 +1714,6 @@ export type QuestParticipantsQueryVariables = Exact<{
 
 
 export type QuestParticipantsQuery = { quest: { participants: Array<{ memberId: string, characterId: string, characterName: string, memberHandle: string, memberDisplayName: string, memberAvatarUrl: string | null, status: string, lastPlayedAt: string | null }> } | null };
-
-export type QuestSetPointcrawlLinksMutationVariables = Exact<{
-  questId: string;
-  links: Array<QuestPointcrawlLinkInput> | QuestPointcrawlLinkInput;
-  meta: CommandMeta;
-}>;
-
-
-export type QuestSetPointcrawlLinksMutation = { setQuestPointcrawlLinks: Array<{ pointcrawlNodeId: string, role: string }> };
 
 export type PublishQuestPlayerListMutationVariables = Exact<{
   questId: string;

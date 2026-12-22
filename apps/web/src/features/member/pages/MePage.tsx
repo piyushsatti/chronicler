@@ -390,6 +390,3 @@ export function MePage(): React.JSX.Element {
   if (location.pathname === '/me' && legacyTab !== null) return <Navigate replace to={LEGACY_ME_TABS[legacyTab] ?? '/me'} />;
   return <MeSections section={SECTION_BY_PATH[location.pathname] ?? 'overview'} notes={notes} />;
 }
-
-export const MeCharactersPage = MePage;
-export const MeNotesPage = MePage;

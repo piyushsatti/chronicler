@@ -3,7 +3,6 @@ import * as character from '../features/character/feature.js';
 import * as chronicle from '../features/chronicle/feature.js';
 import * as codex from '../features/codex/feature.js';
 import * as community from '../features/community/feature.js';
-import * as document from '../features/document/feature.js';
 import * as editor from '../features/editor/feature.js';
 import * as gallery from '../features/gallery/feature.js';
 import * as home from '../features/home/feature.js';
@@ -18,10 +17,7 @@ import * as rules from '../features/rules/feature.js';
 import * as search from '../features/search/feature.js';
 import { isRouteEnabled, ROUTE_MANIFEST_PATHS } from '../routes/routeManifest.js';
 import type { FeatureRoute, FeatureSlice } from './featureModule.js';
-import {
-  mergeEndpointSlices,
-  mergeQueryKeySlices,
-} from './featureModule.js';
+import { mergeQueryKeySlices } from './featureModule.js';
 
 const SLICES = [
   home,
@@ -41,7 +37,6 @@ const SLICES = [
   personalize,
   admin,
   gallery,
-  document,
 ] as const satisfies readonly FeatureSlice[];
 
 function orderRoutesByManifest(routes: readonly FeatureRoute[]): FeatureRoute[] {
@@ -72,5 +67,3 @@ const flatRoutes = SLICES.flatMap((slice) => slice.routes).filter((route) =>
 export const routes = orderRoutesByManifest(flatRoutes);
 
 export const featureQueryKeys = mergeQueryKeySlices(SLICES);
-
-export const featureEndpoints = mergeEndpointSlices(SLICES);

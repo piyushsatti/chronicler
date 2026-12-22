@@ -3,8 +3,6 @@ import { lazyElement } from '../../chrome/lazyElement.js';
 import { createElement } from 'react';
 import { SeriesRedirect } from './SeriesRedirect.js';
 
-export const endpoints = {} as const;
-
 export const queryKeys = {
   seriesAll: ['series'] as const,
   series: (identity: string) => ['series', identity] as const,

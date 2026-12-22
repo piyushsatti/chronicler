@@ -2,8 +2,6 @@ import type { FeatureRoute } from '../../chrome/featureModule.js';
 import { lazyElement } from '../../chrome/lazyElement.js';
 import { shortCodeRedirectRoute } from '../../chrome/routeBuilders.js';
 
-export const endpoints = {} as const;
-
 export const queryKeys = {
   communityHub: ['communityHub'] as const,
   communityMembersAll: ['communityMembers'] as const,

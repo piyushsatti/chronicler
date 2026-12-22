@@ -1,19 +1,9 @@
 import type { FeatureRoute } from '../../chrome/featureModule.js';
 import { lazyElement } from '../../chrome/lazyElement.js';
 
-const updateMySettings = '/v1/me/settings';
-const authDiscord = '/auth/discord';
-const authCallback = '/auth/discord/callback';
-
 const mePage = lazyElement(() =>
   import('./pages/MePage.js').then((module) => ({ default: module.MePage })),
 );
-
-export const endpoints = {
-  updateMySettings,
-  authDiscord,
-  authCallback,
-} as const;
 
 export const queryKeys = {
   me: ['me'] as const,
