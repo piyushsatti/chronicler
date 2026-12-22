@@ -9,7 +9,10 @@ vi.mock('@discord/log.js', () => ({
 describe('mountAgent flag', () => {
   it('does not attach messageCreate when AGENT_ENABLED is unset', async () => {
     const client = { on: vi.fn() };
-    const mounted = await mountAgent(client as never, testConfig({ agentEnabled: false }));
+    const mounted = await mountAgent(
+      client as never,
+      testConfig({ agentEnabled: false }),
+    );
     expect(client.on).not.toHaveBeenCalled();
     await mounted.close();
   });

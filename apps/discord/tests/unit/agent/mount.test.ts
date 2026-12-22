@@ -16,11 +16,7 @@ vi.mock('@discord/agent/broker.js', async (importOriginal) => {
   const mod = await importOriginal<typeof import('@discord/agent/broker.js')>();
   return {
     ...mod,
-    runQuestion: (
-      job: unknown,
-      _api: unknown,
-      _o: unknown,
-    ) => state.run(job),
+    runQuestion: (job: unknown, _api: unknown, _o: unknown) => state.run(job),
   };
 });
 
@@ -343,24 +339,26 @@ describe('mountAgent', () => {
     const typingTotal = typingCounts.reduce((a, b) => a + b, 0);
     expect(typingTotal).toBeLessThanOrEqual(3);
     expect(collectCalls).toBe(3);
-    expect(replies.filter((text) => text === OUTCOME_TEXT.rate_limited)).toHaveLength(1);
+    expect(replies.filter((text) => text === OUTCOME_TEXT.rate_limited)).toHaveLength(
+      1,
+    );
     await mounted.close();
   });
 
   it('logs delivery failure once and does not send a second reply', async () => {
     const warn = vi.spyOn(logger, 'warn').mockImplementation(() => undefined);
     const { client, message, reply } = fixture();
-    reply.mockRejectedValue(Object.assign(new Error('Missing Access'), { code: 50001 }));
+    reply.mockRejectedValue(
+      Object.assign(new Error('Missing Access'), { code: 50001 }),
+    );
     const mounted = await mountAgent(client as never, agentConfig);
     client.emit('messageCreate', message);
     await vi.waitFor(() => expect(reply).toHaveBeenCalledTimes(1));
     await new Promise((resolve) => setImmediate(resolve));
     expect(reply).toHaveBeenCalledTimes(1);
-    expect(
-      warn.mock.calls.some(
-        ([msg]) => msg === 'Agent reply delivery failed',
-      ),
-    ).toBe(true);
+    expect(warn.mock.calls.some(([msg]) => msg === 'Agent reply delivery failed')).toBe(
+      true,
+    );
     warn.mockRestore();
     await mounted.close();
   });
@@ -393,7 +391,9 @@ describe('mountAgent', () => {
     }
 
     expect(failedNotice).toBe(true);
-    expect(replies.filter((text) => text === OUTCOME_TEXT.rate_limited)).toHaveLength(1);
+    expect(replies.filter((text) => text === OUTCOME_TEXT.rate_limited)).toHaveLength(
+      1,
+    );
     warn.mockRestore();
     await mounted.close();
   });

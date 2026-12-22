@@ -16,6 +16,7 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/modules/postgres"
 	"github.com/testcontainers/testcontainers-go/wait"
+	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -1034,8 +1035,11 @@ func TestA1SquashInitAcceptance(t *testing.T) {
 	if err := goose.UpContext(ctx, db, "../../db/migrations"); err != nil {
 		t.Fatal(err)
 	}
-	// 0001 is the A1 squash; 0002 adds characters.image_url (D5).
-	p04AssertVersion(t, db, 2)
+	migrations, err := goose.CollectMigrations("../../db/migrations", 0, math.MaxInt64)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p04AssertVersion(t, db, migrations[len(migrations)-1].Version)
 	assertA1SquashShape(t, db)
 }
 

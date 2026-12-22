@@ -3,7 +3,10 @@ import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';
 
-const repoRoot = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '../../../..');
+const repoRoot = path.resolve(
+  fileURLToPath(new URL('.', import.meta.url)),
+  '../../../..',
+);
 
 describe('discord eslint process.env restriction', () => {
   it('reports process.env in an ordinary src module and not in index.ts', async () => {
@@ -91,14 +94,18 @@ describe('discord eslint fetch and secret restrictions', () => {
       filePath: path.join(repoRoot, 'apps/discord/src/health.ts'),
     });
     expect(
-      moduleResult?.messages.some((message) => message.ruleId === 'no-restricted-globals'),
+      moduleResult?.messages.some(
+        (message) => message.ruleId === 'no-restricted-globals',
+      ),
     ).toBe(true);
 
     const [httpResult] = await eslint.lintText(sample, {
       filePath: path.join(repoRoot, 'apps/discord/src/api/http.ts'),
     });
     expect(
-      httpResult?.messages.some((message) => message.ruleId === 'no-restricted-globals'),
+      httpResult?.messages.some(
+        (message) => message.ruleId === 'no-restricted-globals',
+      ),
     ).toBe(false);
   });
 
@@ -110,7 +117,9 @@ describe('discord eslint fetch and secret restrictions', () => {
       filePath: path.join(repoRoot, 'apps/discord/src/activity/mount.ts'),
     });
     expect(
-      moduleResult?.messages.some((message) => message.ruleId === 'no-restricted-syntax'),
+      moduleResult?.messages.some(
+        (message) => message.ruleId === 'no-restricted-syntax',
+      ),
     ).toBe(true);
 
     const [httpResult] = await eslint.lintText(sample, {
@@ -124,7 +133,9 @@ describe('discord eslint fetch and secret restrictions', () => {
       filePath: path.join(repoRoot, 'apps/discord/src/health.ts'),
     });
     expect(
-      healthResult?.messages.some((message) => message.ruleId === 'no-restricted-syntax'),
+      healthResult?.messages.some(
+        (message) => message.ruleId === 'no-restricted-syntax',
+      ),
     ).toBe(true);
   });
 
@@ -144,7 +155,9 @@ describe('discord eslint fetch and secret restrictions', () => {
       filePath: path.join(repoRoot, 'apps/discord/src/agent/mount.ts'),
     });
     expect(
-      eventsOutside?.messages.some((message) => message.ruleId === 'no-restricted-syntax'),
+      eventsOutside?.messages.some(
+        (message) => message.ruleId === 'no-restricted-syntax',
+      ),
     ).toBe(true);
 
     const [onInside] = await eslint.lintText(onSample, {
@@ -158,7 +171,9 @@ describe('discord eslint fetch and secret restrictions', () => {
       filePath: path.join(repoRoot, 'apps/discord/src/health.ts'),
     });
     expect(
-      eventsInside?.messages.some((message) => message.ruleId === 'no-restricted-syntax'),
+      eventsInside?.messages.some(
+        (message) => message.ruleId === 'no-restricted-syntax',
+      ),
     ).toBe(false);
 
     const [httpOn] = await eslint.lintText(onSample, {
@@ -198,8 +213,9 @@ describe('discord eslint fetch and secret restrictions', () => {
       filePath: path.join(repoRoot, 'apps/discord/src/health.ts'),
     });
     expect(
-      healthReply?.messages.some((message) => message.ruleId === 'no-restricted-syntax'),
+      healthReply?.messages.some(
+        (message) => message.ruleId === 'no-restricted-syntax',
+      ),
     ).toBe(true);
   });
 });
-

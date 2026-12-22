@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { parseQuestionResult, runQuestion } from '@discord/agent/broker.js';
 import type { AgentPort } from '@discord/agent/api.js';
 import { renderQuestionResult } from '@discord/agent/render.js';
-import { completedQuestion, jobId, publicOrigin, questionRequest } from '../../fixtures/api.js';
+import {
+  completedQuestion,
+  jobId,
+  publicOrigin,
+  questionRequest,
+} from '../../fixtures/api.js';
 
 describe('parseQuestionResult', () => {
   it('accepts a correlated completion with canonical links', () => {

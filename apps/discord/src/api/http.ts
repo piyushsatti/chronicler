@@ -6,8 +6,7 @@ export type ApiFailure = {
 };
 
 export type ApiResponse =
-  | { ok: true; status: number; text: string }
-  | ({ ok: false } & ApiFailure);
+  { ok: true; status: number; text: string } | ({ ok: false } & ApiFailure);
 
 export type HttpRequest = {
   method: string;
@@ -52,7 +51,11 @@ function parseRetryAfterMs(header: string | null): number | undefined {
   return Math.min(Math.ceil(secs * 1000), RETRY_AFTER_CAP_MS);
 }
 
-function classifyStatus(status: number, detail: string, retryAfter: string | null): ApiFailure {
+function classifyStatus(
+  status: number,
+  detail: string,
+  retryAfter: string | null,
+): ApiFailure {
   if (status === 408 || status === 429 || status >= 500) {
     const failure: ApiFailure = { kind: 'retryable', status, detail };
     if (status === 429) {
