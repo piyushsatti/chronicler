@@ -4,8 +4,6 @@ import type { EditorRouteProps } from './types.js';
 import { lazyElement } from '../../chrome/lazyElement.js';
 import { redirectRoute } from '../../chrome/routeBuilders.js';
 
-export const endpoints = {} as const;
-
 export const queryKeys = {
   record: (
     input: EditorRouteProps & {

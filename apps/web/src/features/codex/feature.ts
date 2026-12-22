@@ -2,8 +2,6 @@ import type { FeatureRoute } from '../../chrome/featureModule.js';
 import { lazyElement } from '../../chrome/lazyElement.js';
 import { shortCodeRedirectRoute } from '../../chrome/routeBuilders.js';
 
-export const endpoints = {} as const;
-
 export const queryKeys = {
   codexDirectory: (prefix: string) => ['codexDirectory', prefix] as const,
   codexEntry: (slug: string) => ['codexEntry', slug] as const,

@@ -2,8 +2,6 @@ import type { FeatureRoute } from '../../chrome/featureModule.js';
 import { lazyElement } from '../../chrome/lazyElement.js';
 import { redirectRoute } from '../../chrome/routeBuilders.js';
 
-export const endpoints = {} as const;
-
 export const queryKeys = {
   chronicleList: ['chronicleList'] as const,
   chronicleListFor: (authority: string | null) => ['chronicleList', authority] as const,

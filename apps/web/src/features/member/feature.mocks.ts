@@ -3,7 +3,7 @@ import type {
   FeatureGraphql,
   FeatureHandlers,
 } from '../../mocks/featureMockTypes.js';
-import { endpoints } from './feature.js';
+import { AUTH_CALLBACK_PATH } from '../../api/endpoints.js';
 import goodMe from '../../../tests/fixtures/wire/me/good.json';
 
 export const graphql: FeatureGraphql = {
@@ -42,8 +42,7 @@ export const graphql: FeatureGraphql = {
 };
 
 export const handlers: FeatureHandlers = [
-  http.patch(endpoints.updateMySettings, () => HttpResponse.json({ ok: true })),
-  http.post(endpoints.authCallback, async ({ request }) => {
+  http.post(AUTH_CALLBACK_PATH, async ({ request }) => {
     const body = (await request.json()) as { code?: string };
     if (!body.code) {
       return HttpResponse.json(

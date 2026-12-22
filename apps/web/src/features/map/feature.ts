@@ -1,7 +1,6 @@
 import type { FeatureRoute } from '../../chrome/featureModule.js';
 import { lazyElement } from '../../chrome/lazyElement.js';
 
-export const endpoints = {} as const;
 export const queryKeys = {
   map: (atlasCode: string) => ['map', atlasCode] as const,
   mapContainment: (atlasCode: string) => ['mapContainment', atlasCode] as const,

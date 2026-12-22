@@ -17,8 +17,6 @@ import type {
   MapCreateMutationVariables,
   MapSaveNodeMutation,
   MapSaveNodeMutationVariables,
-  MapSaveEdgeMutation,
-  MapSaveEdgeMutationVariables,
   MapLinkEntryMutation,
   MapLinkEntryMutationVariables,
   MapQuestTitlesQuery,
@@ -41,7 +39,6 @@ import LOCATIONS from './mapLocationDocuments.graphql?raw';
 import CREATE from './mapCreate.graphql?raw';
 import UPDATE from './mapUpdate.graphql?raw';
 import NODE from './mapSaveNode.graphql?raw';
-import EDGE from './mapSaveEdge.graphql?raw';
 import LINK from './mapLinkEntry.graphql?raw';
 import UNLINK from './mapUnlinkEntry.graphql?raw';
 import QUEST_TITLES from './mapQuestTitles.graphql?raw';
@@ -348,23 +345,6 @@ export async function saveNode(
     init,
   );
   return parse(z.object({ id }), data.upsertPointcrawlNode);
-}
-export async function saveEdge(
-  mapId: string,
-  input: MapSaveEdgeMutationVariables['input'],
-  cmd: CommandAuth,
-) {
-  const { meta, init } = commandRequest(cmd);
-  const data = await graphqlRequest<MapSaveEdgeMutation>(
-    EDGE,
-    {
-      mapId,
-      input,
-      meta,
-    },
-    init,
-  );
-  return parse(z.object({ id }), data.setPointcrawlEdge);
 }
 /** Admin-only: records a hex's display state. The server rejects every other caller. */
 export async function setNodeState(
