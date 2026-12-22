@@ -1,53 +1,12 @@
 package site
 
 import (
-	"context"
 	"testing"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/piyushsatti/chronicler/apps/api/internal/document"
-	"github.com/piyushsatti/chronicler/apps/api/internal/platform/auth"
 	"github.com/piyushsatti/chronicler/apps/api/internal/platform/dbgen"
-	"github.com/piyushsatti/chronicler/apps/api/internal/platform/product"
 )
-
-type stubDiscovery struct {
-	buckets []document.DiscoveryBucket
-	err     error
-}
-
-func (s stubDiscovery) SearchDiscovery(context.Context, auth.Authority, string, []string, product.Page) (document.DiscoveryPage, error) {
-	return document.DiscoveryPage{}, nil
-}
-func (s stubDiscovery) RecentDiscovery(context.Context, auth.Authority) ([]document.DiscoveryBucket, error) {
-	return s.buckets, s.err
-}
-func (s stubDiscovery) CountDiscovery(context.Context, auth.Authority) (document.DiscoveryCounts, error) {
-	return document.DiscoveryCounts{}, nil
-}
-
-func TestHomeFillsRecentByCategoryFromDiscovery(t *testing.T) {
-	cat := "lore"
-	docs := []document.DocumentView{{Id: "11111111-1111-1111-1111-111111111111", Title: "Tower"}}
-	discovery := stubDiscovery{buckets: []document.DiscoveryBucket{{
-		Category:  &cat,
-		Documents: docs,
-	}}}
-	home := HomeView{
-		CommunityStats:   siteStatsFromSnapshot(CommunityStatsSnapshot{TotalMembers: 3}),
-		RecentByCategory: []HomeBucketView{{Category: discovery.buckets[0].Category, Documents: discovery.buckets[0].Documents}},
-	}
-	if len(home.RecentByCategory) != 1 || home.RecentByCategory[0].Category == nil || *home.RecentByCategory[0].Category != "lore" {
-		t.Fatalf("home buckets=%+v", home.RecentByCategory)
-	}
-	if home.CommunityStats.TotalMembers != 3 {
-		t.Fatalf("stats=%+v", home.CommunityStats)
-	}
-	if len(home.RecentByCategory[0].Documents) != 1 || home.RecentByCategory[0].Documents[0].Title != "Tower" {
-		t.Fatalf("documents=%+v", home.RecentByCategory[0].Documents)
-	}
-}
 
 func TestMapActiveAlertsProjectsJobAndSkipsEmptyPage(t *testing.T) {
 	got, err := mapActiveAlerts([]dbgen.SiteActiveAlertsRow{{Total: 0}})

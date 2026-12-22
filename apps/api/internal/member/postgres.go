@@ -105,50 +105,6 @@ func (s *PostgresStore) GetByDiscordID(ctx context.Context, discordID string) (M
 	return mapMember(row.ID, row.DiscordID, row.Handle, row.DisplayName, row.Roles, row.Status), nil
 }
 
-func (s *PostgresStore) List(ctx context.Context, f ListFilter) ([]Member, int64, error) {
-	status := ""
-	if f.Status != nil {
-		status = *f.Status
-	}
-	total, err := s.q.CountMembersFiltered(ctx, status)
-	if err != nil {
-		return nil, 0, err
-	}
-	rows, err := s.q.ListMembers(ctx, dbgen.ListMembersParams{
-		Column1: status,
-		Limit:   int32(f.Limit),
-		Offset:  int32(f.Offset),
-	})
-	if err != nil {
-		return nil, 0, err
-	}
-	out := make([]Member, 0, len(rows))
-	for _, row := range rows {
-		out = append(out, mapMember(row.ID, row.DiscordID, row.Handle, row.DisplayName, row.Roles, row.Status))
-	}
-	return out, total, nil
-}
-
-func (s *PostgresStore) Availability(ctx context.Context, memberID string) ([]AvailabilityWindow, error) {
-	uid, err := db.ParseUUID(memberID)
-	if err != nil {
-		return nil, ErrNotFound
-	}
-	rows, err := s.q.ListMemberAvailability(ctx, uid)
-	if err != nil {
-		return nil, err
-	}
-	out := make([]AvailabilityWindow, 0, len(rows))
-	for _, row := range rows {
-		out = append(out, AvailabilityWindow{
-			Weekday:     int(row.Weekday),
-			StartMinute: int(row.StartMinute),
-			EndMinute:   int(row.EndMinute),
-		})
-	}
-	return out, nil
-}
-
 func (s *PostgresStore) EnsureFromDiscord(ctx context.Context, discordID, displayName, avatarURL string) (string, []auth.Role, []string, []string, error) {
 	handle := discordID
 	if len(handle) > 32 {

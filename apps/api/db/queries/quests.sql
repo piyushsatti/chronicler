@@ -143,11 +143,6 @@ JOIN characters c ON c.id = qp.character_id
 WHERE q.public_id = sqlc.arg(quest_id)
   AND (sqlc.arg(status)::text = '' OR qp.status = sqlc.arg(status));
 
--- name: CountQuestParticipants :one
-SELECT count(*)::int
-FROM quest_participants
-WHERE quest_id = sqlc.arg(quest_id);
-
 -- name: ApplyQuestDiscordRevision :exec
 UPDATE quests
 SET discord_applied_revision = GREATEST(discord_applied_revision, sqlc.arg(desired))

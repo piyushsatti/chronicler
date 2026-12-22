@@ -22,18 +22,6 @@ func (q *Queries) CountMembers(ctx context.Context) (int64, error) {
 	return column_1, err
 }
 
-const countMembersFiltered = `-- name: CountMembersFiltered :one
-SELECT count(*)::bigint FROM members
-WHERE ($1::text = '' OR status = $1)
-`
-
-func (q *Queries) CountMembersFiltered(ctx context.Context, dollar_1 string) (int64, error) {
-	row := q.db.QueryRow(ctx, countMembersFiltered, dollar_1)
-	var column_1 int64
-	err := row.Scan(&column_1)
-	return column_1, err
-}
-
 const getMemberAuthority = `-- name: GetMemberAuthority :one
 SELECT m.public_id AS id, m.roles, m.status, m.handle,
        COALESCE(dp.status, '')::text AS dm_status
@@ -123,91 +111,6 @@ func (q *Queries) GetMemberByID(ctx context.Context, publicID pgtype.UUID) (GetM
 		&i.Status,
 	)
 	return i, err
-}
-
-const listMemberAvailability = `-- name: ListMemberAvailability :many
-SELECT weekday, start_minute, end_minute
-FROM member_availability
-WHERE member_id = (SELECT members.id FROM members WHERE members.public_id = $1)
-ORDER BY weekday, start_minute
-`
-
-type ListMemberAvailabilityRow struct {
-	Weekday     int16 `json:"weekday"`
-	StartMinute int16 `json:"start_minute"`
-	EndMinute   int16 `json:"end_minute"`
-}
-
-func (q *Queries) ListMemberAvailability(ctx context.Context, publicID pgtype.UUID) ([]ListMemberAvailabilityRow, error) {
-	rows, err := q.db.Query(ctx, listMemberAvailability, publicID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []ListMemberAvailabilityRow{}
-	for rows.Next() {
-		var i ListMemberAvailabilityRow
-		if err := rows.Scan(&i.Weekday, &i.StartMinute, &i.EndMinute); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
-const listMembers = `-- name: ListMembers :many
-SELECT public_id AS id, discord_id, handle, display_name, avatar_url, roles, status
-FROM members
-WHERE ($1::text = '' OR status = $1)
-ORDER BY joined_at DESC
-LIMIT $2 OFFSET $3
-`
-
-type ListMembersParams struct {
-	Column1 string `json:"column_1"`
-	Limit   int32  `json:"limit"`
-	Offset  int32  `json:"offset"`
-}
-
-type ListMembersRow struct {
-	ID          pgtype.UUID `json:"id"`
-	DiscordID   string      `json:"discord_id"`
-	Handle      string      `json:"handle"`
-	DisplayName string      `json:"display_name"`
-	AvatarUrl   pgtype.Text `json:"avatar_url"`
-	Roles       []string    `json:"roles"`
-	Status      string      `json:"status"`
-}
-
-func (q *Queries) ListMembers(ctx context.Context, arg ListMembersParams) ([]ListMembersRow, error) {
-	rows, err := q.db.Query(ctx, listMembers, arg.Column1, arg.Limit, arg.Offset)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []ListMembersRow{}
-	for rows.Next() {
-		var i ListMembersRow
-		if err := rows.Scan(
-			&i.ID,
-			&i.DiscordID,
-			&i.Handle,
-			&i.DisplayName,
-			&i.AvatarUrl,
-			&i.Roles,
-			&i.Status,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
 }
 
 const upsertMemberFromDiscord = `-- name: UpsertMemberFromDiscord :one
