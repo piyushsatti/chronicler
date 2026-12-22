@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Production moves from DigitalOcean Managed PostgreSQL to Supabase PostgreSQL: the first release with `database_move: switch` stops the app, copies the database, checks it and runs on it. Decision: [operations/004](docs/decisions/operations/004-production-database-is-supabase.md).
 - Releases build the API and bot images on a GitHub-hosted runner and push them to GitHub Container Registry; the production VM pulls them by digest and no longer builds. Decision: [operations/003](docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md).
 - Staging and production share one reusable workflow, `deploy-release.yml`. `deploy/compose.production.yaml` serves both: PostgreSQL moves behind the `local-db` profile and the Cloudflare connector behind the `tunnel` profile. Production API rewrites in `apps/web/vercel.json` now target `chronicler-prod-api.piyushsatti.com`, replacing `achronicler.smokebombstudios.com`.
 - Retire Caddy and the DigitalOcean droplet target ([D51](docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). The `/v1/ingest/*` public block moves from the Caddyfile to a Cloudflare WAF custom rule that is configured outside the repository and not enforced by it. The Caddyfile and `caddy_ingest_test.go` are removed.

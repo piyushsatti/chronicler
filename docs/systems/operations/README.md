@@ -6,8 +6,8 @@ These pages describe the approved deployment plan and distinguish it from the wo
 
 ## Owns
 
-- Release admission and execution: production deploys from a CalVer tag on `main` to one VM behind Cloudflare Tunnel, with DigitalOcean Managed PostgreSQL, and to Vercel ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). It calls one reusable workflow and has not been verified end to end. There is no staging environment. Its `images` job only publishes; it does not deploy or roll back ([release-authority](/docs/systems/operations/release-authority.md), [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)).
-- Backups and recovery: [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md) requires nightly and pre-deployment pull backups of the production PostgreSQL database to the user's workstation. The production workflow dumps the managed database on the VM before migrations; `scripts/backup-nightly` pulls and test-restores the workstation copy once its timer is installed; the evidence handoff to Actions is not implemented ([database-backups](/docs/systems/operations/database-backups.md)).
+- Release admission and execution: production deploys from a CalVer tag on `main` to one VM behind Cloudflare Tunnel, with Supabase PostgreSQL, and to Vercel ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md), [operations/004](/docs/decisions/operations/004-production-database-is-supabase.md)). It calls one reusable workflow and has not been verified end to end. There is no staging environment. Its `images` job only publishes; it does not deploy or roll back ([release-authority](/docs/systems/operations/release-authority.md), [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)).
+- Backups and recovery: [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md) requires nightly and pre-deployment pull backups of the production PostgreSQL database to the user's workstation. The production workflow dumps the hosted database on the VM before migrations; `scripts/backup-nightly` pulls and test-restores the workstation copy once its timer is installed; the evidence handoff to Actions is not implemented ([database-backups](/docs/systems/operations/database-backups.md)).
 - The Compose stacks, the production VM and its runner, and secret boundaries ([production-vm](/docs/systems/operations/production-vm.md), [secrets-overview](/docs/systems/operations/secrets-overview.md)).
 
 ## Carries
@@ -28,7 +28,8 @@ None. Releases are driven from the repo's own workflows, and no other system cal
 - GitHub Actions, with a self-hosted runner on the production VM.
 - Docker Compose: the local and production stacks.
 - Cloudflare Tunnel: the only path to the API; the VM exposes no inbound ports.
-- DigitalOcean: the production droplet and Managed PostgreSQL.
+- DigitalOcean: the production droplet.
+- Supabase: the production PostgreSQL database.
 - Vercel: frontend hosting and API rewrites ([vercel-frontend](/docs/systems/operations/vercel-frontend.md)).
 
 ## Where it lives in the code
@@ -62,7 +63,7 @@ C4Container
     Container(bot, "chronicler-discord-bot", "discord.js")
   }
   System_Ext(tunnel, "Cloudflare Tunnel", "Publishes the API host")
-  ContainerDb(pg, "Managed PostgreSQL", "DigitalOcean", "DATABASE_URL, sslmode=require")
+  ContainerDb(pg, "PostgreSQL", "Supabase", "Session pooler, port 5432, sslmode=require")
   Rel(member, vercel, "HTTPS")
   Rel(vercel, tunnel, "Rewrites API paths")
   Rel(tunnel, cloudflared, "Tunnel")
@@ -86,7 +87,7 @@ sequenceDiagram
   participant Images as images job (GitHub-hosted runner)
   participant GHCR as GitHub Container Registry
   participant Backend as backend job (self-hosted runner)
-  participant DB as Managed PostgreSQL
+  participant DB as Supabase PostgreSQL
   participant Frontend as frontend job
   participant Vercel
   User->>GH: Push tag YYYY.MM.DD[.N]
@@ -114,7 +115,7 @@ sequenceDiagram
   end
 ```
 
-Production uses `chronicler.smokebombstudios.com` and API `chronicler-prod-api.piyushsatti.com`. The production API, worker and bot are targeted for one VM, published through a `cloudflared` container, with DigitalOcean Managed PostgreSQL ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md)). The release workflow exists and has not been verified end to end.
+Production uses `chronicler.smokebombstudios.com` and API `chronicler-prod-api.piyushsatti.com`. The production API, worker and bot are targeted for one VM, published through a `cloudflared` container, with Supabase PostgreSQL ([operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md), [operations/004](/docs/decisions/operations/004-production-database-is-supabase.md)). The release workflow exists and has not been verified end to end.
 
 ## Pages
 

@@ -6,7 +6,7 @@
 # chronicler-discord-bot, and two optional pieces chosen by Compose profiles:
 #   local-db  chronicler-postgres, the Compose-managed PostgreSQL (local rehearsal).
 #             Without it the API needs DATABASE_URL (hosted PostgreSQL, i.e.
-#             DigitalOcean Managed PostgreSQL in production).
+#             Supabase in production).
 #   tunnel    chronicler-cloudflared, the Cloudflare Tunnel connector that
 #             publishes the API (production). The VM has no inbound ports.
 # Select profiles with COMPOSE_PROFILES (the deploy workflow does).

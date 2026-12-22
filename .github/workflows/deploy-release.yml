@@ -32,7 +32,7 @@ name: deploy-release
 #            VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
 #   local_database: POSTGRES_PASSWORD (URL-safe); optional variables
 #            POSTGRES_USER, POSTGRES_DB (default `chronicler`)
-#   hosted database (local_database false): DATABASE_URL, the Managed
+#   hosted database (local_database false): DATABASE_URL, the
 #            PostgreSQL connection URI with sslmode=require (pool_max_conns optional)
 #   database_move `rehearse` or `switch`: also SUPABASE_DATABASE_URL, the session
 #            pooler URI (port 5432) with sslmode=require. DATABASE_URL stays set.

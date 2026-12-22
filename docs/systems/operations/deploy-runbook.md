@@ -4,7 +4,7 @@
 
 `main` is the trunk. Every change reaches `main` through a pull request with a squash merge; merge commits and rebase merges are disabled. Pull requests into `main` must pass the `go`, `web`, `agent`, and `tooling` checks. Nobody pushes directly to `main`, and the ruleset has no bypass. Long-lived feature work uses a branch named `integration`, which also squash-merges into `main`. Merged branches are deleted automatically.
 
-A production release starts from a CalVer tag in `YYYY.MM.DD` or `YYYY.MM.DD.N` form. The tag must point to a commit on `main`. [`deploy-production.yml`](/.github/workflows/deploy-production.yml) runs the backend on one VM with [`compose.production.yaml`](/deploy/compose.production.yaml): the API and bot use DigitalOcean Managed PostgreSQL through `DATABASE_URL`, and a `cloudflared` container in the same stack publishes the API at `chronicler-prod-api.piyushsatti.com`. It then deploys the frontend to Vercel at `chronicler.smokebombstudios.com`, which rewrites API paths to that origin. The target is recorded in [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md).
+A production release starts from a CalVer tag in `YYYY.MM.DD` or `YYYY.MM.DD.N` form. The tag must point to a commit on `main`. [`deploy-production.yml`](/.github/workflows/deploy-production.yml) runs the backend on one VM with [`compose.production.yaml`](/deploy/compose.production.yaml): the API and bot use Supabase PostgreSQL through its session pooler, and a `cloudflared` container in the same stack publishes the API at `chronicler-prod-api.piyushsatti.com`. It then deploys the frontend to Vercel at `chronicler.smokebombstudios.com`, which rewrites API paths to that origin. The target is recorded in [operations/003](/docs/decisions/operations/003-one-vm-behind-cloudflare-tunnel.md) and [operations/004](/docs/decisions/operations/004-production-database-is-supabase.md).
 
 Production deploy, promotion, and rollback use one admitted Actions run under [operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md) and the [release interface](/docs/systems/operations/release-authority.md). If a required gate or Actions run is unavailable, production change stops.
 
@@ -20,7 +20,7 @@ Migrations are not a container and never run at API boot. The API binary embeds 
 
 ## Production release
 
-Migration `0016_revoke_data_api_grants.sql` still exists and still runs; it revokes the `anon` and `authenticated` grants (and the migrating role's default privileges) that a previous provider created, and does nothing when those roles do not exist, so it is harmless now.
+Migration `0016_revoke_data_api_grants.sql` still exists and still runs; it revokes the `anon` and `authenticated` grants (and the migrating role's default privileges) that Supabase creates, and does nothing where those roles do not exist.
 
 Cut a production release by tagging a commit that is on `main` and pushing the tag:
 
@@ -40,8 +40,8 @@ Gaps against the [release contract](/docs/systems/operations/release-authority.m
 
 Environment `production` secrets: `JWT_SECRET`, `INGEST_SECRET`, `AGENT_WORKER_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN` (API worker REST token), `BOT_DISCORD_TOKEN` (gateway bot token), `GUILD_ID`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, and `DISCORD_ANNOUNCE_CHANNEL_ID` (secret or variable), plus:
 
-- `DATABASE_URL`: the DigitalOcean Managed PostgreSQL connection URI, `postgresql://<user>:<password>@<host>:<port>/<database>?sslmode=require`. Percent-encode reserved characters in the password. An optional `&pool_max_conns=N` caps the API's pool; without it pgxpool uses the greater of 4 and the CPU count, which is 4 on the 1 vCPU droplet. `migrate` and `scripts/backup-db` strip it because libpq rejects it. The workflow rejects a value that is not a `postgres://` or `postgresql://` URL, one containing a single quote or newline, and one on port 6543, Supabase's transaction pooler: the worker's advisory lock lasts as long as its session, so it needs a direct connection or the session pooler.
-- `SUPABASE_DATABASE_URL`: only while `database_move` is not `none`; see [Moving the production database to Supabase](/docs/systems/operations/database-move.md).
+- `SUPABASE_DATABASE_URL`: Supabase's session pooler URI, `postgresql://postgres.<project>:<password>@<pooler host>:5432/postgres?sslmode=require`. The release passes it to the stack as `DATABASE_URL`. Percent-encode reserved characters in the password. An optional `&pool_max_conns=N` caps the API's pool; without it pgxpool uses the greater of 4 and the CPU count, which is 4 on the 1 vCPU droplet. `migrate` and `scripts/backup-db` strip it because libpq rejects it. The workflow rejects a value that is not a `postgres://` or `postgresql://` URL, one containing a single quote or newline, and one on port 6543, Supabase's transaction pooler: the worker's advisory lock lasts as long as its session, so it needs a direct connection or the session pooler.
+- `DATABASE_URL`: the previous database's URI, kept until the move is closed; see [Moving the production database to Supabase](/docs/systems/operations/database-move.md).
 - `CLOUDFLARE_TUNNEL_TOKEN`: the token of the remotely managed tunnel, passed to the connector as `TUNNEL_TOKEN`.
 
 Optional variables `SNIFFER_ENABLED` and `BOT_HEARTBEAT_ENABLED` accept only empty, `true`, or `false`; unset keeps today's defaults (sniffer off, heartbeat on). The workflow pins both in the job environment and writes each to the env file only when set.
@@ -52,12 +52,12 @@ Admins paste the announce channel ID, the quest role ID and the voice channel li
 
 The domains, CORS origin (`https://chronicler.smokebombstudios.com`), redirect URI (`https://chronicler.smokebombstudios.com/auth/callback`) and port are constants in the caller. Secret values never appear in the repository, logs or artifacts.
 
-Planned names, pending the user's confirmation: GitHub environment `production`; secrets `DATABASE_URL` and `CLOUDFLARE_TUNNEL_TOKEN`; runner label `chronicler-production`; Compose project `chronicler-production`; Compose profiles `local-db` and `tunnel`. Renaming any of them means changing the caller and this page together.
+Planned names, pending the user's confirmation: GitHub environment `production`; secrets `SUPABASE_DATABASE_URL` and `CLOUDFLARE_TUNNEL_TOKEN`; runner label `chronicler-production`; Compose project `chronicler-production`; Compose profiles `local-db` and `tunnel`. Renaming any of them means changing the caller and this page together.
 
 One-time setup the user performs, none of it verified:
 
 - Prepare the VM and install the runner as described in [Production VM](/docs/systems/operations/production-vm.md).
-- Create the Managed PostgreSQL cluster and copy its connection URI into the `DATABASE_URL` secret.
+- Create the Supabase project in Singapore with the Data API off, and copy its session pooler URI into the `SUPABASE_DATABASE_URL` secret.
 - In Cloudflare, create a remotely managed tunnel, store its token as `CLOUDFLARE_TUNNEL_TOKEN`, and add the public hostname `chronicler-prod-api.piyushsatti.com` with service `http://chronicler-api:8080` ([create a remote tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/)).
 - In the same zone, add the WAF custom rule that replaces Caddy's ingest block ([create a custom rule](https://developers.cloudflare.com/waf/custom-rules/create-dashboard/)): expression `(http.host eq "chronicler-prod-api.piyushsatti.com" and starts_with(http.request.uri.path, "/v1/ingest/"))`, action Block. Keep [URL normalization](https://developers.cloudflare.com/rules/normalization/) on so encoded paths match. The bot reaches ingest over the container network, so the rule affects only public traffic. After the first release, confirm a public `POST` without the secret to an ingest path is blocked by Cloudflare (403) rather than answered by the API (401, since it still requires the machine credential).
 - Create the Vercel production project with Root Directory `apps/web` (include source files outside the root directory), attach `chronicler.smokebombstudios.com`, and disable its Git auto-deploy.
