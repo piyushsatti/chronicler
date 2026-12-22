@@ -54,6 +54,7 @@ jobs:
               - 'AGENTS.md'
             database:
               - 'scripts/*-db'
+              - 'scripts/backup-nightly'
               - 'scripts/pg-client.sh'
               - 'scripts/database_scripts_test.py'
               - '.github/workflows/repo.yml'

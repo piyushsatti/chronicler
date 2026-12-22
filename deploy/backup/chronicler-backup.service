@@ -1,0 +1,11 @@
+# Nightly pull of the production database (decision operations/001). Runs as the user on
+# the backup machine, never on the production VM. Setup: docs/systems/operations/database-backups.md
+[Unit]
+Description=Pull and test-restore a Chronicler database dump
+
+[Service]
+Type=oneshot
+# DATABASE_URL of the read-only backup role; the file is mode 600.
+EnvironmentFile=%h/.config/chronicler-backup/env
+ExecStart=%h/Source/chronicler/scripts/backup-nightly
+TimeoutStartSec=30min
