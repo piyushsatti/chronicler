@@ -155,6 +155,35 @@ class DatabaseScriptsTest(unittest.TestCase):
             assert len(left) == 2, left
             assert left[0] == "chronicler-20260103T000000Z.dump"
 
+    def move(self, *args: str, **env: str) -> subprocess.CompletedProcess[str]:
+        urls = {
+            "DATABASE_URL": self.source.url,
+            "NEXT_DATABASE_URL": self.target.url,
+        }
+        return self.script("move-db", *args, **{**urls, **env})
+
+    def test_move_rehearses_again_and_again_but_switches_once(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            for _ in range(2):
+                rehearsal = self.move("rehearse", folder)
+                assert rehearsal.returncode == 0, rehearsal.stderr
+                assert "restored 2 tables, 42 rows" in rehearsal.stdout
+            assert self.move("state").stdout.strip() == "waiting"
+            assert self.move("switch", folder).returncode == 0
+            assert self.move("state").stdout.strip() == "live"
+            self.target.sql("INSERT INTO members (name) VALUES ('written after')")
+            for mode in ("rehearse", "switch"):
+                assert self.move(mode, folder).returncode != 0, mode
+            assert self.target.sql("SELECT count(*) FROM members") == "41"
+            # Not reachable is not the same as not live.
+            lost = self.move(
+                "state", NEXT_DATABASE_URL="postgres://x:y@127.0.0.1:1/postgres"
+            )
+            assert lost.returncode != 0
+            assert lost.stdout.strip() == ""
+            assert self.move("undo").returncode == 0
+            assert self.move("rehearse", folder).returncode == 0
+
 
 if __name__ == "__main__":
     unittest.main()

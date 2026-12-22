@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Every release copies the production database into Supabase as a rehearsal (`database_move: rehearse`, `scripts/move-db`); production keeps running on `DATABASE_URL`. `switch` moves it over with an automatic way back. See [database-move](docs/systems/operations/database-move.md).
 - `scripts/backup-nightly` and a systemd timer pull a nightly dump off the provider, restore it as proof and keep the newest 14. Decision: [operations/001](docs/decisions/operations/001-backup-location-and-cadence.md).
 - `scripts/restore-db` loads a `scripts/backup-db` dump into another PostgreSQL in one transaction, checks every table's row count, and leaves no access for Supabase's Data API roles. The pinned client moves to PostgreSQL 17.12, so dumps load on servers that lack the newest minor release.
 - Last Game Played quests reshuffle live ([#213](https://github.com/piyushsatti/chronicler/issues/213)). After the DM fills by last played, a later signup takes an open seat, or the fill seat with the most recent last game when they played longer ago. DM picks and manual adds stay. Seat notices wait for the first player-list publish, or for Mark played. The quest page tells DMs and players while seats can still change.
