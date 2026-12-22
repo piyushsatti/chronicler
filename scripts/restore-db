@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Load a scripts/backup-db dump into the PostgreSQL database named by $TARGET_DATABASE_URL.
+# Usage: scripts/restore-db [-r] DUMP
+#   -r     replace what an earlier restore left there; without it the target's `public`
+#          schema must be empty
+#   DUMP   a custom-format dump of the `public` schema
+# Everything runs in one transaction, and every table's row count must match the dump, so
+# the target is either complete or unchanged. A target marked live (scripts/move-db) is
+# always refused. The `public` schema is recreated, which also drops the access that
+# Supabase gives its Data API roles to every new table there.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=scripts/pg-client.sh
+source "$root/scripts/pg-client.sh"
+
+replace=0
+while getopts ':rh' opt; do
+  case "$opt" in
+    r) replace=1 ;;
+    h) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "usage: scripts/restore-db [-r] DUMP" >&2; exit 2 ;;
+  esac
+done
+shift $((OPTIND - 1))
+dump="${1:?usage: scripts/restore-db [-r] DUMP}"
+if [[ ! -s "$dump" ]]; then
+  echo "restore-db: $dump is missing or empty" >&2
+  exit 1
+fi
+
+# Runs in the client container, with the dump on stdin.
+read -r -d '' load <<'SH' || true
+cat > /tmp/dump
+query() { psql -X -q -v ON_ERROR_STOP=1 -d "$PG_URL" "$@"; }
+
+state="$(query -At -F ' ' <<'SQL'
+SELECT coalesce(obj_description(to_regnamespace('public'), 'pg_namespace') = 'chronicler: live', false),
+       (SELECT count(*) FROM pg_class WHERE relnamespace = to_regnamespace('public'));
+SQL
+)"
+case "$state" in
+  t*) echo "restore-db: the target is marked live; refusing" >&2; exit 1 ;;
+  'f 0') ;;
+  *)
+    if [ "$REPLACE" != 1 ]; then
+      echo "restore-db: the target is not empty; pass -r to replace it" >&2
+      exit 1
+    fi
+    ;;
+esac
+
+# The schema itself is created below, so its own entries are left out.
+pg_restore -l /tmp/dump | grep -v -E ' SCHEMA - public | COMMENT - SCHEMA public ' > /tmp/list
+pg_restore --no-owner --no-privileges -L /tmp/list -f /tmp/load.sql /tmp/dump
+pg_restore --data-only -L /tmp/list -f /tmp/data.sql /tmp/dump
+awk '
+  copying && $0 == "\\." {
+    printf "DO $check$ BEGIN IF (SELECT count(*) FROM %s) <> %d THEN RAISE EXCEPTION '\''%s: expected %d rows'\''; END IF; END $check$;\n", table, rows, table, rows
+    copying = 0; tables++; total += rows
+    next
+  }
+  copying { rows++; next }
+  $1 == "COPY" { copying = 1; rows = 0; table = $2 }
+  END { printf "\\echo restored %d tables, %d rows\n", tables, total }
+' /tmp/data.sql > /tmp/check.sql
+# -o hides what each statement returns; \echo and errors still show.
+query --single-transaction -o /dev/null -c 'SET client_min_messages = warning' \
+  -c 'DROP SCHEMA IF EXISTS public CASCADE' -c 'CREATE SCHEMA public' \
+  -f /tmp/load.sql -f /tmp/check.sql
+SH
+
+pg_client TARGET_DATABASE_URL -i -e "REPLACE=$replace" -- sh -euc "$load" < "$dump"

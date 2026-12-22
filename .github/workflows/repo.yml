@@ -30,6 +30,7 @@ jobs:
       pull-requests: read
     outputs:
       tooling: ${{ steps.filter.outputs.tooling }}
+      database: ${{ steps.filter.outputs.database }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v3
@@ -51,6 +52,23 @@ jobs:
               - 'README.md'
               - 'CONTRIBUTING.md'
               - 'AGENTS.md'
+            database:
+              - 'scripts/*-db'
+              - 'scripts/pg-client.sh'
+              - 'scripts/database_scripts_test.py'
+              - '.github/workflows/repo.yml'
+
+  # The scripts start their own PostgreSQL containers, so this job runs on the host
+  # and not in a container like the one below.
+  database-scripts:
+    needs: changes
+    if: needs.changes.outputs.database == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dump and restore against real PostgreSQL
+        run: python3 scripts/database_scripts_test.py
 
   tooling-check:
     needs: changes
@@ -73,7 +91,7 @@ jobs:
   # The required check. It passes when the jobs above passed or were skipped,
   # and fails when the changes job itself failed.
   tooling:
-    needs: [changes, tooling-check]
+    needs: [changes, database-scripts, tooling-check]
     if: always()
     runs-on: ubuntu-latest
     steps:

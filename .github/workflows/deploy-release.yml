@@ -292,6 +292,12 @@ jobs:
             echo "DATABASE_URL must be a postgres:// or postgresql:// URL" >&2
             exit 1
           fi
+          # Port 6543 is Supabase's transaction pooler. It can hand each statement to another
+          # server connection, so the worker's session-level advisory lock would not hold.
+          if [[ "$DATABASE_URL" =~ ^[^/]+//[^/]*:6543(/|$) ]]; then
+            echo "DATABASE_URL must use the session pooler (port 5432), not the transaction pooler (6543)" >&2
+            exit 1
+          fi
           mv "$tmp" "$file"
           trap - EXIT
           profiles_csv="$(IFS=,; echo "${profiles[*]}")"

@@ -3,7 +3,7 @@
 | Workflow                | Purpose                                                                                                          |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `api.yml`               | Go checks, schema and code drift checks, tests, and API/worker build                                             |
-| `repo.yml`              | Repository tooling and documentation verification through `scripts/verify-repo`                                  |
+| `repo.yml`              | Repository tooling and documentation verification through `scripts/verify-repo`, and the database scripts' tests |
 | `agent.yml`             | Agent lint, type checks, and tests                                                                               |
 | `web.yml`               | `web` and `discord` jobs: type checks, lint, unit and integration tests (no end-to-end suites)                   |
 | `deploy-production.yml` | Production release on a `YYYY.MM.DD[.N]` tag on `main`: calls `deploy-release.yml` with the production constants |
