@@ -2,6 +2,23 @@
 
 **Status:** accepted design. Published schema/config and comment scaffolds do not implement these contracts. Runtime enforcement remains pending the owning implementation tasks and their tests.
 
+## Unread inputs retired (2026-12-22)
+
+The repository owner decided on 2026-12-22 that acceptance data no test opens does not stay in the repository. That decision replaces the earlier rule to keep every published source byte-exact in the working tree. 32 of the 34 published files were removed, about 20 MB. Git history keeps them. Commit `e579d53` on `main` carries all 34:
+
+```bash
+git show e579d53:apps/api/cmd/api/testdata/product/<file>
+```
+
+Two files remain in `apps/api/cmd/api/testdata/product/`, because a test opens each one:
+
+| File                                    | Read by                                                   |
+| --------------------------------------- | --------------------------------------------------------- |
+| `physical-schema-inventory.json`        | `apps/api/cmd/seedqa/fixture_test.go`                     |
+| `mounted-integration-repair-cases.json` | `apps/api/internal/platform/product/types_phase3_test.go` |
+
+The removed case files described intended behavior. They do not prove it, because no current test runs them. The other pages in this folder still state that behavior, and Go tests are where a case becomes a check. A new data file belongs in this folder only together with the test that reads it.
+
 ## Migration inventory columns (2026-11-14)
 
 A migration may add its own columns to the physical schema inventory in the same change; every other edit to the published fixtures stays with the root-controlled republish.
@@ -14,24 +31,18 @@ S03 may reuse explicit versioned fixture graphs and shared setup helpers. S04 an
 
 Migrate one bounded behavior at a time. Keep every existing criterion/case identity and meaningful variant, including all thirteen adjustPcxp.amount variants. Map each behavioral identity to a qualified test/subtest, explicit observations and an execution receipt. Before making that representation active, the author identifies old basename/selector references, updates every affected consumer and publication/hash check, and obtains independent variant/reference closure review. Reject missing, duplicate or unmapped required identities. No metadata-only check grants behavioral PASS.
 
-Each migrated behavior has one active expectation source. Keep original expanded JSON byte-exact and recoverable as historical evidence until closure is proven. During transition it remains active for unmigrated behaviors only. No source is deleted by this amendment. Static schema/storage inventories, explicit seed data and dated QA migration evidence remain versioned. Never rewrite their historical hashes to conceal a change.
+Each migrated behavior has one active expectation source. The original expanded JSON is recoverable from git history, as the 2026-12-22 decision above records. The physical schema inventory and the explicit seed data remain versioned in the working tree. Never rewrite a historical hash to conceal a change.
 
-ROOT-PUBLISH-FIXTURES retains exclusive control of versioned data publication. For migrated behavioral expectations, its reviewed source/destination/hash and basename-closure checks cover the active Go test and remaining fixture references instead of demanding duplicate JSON expectations. S03/S04 retain their tasks, isolation, checks and full acceptance obligations. Old task-manifest/handoff load/embed references are subject to this bounded amendment, not permission to bypass publication. No entire-catalog conversion is required before domain implementation. CI/runtime tests never read ignored plans, temporary builders or unversioned expectation sources.
+ROOT-PUBLISH-FIXTURES retains exclusive control of versioned data publication. For migrated behavioral expectations, its reviewed source/destination/hash and basename-closure checks cover the active Go test and the two remaining files instead of demanding duplicate JSON expectations. S03/S04 retain their tasks, isolation, checks and full acceptance obligations. Old task-manifest/handoff load/embed references are subject to this bounded amendment, not permission to bypass publication. No entire-catalog conversion is required before domain implementation. CI/runtime tests never read ignored plans, temporary builders or unversioned expectation sources.
 
 Affected representation and policy receipts require fresh independent review. This document records the intended replacement rules only; it proves no Go conversion, fixture publication, test execution or backend completion.
 
-## Preserved publication provenance
+## Rules for the remaining files
 
-Pattern: one versioned source surface. ROOT-PUBLISH-FIXTURES is an exclusive Phase2 publication action, after independently accepted Gate1 only. It copies each exact reviewed source byte-for-byte to apps/api/cmd/api/testdata/product/ with its existing basename; it is not a new code generator. task-manifest.json carries the explicit source/destination/SHA-256 list. S03/S04 depend on this node and load/embed those canonical repository files, with basename references resolved within that directory. CI and runtime tests must never require ignored .local/plans files or planning Python builders. Do not embed megabytes of duplicated JSON literals in Go.
+CI and runtime tests never read ignored `.local/plans` files or planning Python builders. Do not embed megabytes of duplicated JSON literals in Go.
 
-The published JSON includes all mounted acceptance cases and their canonical QA fixture, fixed output field assignment input and schema inventories needed by the harness. Older source/contract prose is design provenance, not a runtime instruction to read an ignored Markdown path. S03's small core fixture constructor materializes the explicit selected graph and per-case before/delta values from the reviewed fixture fields; cases declaring migrations-only rows use their complete physical graph. Any referenced mounted basename must be in the publication closure; missing dependency fails publication. No broad QA is silently mixed with an isolated graph. Public UUIDs resolve against the declared owning table once before inserts, including the exact exclusive-arc FK columns.
+The column inventory is an acceptance expectation, not an alternate executable migration. The SQL migrations are the sole live schema authority.
 
-ROOT-PUBLISH-FIXTURES verifies original reviewed candidate SHA-256 against every source, copy destination hash equality, basename reference closure and clean generation drift after copying. It owns only the listed testdata paths. S03/S04 own their existing test companion files and do not edit copied sources opportunistically; a necessary fixture correction returns to the reviewed source contract and hash manifest. Publication replaces the temporary planning source as acceptance authority. Historical archives remain review evidence, not a second live test source. This Phase1 author has not copied anything into tracked testdata or started Phase2.
+Owning contract paths, source paths and names of retired files inside the remaining JSON are provenance strings. They never instruct a test or a reader to open the named file.
 
-The current33-file publication closure includes physical-schema-changes.json, physical-schema-inventory.json, qa-catalog-purge-fixture.json and acceptance-storage-mappings.json. Current schema version 4 has69 tables and564 columns. The published mounted-fixture closure still needs root-controlled republishing and a fresh receipt before it can claim this inventory version. P04 also depends on ROOT-PUBLISH-FIXTURES: its native migration tests load only versioned testdata basenames and compare actual schema/rows to the reviewed inventory. The column inventory is an acceptance expectation, not an alternate executable migration. The SQL migrations are the sole live schema authority. Owning contract/source paths inside JSON are provenance strings; CI never opens ignored planning paths. acceptance-storage-mappings.json is the single fixture-loader alias/fact/metadata map shared by static author checks and later S03/S04 loaders; compiled readback operations/capture declarations are carried inside the existing versioned mounted JSON, never reconstructed from planning scripts at runtime. Planning compilers/checkers remain author tooling only.
-
-The original33 JSON sources stay byte-exact. The targeted ROOT-PUBLISH-FIXTURES supplement publishes one immutable dated JSONL input, apps/api/cmd/api/testdata/product/qa-v2-2026-10-14.jsonl, SHA25615c9cccba4bc50b96b77f1657e665379083a635ff89f12a3fc03f130c244a9c8, before ROOT-GEN-QA may overwrite the current seed. This34th file is old-schema migration/purge evidence, not a JSON case inventory or current seed. Root owns its physical publication only after fresh relevant Gate1/2; handwritten289 path owners do not change. P04 and S06 consume this versioned dated input; LEGJ-07 consumes the separately regenerated current628-spec schema4 seed. Historical old_source pathname in unchanged JSON is dated provenance, never an instruction to reopen the mutable file.
-
-The dated34th input is now actually root-published under phase3-dated-qa-fixture-publication.json with exact15c9 SHA. The targeted alert amendment changes only mounted-query-output-cases.json: its six persisted payload keys become existing uppercase typed names and its top-level shared alert_condition_conformance_vectors are test oracles. All103 existing case objects (92 success and11 failure) and outputs remain exact except that one payload. Preserve original published source hashes and dated publication history. The new reviewed source version remains pending fresh relevant Gate1/2, actual root-controlled replacement and a new receipt; never claim the whole expanded action/new fixture version is already published. Root alone updates the destination; no runtime test reads ignored planning sources.
-
-On 2026-11-14 the user authorized a targeted correction of the published product fixtures to drop `publishedDocumentsByKind` / `publishedDocumentsByCategory` from site-stats expectations and align Discord delivery `maxAttempts` with the admin read (20).
+A correction to either file goes through review of the test that reads it. The migration inventory rule above is the one standing exception.

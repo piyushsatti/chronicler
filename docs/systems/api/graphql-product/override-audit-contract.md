@@ -53,4 +53,4 @@ Staff, admins, and the configured owner cannot claim Character031 or edit, sync,
 
 The retired addressed-request scenario remains a dated authorization reference. Its decision was exclusive to003, with no admin004 or configured-owner017 bypass. Terminal-job redrive and its historical V27 reason requirement are excluded from this frontend completion scope. These references authorize no restored route, mutation, request workflow, or D-AGENT work.
 
-Exact mounted assertions are in `apps/api/cmd/api/testdata/product/mounted-override-cases.json`. Captured revision and existing notification identities retain their owning contracts. Override facts have no independent generated identity. This reference and its JSON vector define acceptance criteria, not a successful native or browser receipt.
+Captured revision and existing notification identities retain their owning contracts. Override facts have no independent generated identity. This reference defines acceptance criteria, not a successful native or browser receipt.

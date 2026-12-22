@@ -13,7 +13,7 @@ The [GraphQL interface](/docs/interfaces/web--api.md) owns the shared schema bou
 
 ## Acceptance sources
 
-Reviewed concrete inputs live in apps/api/cmd/api/testdata/product with their original basenames. P04/S03/S04 load those versioned sources, never ignored planning files or Python builders. The physical inventory and storage map are acceptance expectations. They do not replace actual migration DDL. Full readbacks, capture declarations, replay chains and exact positive/negative/rollback cases are embedded in the owning JSON files. A necessary fixture change reopens dependent review.
+Two reviewed inputs live in apps/api/cmd/api/testdata/product: the physical schema inventory and the integration repair cases. Each is read by a Go test, and neither replaces actual migration DDL. The other published case files were retired on 2026-12-22 because no test read them. [Fixture publication](/docs/systems/api/graphql-product/fixture-publication-contract.md) records that decision and how to read them from git history. A necessary fixture change reopens dependent review.
 
 Temporary per-file task status, command receipts, handoffs and acceptance execution records remain in the local implementation run. They are not another product-rule authority or runtime dependency. No frontend migration, production deployment or T230 design-gap resolution is included.
 
