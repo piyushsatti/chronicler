@@ -45,6 +45,8 @@ jobs:
       cors_origins: https://chronicler.smokebombstudios.com
       discord_redirect_uri: https://chronicler.smokebombstudios.com/auth/callback
       local_database: false
+      # Every release copies production into Supabase and keeps running on DATABASE_URL.
+      database_move: rehearse
       tunnel: true
       vercel_config: apps/web/vercel.json
     secrets: inherit
