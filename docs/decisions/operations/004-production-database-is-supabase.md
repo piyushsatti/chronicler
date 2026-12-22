@@ -16,11 +16,11 @@ This replaces only the database choice in operations/003. The VM, the tunnel, th
 - **The production database is a Supabase project in Singapore,** used as plain PostgreSQL. Chronicler uses none of Supabase's other services, and the Data API stays off.
 - **The API connects through the session pooler** (port 5432, TLS). The worker holds an advisory lock for as long as its session, which the transaction pooler (6543) cannot keep. The direct connection is IPv6 only.
 - **Backups are ours.** The free plan makes none, so the nightly pull of [operations/001](/docs/decisions/operations/001-backup-location-and-cadence.md) must be running before the switch.
-- **The switch is a release** ([operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)), with `database_move: switch`: the writers stop, the database is copied and checked table by table, and a failed release returns to the old database. See [database-move](/docs/systems/operations/database-move.md).
+- **The move was a release** ([operations/002](/docs/decisions/operations/002-github-actions-owns-releases.md)), so moving again would be one too. The copying step was removed once it had run.
 
 ## Reasoning
 
-The user called leaving Supabase a mistake and set the target: lower cost, with everything in one region. The database fits the free plan's limits by a wide margin, as far as measured: an idle API and worker move about 0.3 GB a month against 5 GB. The live database's size was not measured here; each rehearsal prints it.
+The user called leaving Supabase a mistake and set the target: lower cost, with everything in one region. The database fits the free plan's limits by a wide margin, as far as measured: an idle API and worker move about 0.3 GB a month against 5 GB. The live database's size was not measured here.
 
 ## Options turned down
 

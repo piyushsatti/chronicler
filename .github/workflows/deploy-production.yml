@@ -45,9 +45,6 @@ jobs:
       cors_origins: https://chronicler.smokebombstudios.com
       discord_redirect_uri: https://chronicler.smokebombstudios.com/auth/callback
       local_database: false
-      # The first release with this moves production to Supabase; later ones see that it is
-      # done and only run on it (docs/systems/operations/database-move.md).
-      database_move: switch
       tunnel: true
       vercel_config: apps/web/vercel.json
     secrets: inherit
