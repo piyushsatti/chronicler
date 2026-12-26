@@ -126,7 +126,6 @@ Production uses `chronicler.smokebombstudios.com` and API `chronicler-prod-api.p
 - [production-vm](/docs/systems/operations/production-vm.md): production backend target, host requirements, setup gaps.
 - [vm-disk-hygiene](/docs/systems/operations/vm-disk-hygiene.md): read-only disk diagnostics and maintenance boundaries.
 - [database-backups](/docs/systems/operations/database-backups.md): operations/001 backup policy and the pre-deployment dump.
-- [database-move](/docs/systems/operations/database-move.md): the temporary path that moves production to Supabase.
 - [vercel-frontend](/docs/systems/operations/vercel-frontend.md): production frontend routing.
 - [vercel-promotion](/docs/systems/operations/vercel-promotion.md): Actions-owned production frontend deployment and its gaps.
 - [secrets-overview](/docs/systems/operations/secrets-overview.md): secret boundaries and the user's access configuration.
