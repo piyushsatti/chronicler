@@ -15,7 +15,7 @@ Design rationale and wire patterns: [`docs/`](docs/) — start at [`docs/README.
 | `field-routing.md` | Old field → GraphQL / REST / DROP map                                              |
 | `codegen.ts`       | GraphQL codegen for TypeScript clients                                             |
 | `src/generated/`   | Generated client types                                                             |
-| `package.json`     | Workspace package `contracts`                                                  |
+| `package.json`     | Workspace package `contracts`                                                      |
 
 ## Commands
 

@@ -52,8 +52,7 @@ describe('createHttp classification', () => {
     },
     {
       name: '429 retryable with Retry-After',
-      fetch: async () =>
-        jsonResponse(429, 'slow', { 'Retry-After': '1.5' }),
+      fetch: async () => jsonResponse(429, 'slow', { 'Retry-After': '1.5' }),
       want: {
         ok: false,
         kind: 'retryable',
@@ -64,8 +63,7 @@ describe('createHttp classification', () => {
     },
     {
       name: '429 retryable caps Retry-After',
-      fetch: async () =>
-        jsonResponse(429, 'slow', { 'Retry-After': '9999' }),
+      fetch: async () => jsonResponse(429, 'slow', { 'Retry-After': '9999' }),
       want: {
         ok: false,
         kind: 'retryable',
@@ -175,9 +173,7 @@ describe('createHttp capped body reader', () => {
   });
 
   it('returns the body when it fits under maxBytes', async () => {
-    const fetchFn = vi
-      .fn()
-      .mockResolvedValue(new Response('ok-body', { status: 200 }));
+    const fetchFn = vi.fn().mockResolvedValue(new Response('ok-body', { status: 200 }));
 
     const result = await http(fetchFn as unknown as FetchFn).request({
       method: 'GET',

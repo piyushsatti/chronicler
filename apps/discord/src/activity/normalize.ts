@@ -161,10 +161,7 @@ export class VoiceSessionTracker {
    * session closed (leave or channel switch) with >=1 minute elapsed;
    * empty on join, mute/deaf-only changes, or sub-minute sessions.
    */
-  handleVoiceStateUpdate(
-    oldState: VoiceState,
-    newState: VoiceState,
-  ): SniffedEvent[] {
+  handleVoiceStateUpdate(oldState: VoiceState, newState: VoiceState): SniffedEvent[] {
     const isBot = newState.member?.user?.bot ?? oldState.member?.user?.bot ?? false;
     if (isBot) {
       return [];

@@ -6,6 +6,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"math"
 	"os"
 	"os/exec"
 	"strings"
@@ -145,9 +146,14 @@ func TestQuestionAdmissionSQL(t *testing.T) {
 	if err := goose.UpContext(ctx, db, "../../db/migrations"); err != nil {
 		t.Fatal(err)
 	}
+	migrations, err := goose.CollectMigrations("../../db/migrations", 0, math.MaxInt64)
+	if err != nil {
+		t.Fatal(err)
+	}
+	latest := migrations[len(migrations)-1].Version
 	var version int64
-	if err := db.QueryRowContext(ctx, `SELECT max(version_id) FROM goose_db_version WHERE is_applied`).Scan(&version); err != nil || version != 2 {
-		t.Fatalf("migration version=%d error=%v", version, err)
+	if err := db.QueryRowContext(ctx, `SELECT max(version_id) FROM goose_db_version WHERE is_applied`).Scan(&version); err != nil || version != latest {
+		t.Fatalf("migration version=%d, want %d: %v", version, latest, err)
 	}
 	admit := questionNamedSQL(t, "InsertQuestionJob", ":execrows")
 	insertQuestion := questionNamedSQL(t, "InsertAgentQuestion", ":exec")

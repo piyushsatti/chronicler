@@ -94,11 +94,9 @@ describe('discord-agent contract', () => {
         parent,
       });
     }
-    const mention = historyMessage(
-      'current',
-      `<@bot> ${'q'.repeat(questionMax)}`,
-      { parent },
-    );
+    const mention = historyMessage('current', `<@bot> ${'q'.repeat(questionMax)}`, {
+      parent,
+    });
     const outcome = normalizeMention(mention as never, 'bot');
     expect(outcome.kind).toBe('accepted');
     if (outcome.kind !== 'accepted') return;

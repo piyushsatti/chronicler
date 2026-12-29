@@ -44,7 +44,9 @@ it('logs in with heartbeat enabled and returns stop', async () => {
     exitOnTerminal: true,
     exit: expect.any(Function),
   });
-  expect(mountActivity).toHaveBeenCalledWith(client, config, { gateway: disposeHealth });
+  expect(mountActivity).toHaveBeenCalledWith(client, config, {
+    gateway: disposeHealth,
+  });
   expect(mountAgent).toHaveBeenCalledWith(client, config, disposeHealth);
   expect(client.login).toHaveBeenCalledWith('test-token');
   await session.stop();

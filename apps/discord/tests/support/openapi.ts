@@ -140,9 +140,7 @@ function readPropertyFields(
       property.maxItems = Number(maxItems[1]);
       continue;
     }
-    const constMatch = line.match(
-      new RegExp(`^ {${fieldIndent}}const:\\s*(.+?)\\s*$`),
-    );
+    const constMatch = line.match(new RegExp(`^ {${fieldIndent}}const:\\s*(.+?)\\s*$`));
     if (constMatch) {
       property.const = parseConst(constMatch[1]);
       continue;
@@ -167,9 +165,7 @@ function readNestedProperties(
     const lineIndent = line.length - line.trimStart().length;
     if (lineIndent < nameIndent) break;
 
-    const property = line.match(
-      new RegExp(`^ {${nameIndent}}([A-Za-z0-9_]+):\\s*$`),
-    );
+    const property = line.match(new RegExp(`^ {${nameIndent}}([A-Za-z0-9_]+):\\s*$`));
     if (!property) continue;
     properties[property[1]] = readPropertyFields(block, index + 1, nameIndent + 2);
   }

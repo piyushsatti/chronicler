@@ -98,9 +98,7 @@ export class ActivityForwarder {
     this.pump();
   }
 
-  async drain(
-    deadlineAt: number,
-  ): Promise<{ delivered: number; remaining: number }> {
+  async drain(deadlineAt: number): Promise<{ delivered: number; remaining: number }> {
     let delivered = 0;
     this.draining = true;
     this.gateOpenAt = 0;
@@ -154,8 +152,7 @@ export class ActivityForwarder {
     while (
       this.inFlight < this.maxInFlight &&
       this.queue.length > 0 &&
-      (this.draining ||
-        (this.timer === undefined && this.now() >= this.gateOpenAt))
+      (this.draining || (this.timer === undefined && this.now() >= this.gateOpenAt))
     ) {
       const event = this.queue.shift();
       if (event === undefined) return;
@@ -169,10 +166,7 @@ export class ActivityForwarder {
     }
   }
 
-  private async dispatch(
-    event: SniffedEvent,
-    onDelivered?: () => void,
-  ): Promise<void> {
+  private async dispatch(event: SniffedEvent, onDelivered?: () => void): Promise<void> {
     try {
       const result = await this.ingest.postEvent(event);
       if (result.ok) {

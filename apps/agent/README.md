@@ -4,13 +4,13 @@ Python service for the Chronicler agent, plus the Archive indexing stack in the 
 
 ## Layout
 
-| Path                         | Purpose                                                         |
-| ---------------------------- | --------------------------------------------------------------- |
-| `src/chronicler/agent/`   | Answer worker and harness (`from chronicler.agent import …`) |
-| `src/chronicler/archive/` | Archive index, embeddings, MCP server                           |
-| `src/chronicler/qa/`      | Shared public-doc helpers for Archive                           |
-| `tests/`                     | Pytest for agent, archive, and qa                               |
-| `pyproject.toml`, `uv.lock`  | Dependencies and package metadata                               |
+| Path                        | Purpose                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| `src/chronicler/agent/`     | Answer worker and harness (`from chronicler.agent import …`) |
+| `src/chronicler/archive/`   | Archive index, embeddings, MCP server                        |
+| `src/chronicler/qa/`        | Shared public-doc helpers for Archive                        |
+| `tests/`                    | Pytest for agent, archive, and qa                            |
+| `pyproject.toml`, `uv.lock` | Dependencies and package metadata                            |
 
 `src/chronicler/` is a namespace directory only (no `__init__.py`).
 

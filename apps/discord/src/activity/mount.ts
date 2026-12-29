@@ -29,7 +29,10 @@ import type { SniffedEvent } from './types.js';
 export interface MountActivityOptions {
   voiceTracker?: VoiceSessionTracker;
   gateway?: GatewayState;
-  forwarder?: { enqueue(e: SniffedEvent): void; drain?(deadlineAt: number): Promise<unknown> };
+  forwarder?: {
+    enqueue(e: SniffedEvent): void;
+    drain?(deadlineAt: number): Promise<unknown>;
+  };
 }
 
 export interface MountedActivity extends Stoppable {

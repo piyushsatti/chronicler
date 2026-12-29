@@ -150,14 +150,11 @@ describe('discord-ingest', () => {
     }
   });
 
-  it.each([1.5, 0, 1441])(
-    'rejects a voice event with amount %s',
-    (amount) => {
-      expect(schemaViolations(discordEvent, { ...voiceEvent(), amount }).length).toBeGreaterThan(
-        0,
-      );
-    },
-  );
+  it.each([1.5, 0, 1441])('rejects a voice event with amount %s', (amount) => {
+    expect(
+      schemaViolations(discordEvent, { ...voiceEvent(), amount }).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('a heartbeat body matches Heartbeat', () => {
     const body: HeartbeatStatus = {

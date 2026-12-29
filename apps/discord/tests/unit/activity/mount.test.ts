@@ -425,7 +425,11 @@ describe('mountActivity', () => {
 
   it('reconciles voice on session_lost: opens joins from the gap and closes leaves', async () => {
     const { client, voiceStates, gateway, forwarder } = await mountedGateway();
-    client.emit('voiceStateUpdate', voiceState(null), voiceState('public', 'stale-user'));
+    client.emit(
+      'voiceStateUpdate',
+      voiceState(null),
+      voiceState('public', 'stale-user'),
+    );
     vi.advanceTimersByTime(120_000);
     voiceStates.set('gap-joiner', voiceState('public', 'gap-joiner'));
     gateway.emit({ type: 'session_lost', shardId: 0, gapMs: 500 });
@@ -456,7 +460,11 @@ describe('mountActivity', () => {
     const { client, gateway, forwarder } = await mountedGateway();
     const guild = client.guilds.cache.get('test-guild-id')!;
     Object.assign(guild, { available: false });
-    client.emit('voiceStateUpdate', voiceState(null), voiceState('public', 'stale-user'));
+    client.emit(
+      'voiceStateUpdate',
+      voiceState(null),
+      voiceState('public', 'stale-user'),
+    );
     vi.advanceTimersByTime(120_000);
     gateway.emit({ type: 'session_lost', shardId: 0, gapMs: 500 });
     expect(forwarder.enqueue).not.toHaveBeenCalled();

@@ -138,9 +138,7 @@ function validateAgentPublicOrigin(rawValue: string): string {
     parsed.hash ||
     (parsed.pathname !== '/' && parsed.pathname !== '')
   ) {
-    throw new Error(
-      'Environment variable AGENT_PUBLIC_ORIGIN must be an origin only',
-    );
+    throw new Error('Environment variable AGENT_PUBLIC_ORIGIN must be an origin only');
   }
   return parsed.origin;
 }

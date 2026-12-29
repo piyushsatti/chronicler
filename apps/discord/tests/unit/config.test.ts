@@ -87,9 +87,9 @@ describe('loadConfig', () => {
   });
 
   it('throws when GUILD_ID is missing with the sensor enabled', () => {
-    expect(() => loadConfig(testEnv({ GUILD_ID: '', SNIFFER_ENABLED: 'true' }))).toThrow(
-      'GUILD_ID is required when SNIFFER_ENABLED=true',
-    );
+    expect(() =>
+      loadConfig(testEnv({ GUILD_ID: '', SNIFFER_ENABLED: 'true' })),
+    ).toThrow('GUILD_ID is required when SNIFFER_ENABLED=true');
   });
 
   it('keeps the production heartbeat enabled when the sensor is disabled', () => {
