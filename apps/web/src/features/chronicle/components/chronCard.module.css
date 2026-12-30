@@ -4,6 +4,9 @@
   padding: calc(var(--sp-5) - 3px) 0 var(--sp-5);
   border-bottom: 1px solid var(--color-border-2);
   color: var(--color-text);
+  /* Inherited by the whole card. A redacted excerpt is one unbroken run
+     of █ with no spaces, so without this it runs off the page. */
+  overflow-wrap: anywhere;
 }
 
 .entry::before {
